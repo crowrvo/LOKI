@@ -27,7 +27,7 @@ public final class EscapeMenu {
 		if (shift || !c.escapeMenu || c.skyblockMenu == MenusConfig.SkyBlockMenu.OFF || mc.player == null
 				|| mc.gui.screen() != null || !WorldInfo.skyBlockSidebar() || now - sentAt < RETRY_MS) return false;
 		sentAt = now;
-		if (mc.player.isUsingItem()) mc.gameMode.releaseUsingItem(mc.player);
+		if (mc.gameMode != null) mc.gameMode.stopDestroyBlock();
 		mc.player.connection.sendCommand("sbmenu");
 		return true;
 	}
