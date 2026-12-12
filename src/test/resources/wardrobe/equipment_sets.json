@@ -1,0 +1,888 @@
+{
+  "title": "(1/2) Equipment Sets",
+  "type": "ContainerScreen",
+  "size": 54,
+  "slots": [
+    {
+      "slot": 0,
+      "item": "paper",
+      "name": "§6Menacing Rift Necklace",
+      "lore": [
+        "§7Health: §r§c+100",
+        "§7Defense: §r§a+30",
+        "§7True Defense: §r§f+4",
+        "§7Strength: §r§c+25",
+        "§7Crit Chance: §r§9+2% §r§9(+2%)",
+        "§7Crit Damage: §r§9+4% §r§9(+4%)",
+        "§7Intelligence: §r§b+75",
+        "§7Combat Wisdom: §r§3+1",
+        "§7Farming Wisdom: §r§3+3",
+        "§7Enchanting Wisdom: §r§3+1",
+        "",
+        "§9Quantum V",
+        "§7Grants §r§4+3 Vitality §r§7on weekdays and",
+        "§3+2☯ §r§7of a random §r§3Wisdom §r§7stat on",
+        "§7weekends.",
+        "",
+        "§7Gains more stats and increases in",
+        "§7rarity as you obtain more §r§cTimecharms§r§7.",
+        "",
+        "§7Obtained: §r§c7/8 Timecharms",
+        "",
+        "§eRight-click to equip!",
+        "",
+        "§8§l* §r§8Soulbound §r§8§l*",
+        "§6§lLEGENDARY NECKLACE"
+      ],
+      "id": "RIFT_NECKLACE_OUTSIDE"
+    },
+    {
+      "slot": 1,
+      "item": "paper",
+      "name": "§9Royal Titanium Necklace",
+      "lore": [
+        "§7Mining Speed: §r§6+38 §r§9(+8)",
+        "§7Mining Fortune: §r§6+12 §r§9(+2)",
+        "",
+        "§7Grants §r§6+10 Mining Fortune §r§7while",
+        "§7mining §r§2Mithril §r§7and §r§fTitanium§r§7.",
+        "",
+        "§6Full Set Bonus: True Dwarf (4/4)",
+        "§7Grants §r§6+50 Mining Speed §r§7and §r§6+40",
+        "§6Mining Fortune §r§7while in the §r§2Dwarven",
+        "§2Mines§r§7.",
+        "",
+        "§eRight-click to equip!",
+        "",
+        "§9Royal Bonus",
+        "§7Earn §r§2+15% ᠅ Mithril Powder §r§7from",
+        "§bMining Events §r§7in the §r§2Dwarven Mines§r§7.",
+        "",
+        "§8§l* §r§8Co-op Soulbound §r§8§l*",
+        "§9§lRARE NECKLACE"
+      ],
+      "id": "TITANIUM_NECKLACE"
+    },
+    {
+      "slot": 2,
+      "item": "yellow_stained_glass_pane",
+      "name": "§aSlot 3 Necklace",
+      "lore": [
+        "§7Place a necklace here to add it to",
+        "§7this set."
+      ]
+    },
+    {
+      "slot": 3,
+      "item": "paper",
+      "name": "§9Mangrove Locket",
+      "lore": [
+        "§7Sweep: §r§2+2 §r§2(+1)",
+        "§7Foraging Fortune: §r§6+5",
+        "§7Boosters: §r§fꕮ",
+        "",
+        "§eRight-click to equip!",
+        "",
+        "§8This item can be reforged!",
+        "§9§lRARE NECKLACE"
+      ],
+      "id": "MANGROVE_LOCKET"
+    },
+    {
+      "slot": 4,
+      "item": "paper",
+      "name": "§9Squeaky Pesthunter's Necklace",
+      "lore": [
+        "§7Bonus Pest Chance: §r§2+6% §r§9(+1%)",
+        "§7Farming Fortune: §r§6+6 §r§9(+6)",
+        "",
+        "§7Decreases the spawn cooldown of §r§2",
+        "§2Pests §r§7by §r§a10%§r§7.",
+        "",
+        "§8Tiered Bonus: Eradicator (0/4)",
+        "§7Grants §r§6+0 Farming Fortune §r§7when",
+        "§7vacuuming up §r§2 Pests",
+        "",
+        "§eRight-click to equip!",
+        "",
+        "§9Squeaky Bonus",
+        "§2 Pests §r§7spawn §r§a2.5% §r§7faster.",
+        "",
+        "§9§lRARE NECKLACE"
+      ],
+      "id": "PESTHUNTERS_NECKLACE"
+    },
+    {
+      "slot": 5,
+      "item": "paper",
+      "name": "§9Prismarine Necklace",
+      "lore": [
+        "§7Fishing Speed: §r§b+2",
+        "§7Trophy Chance: §r§6+1%",
+        "",
+        "§eRight-click to equip!",
+        "",
+        "§8This item can be reforged!",
+        "§9§lRARE NECKLACE"
+      ],
+      "id": "PRISMARINE_NECKLACE"
+    },
+    {
+      "slot": 6,
+      "item": "paper",
+      "name": "§9Menacing Balloon Snake §r§6✪✪✪",
+      "lore": [
+        "§7Health: §r§c+10.6 §r§8(+39.9)",
+        "§7Crit Chance: §r§9+1% §r§9(+1%) §r§8(+1.34%)",
+        "§7Crit Damage: §r§9+3% §r§9(+3%) §r§8(+11.97%)",
+        "§7Intelligence: §r§b+10.6 §r§8(+39.9)",
+        "",
+        "§7Grants §r§bJump Boost II §r§7while equipped.",
+        "",
+        "§eRight-click to equip!",
+        "",
+        "§8§l* §r§8Co-op Soulbound §r§8§l*",
+        "§9§lRARE DUNGEON NECKLACE"
+      ],
+      "id": "BALLOON_SNAKE"
+    },
+    {
+      "slot": 7,
+      "item": "paper",
+      "name": "§9Blooming Peony Necklace",
+      "lore": [
+        "§7Health: §r§c+10",
+        "§7Farming Fortune: §r§6+8 §r§9(+3)",
+        "§7Speed: §r§f+5 §r§9(+5)",
+        "",
+        "§6Piece Bonus: Salesperson",
+        "§7Complete §r§aGarden Visitor Offers §r§7to",
+        "§7gain §r§6 Farming Fortune§r§7.",
+        "",
+        "§7Piece Bonus: §r§6+9",
+        "§7Next Upgrade: §r§6+10 §r§8(§r§a404§r§7/§r§c500§r§8)",
+        "",
+        "§eRight-click to equip!",
+        "",
+        "§9§lRARE NECKLACE"
+      ],
+      "id": "LOTUS_NECKLACE"
+    },
+    {
+      "slot": 8,
+      "item": "paper",
+      "name": "§aBackwater Necklace",
+      "lore": [
+        "§7Fishing Speed: §r§b+2",
+        "§7Sea Creature Chance: §r§3+1%",
+        "§7Treasure Chance: §r§6+0.1%",
+        "",
+        "§8Tiered Bonus: Swamp Soldier (0/8)",
+        "§7Increases damage dealt to §r§3Sea",
+        "§3Creatures §r§7by §r§a5%§r§7.",
+        "",
+        "§eRight-click to equip!",
+        "",
+        "§8This item can be reforged!",
+        "§a§lUNCOMMON NECKLACE"
+      ],
+      "id": "BACKWATER_NECKLACE"
+    },
+    {
+      "slot": 9,
+      "item": "paper",
+      "name": "§5Vanquished Ghast Cloak",
+      "lore": [
+        "§7Health: §r§c+10",
+        "§7Defense: §r§a+10",
+        "",
+        "§6Ability: Blazing Restoration",
+        "§7Restores §r§c+15 Health §r§7every second",
+        "§7while worn.",
+        "",
+        "§6Piece Bonus: Ghast Blaster",
+        "§7Kill §r§aGhasts §r§7to accumulate §r§a Defense§r§7.",
+        "§7Piece Bonus: §r§a+0",
+        "§7Next Upgrade: §r§a+1 §r§8(§r§a0§r§7/§r§c1,000§r§8)",
+        "",
+        "§eRight-click to equip!",
+        "",
+        "§8This item can be reforged!",
+        "§5§lEPIC CLOAK"
+      ],
+      "id": "VANQUISHED_GHAST_CLOAK"
+    },
+    {
+      "slot": 10,
+      "item": "paper",
+      "name": "§9Royal Titanium Cloak",
+      "lore": [
+        "§7Mining Speed: §r§6+38 §r§9(+8)",
+        "§7Mining Fortune: §r§6+12 §r§9(+2)",
+        "",
+        "§7Grants §r§6+10 Mining Fortune §r§7while",
+        "§7mining §r§2Mithril §r§7and §r§fTitanium§r§7.",
+        "",
+        "§6Full Set Bonus: True Dwarf (4/4)",
+        "§7Grants §r§6+50 Mining Speed §r§7and §r§6+40",
+        "§6Mining Fortune §r§7while in the §r§2Dwarven",
+        "§2Mines§r§7.",
+        "",
+        "§eRight-click to equip!",
+        "",
+        "§9Royal Bonus",
+        "§7Earn §r§2+15% ᠅ Mithril Powder §r§7from",
+        "§bMining Events §r§7in the §r§2Dwarven Mines§r§7.",
+        "",
+        "§8§l* §r§8Co-op Soulbound §r§8§l*",
+        "§9§lRARE CLOAK"
+      ],
+      "id": "TITANIUM_CLOAK"
+    },
+    {
+      "slot": 11,
+      "item": "paper",
+      "name": "§9Ichthyic Cloak",
+      "lore": [
+        "§7Health: §r§c+10",
+        "§7Fishing Speed: §r§b+6",
+        "",
+        "§eRight-click to equip!",
+        "",
+        "§8This item can be reforged!",
+        "§9§lRARE CLOAK"
+      ],
+      "id": "ICHTHYIC_CLOAK"
+    },
+    {
+      "slot": 12,
+      "item": "paper",
+      "name": "§dDavid's Cloak",
+      "lore": [
+        "§7Health: §r§c+100",
+        "§7Strength: §r§c+50",
+        "§7Sweep: §r§2+101 §r§2(+1)",
+        "§7Foraging Fortune: §r§6+50",
+        "§7Hunting Fortune: §r§d+30",
+        "§7Foraging Wisdom: §r§3+5.5 §r§2(+0.5)",
+        "§7Hunting Wisdom: §r§3+5",
+        "§7Boosters: §r§f⸙§r§8/§r§fꕮ",
+        "",
+        "§7The more you Hunt, the stronger this",
+        "§7cloak gets!",
+        "",
+        "§7Talk to §r§bDavid §r§7to view your progress!",
+        "",
+        "§eRight-click to equip!",
+        "",
+        "§8This item can be reforged!",
+        "§8§l* §r§8Soulbound §r§8§l*",
+        "§d§lMYTHIC CLOAK"
+      ],
+      "id": "DAVIDS_CLOAK"
+    },
+    {
+      "slot": 13,
+      "item": "paper",
+      "name": "§9Squeaky Pesthunter's Cloak",
+      "lore": [
+        "§7Bonus Pest Chance: §r§2+6% §r§9(+1%)",
+        "§7Farming Fortune: §r§6+6 §r§9(+6)",
+        "",
+        "§7Decreases the spawn cooldown of §r§2",
+        "§2Pests §r§7by §r§a10%§r§7.",
+        "",
+        "§8Tiered Bonus: Eradicator (0/4)",
+        "§7Grants §r§6+0 Farming Fortune §r§7when",
+        "§7vacuuming up §r§2 Pests",
+        "",
+        "§eRight-click to equip!",
+        "",
+        "§9Squeaky Bonus",
+        "§2 Pests §r§7spawn §r§a2.5% §r§7faster.",
+        "",
+        "§9§lRARE CLOAK"
+      ],
+      "id": "PESTHUNTERS_CLOAK"
+    },
+    {
+      "slot": 14,
+      "item": "paper",
+      "name": "§9Tropical Cloak",
+      "lore": [
+        "§7Fishing Speed: §r§b+2",
+        "§7Trophy Chance: §r§6+1%",
+        "",
+        "§eRight-click to equip!",
+        "",
+        "§8This item can be reforged!",
+        "§9§lRARE CLOAK"
+      ],
+      "id": "CLOWNFISH_CLOAK"
+    },
+    {
+      "slot": 15,
+      "item": "paper",
+      "name": "§6 Shadow Assassin Cloak",
+      "lore": [
+        "§7Strength: §r§c+25 §r§8(+92.25)",
+        "§7Speed: §r§f+5 §r§8(+18.45)",
+        "",
+        "§6Piece Bonus: Bloodrush",
+        "§7On teleport: Your next melee hit",
+        "§7within §r§a5s §r§7deals §r§c10% §r§7more damage.",
+        "§8Cooldown: §r§a3s",
+        "",
+        "§eRight-click to equip!",
+        "",
+        "§8This item can be reforged!",
+        "§6§lLEGENDARY DUNGEON CLOAK"
+      ],
+      "id": "STARRED_SHADOW_ASSASSIN_CLOAK"
+    },
+    {
+      "slot": 16,
+      "item": "paper",
+      "name": "§9Blooming Peony Cloak",
+      "lore": [
+        "§7Health: §r§c+10",
+        "§7Farming Fortune: §r§6+8 §r§9(+3)",
+        "§7Speed: §r§f+5 §r§9(+5)",
+        "",
+        "§6Piece Bonus: Salesperson",
+        "§7Complete §r§aGarden Visitor Offers §r§7to",
+        "§7gain §r§6 Farming Fortune§r§7.",
+        "",
+        "§7Piece Bonus: §r§6+9",
+        "§7Next Upgrade: §r§6+10 §r§8(§r§a404§r§7/§r§c500§r§8)",
+        "",
+        "§eRight-click to equip!",
+        "",
+        "§9§lRARE CLOAK"
+      ],
+      "id": "LOTUS_CLOAK"
+    },
+    {
+      "slot": 17,
+      "item": "paper",
+      "name": "§aBackwater Cloak",
+      "lore": [
+        "§7Fishing Speed: §r§b+2",
+        "§7Sea Creature Chance: §r§3+1%",
+        "§7Treasure Chance: §r§6+0.1%",
+        "",
+        "§8Tiered Bonus: Swamp Soldier (0/8)",
+        "§7Increases damage dealt to §r§3Sea",
+        "§3Creatures §r§7by §r§a5%§r§7.",
+        "",
+        "§eRight-click to equip!",
+        "",
+        "§8This item can be reforged!",
+        "§a§lUNCOMMON CLOAK"
+      ],
+      "id": "BACKWATER_CLOAK"
+    },
+    {
+      "slot": 18,
+      "item": "paper",
+      "name": "§9Blue Belt",
+      "lore": [
+        "§7Health: §r§c+25",
+        "§7Defense: §r§a+15",
+        "",
+        "§7Reduces damage taken by §r§c4%§r§7.",
+        "",
+        "§eRight-click to equip!",
+        "",
+        "§8This item can be reforged!",
+        "§8§l* §r§8Soulbound §r§8§l*",
+        "§9§lRARE BELT"
+      ],
+      "id": "DOJO_BLUE_BELT"
+    },
+    {
+      "slot": 19,
+      "item": "paper",
+      "name": "§9Royal Titanium Belt",
+      "lore": [
+        "§7Mining Speed: §r§6+38 §r§9(+8)",
+        "§7Mining Fortune: §r§6+12 §r§9(+2)",
+        "",
+        "§7Grants §r§6+10 Mining Fortune §r§7while",
+        "§7mining §r§2Mithril §r§7and §r§fTitanium§r§7.",
+        "",
+        "§6Full Set Bonus: True Dwarf (4/4)",
+        "§7Grants §r§6+50 Mining Speed §r§7and §r§6+40",
+        "§6Mining Fortune §r§7while in the §r§2Dwarven",
+        "§2Mines§r§7.",
+        "",
+        "§eRight-click to equip!",
+        "",
+        "§9Royal Bonus",
+        "§7Earn §r§2+15% ᠅ Mithril Powder §r§7from",
+        "§bMining Events §r§7in the §r§2Dwarven Mines§r§7.",
+        "",
+        "§8§l* §r§8Co-op Soulbound §r§8§l*",
+        "§9§lRARE BELT"
+      ],
+      "id": "TITANIUM_BELT"
+    },
+    {
+      "slot": 20,
+      "item": "paper",
+      "name": "§5Snowy Finwave Belt",
+      "lore": [
+        "§7Health: §r§c+18",
+        "§7Health Regen: §r§c+1",
+        "§7Fishing Speed: §r§b+12 §r§9(+2)",
+        "§7Sea Creature Chance: §r§3+0.6% §r§9(+0.6%)",
+        "",
+        "§eRight-click to equip!",
+        "",
+        "§5§lEPIC BELT"
+      ],
+      "id": "FINWAVE_BELT"
+    },
+    {
+      "slot": 21,
+      "item": "paper",
+      "name": "§9Moonglade Belt",
+      "lore": [
+        "§7Sweep: §r§2+2 §r§2(+1)",
+        "§7Foraging Fortune: §r§6+5",
+        "§7Foraging Wisdom: §r§3+0.5 §r§2(+0.5)",
+        "§7Boosters: §r§f⸙§r§8/§r§fꕮ",
+        "",
+        "§7Grants §r§a+5% §r§7more points towards",
+        "§dStarlyn Contests§r§7.",
+        "",
+        "§eRight-click to equip!",
+        "",
+        "§8This item can be reforged!",
+        "§9§lRARE BELT"
+      ],
+      "id": "MANGROVE_VINE"
+    },
+    {
+      "slot": 22,
+      "item": "paper",
+      "name": "§9Squeaky Pesthunter's Belt",
+      "lore": [
+        "§7Bonus Pest Chance: §r§2+6% §r§9(+1%)",
+        "§7Farming Fortune: §r§6+6 §r§9(+6)",
+        "",
+        "§7Decreases the spawn cooldown of §r§2",
+        "§2Pests §r§7by §r§a10%§r§7.",
+        "",
+        "§8Tiered Bonus: Eradicator (0/4)",
+        "§7Grants §r§6+0 Farming Fortune §r§7when",
+        "§7vacuuming up §r§2 Pests",
+        "",
+        "§eRight-click to equip!",
+        "",
+        "§9Squeaky Bonus",
+        "§2 Pests §r§7spawn §r§a2.5% §r§7faster.",
+        "",
+        "§9§lRARE BELT"
+      ],
+      "id": "PESTHUNTERS_BELT"
+    },
+    {
+      "slot": 23,
+      "item": "paper",
+      "name": "§9Sponge Belt",
+      "lore": [
+        "§7Fishing Speed: §r§b+2",
+        "§7Trophy Chance: §r§6+1%",
+        "",
+        "§eRight-click to equip!",
+        "",
+        "§8This item can be reforged!",
+        "§9§lRARE BELT"
+      ],
+      "id": "SPONGE_BELT"
+    },
+    {
+      "slot": 24,
+      "item": "paper",
+      "name": "§5 Menacing Adaptive Belt §r§6✪✪✪✪✪",
+      "lore": [
+        "§7Health: §r§c+16.5 §r§8(+62.85)",
+        "§7Defense: §r§a+11 §r§8(+41.9)",
+        "§7Strength: §r§c+11 §r§8(+41.9)",
+        "§7Crit Chance: §r§9+1% §r§9(+1%) §r§8(+1.54%)",
+        "§7Crit Damage: §r§9+4% §r§9(+4%) §r§8(+16.76%)",
+        "",
+        "§7Grants additional bonuses based on your",
+        "§7selected dungeon class!",
+        "",
+        "§bBerserk§r§7: §r§7+§r§c10 Strength",
+        "§bHealer§r§7: §r§7+§r§c10 Health§r§7, +§r§a5 Mending",
+        "§bMage§r§7: §r§7+§r§b25 Intelligence",
+        "§bTank§r§7: §r§7+§r§c5 Health§r§7, +§r§a10 Defense",
+        "§bArcher§r§7: §r§7+§r§92 Crit Chance§r§7, +§r§95 Crit Damage",
+        "",
+        "§eRight-click to equip!",
+        "",
+        "§5§lEPIC DUNGEON BELT"
+      ],
+      "id": "STARRED_ADAPTIVE_BELT"
+    },
+    {
+      "slot": 25,
+      "item": "paper",
+      "name": "§9Blooming Peony Belt",
+      "lore": [
+        "§7Health: §r§c+10",
+        "§7Farming Fortune: §r§6+8 §r§9(+3)",
+        "§7Speed: §r§f+5 §r§9(+5)",
+        "",
+        "§6Piece Bonus: Salesperson",
+        "§7Complete §r§aGarden Visitor Offers §r§7to",
+        "§7gain §r§6 Farming Fortune§r§7.",
+        "",
+        "§7Piece Bonus: §r§6+9",
+        "§7Next Upgrade: §r§6+10 §r§8(§r§a404§r§7/§r§c500§r§8)",
+        "",
+        "§eRight-click to equip!",
+        "",
+        "§9§lRARE BELT"
+      ],
+      "id": "LOTUS_BELT"
+    },
+    {
+      "slot": 26,
+      "item": "paper",
+      "name": "§aBackwater Belt",
+      "lore": [
+        "§7Fishing Speed: §r§b+2",
+        "§7Sea Creature Chance: §r§3+1%",
+        "§7Treasure Chance: §r§6+0.1%",
+        "",
+        "§8Tiered Bonus: Swamp Soldier (0/8)",
+        "§7Increases damage dealt to §r§3Sea",
+        "§3Creatures §r§7by §r§a5%§r§7.",
+        "",
+        "§eRight-click to equip!",
+        "",
+        "§8This item can be reforged!",
+        "§a§lUNCOMMON BELT"
+      ],
+      "id": "BACKWATER_BELT"
+    },
+    {
+      "slot": 27,
+      "item": "paper",
+      "name": "§5Menacing Dragonfuse Glove",
+      "lore": [
+        "§7Health: §r§c+30",
+        "§7Defense: §r§a+5",
+        "§7Crit Chance: §r§9+1% §r§9(+1%)",
+        "§7Crit Damage: §r§9+9% §r§9(+4%)",
+        "",
+        "§7While equipped, upgrades the §r§6Aspect",
+        "§6of the Dragons §r§7with:",
+        " §r§c+35 Damage",
+        " §r§c+50 Strength",
+        " §r§dVery reduced ability knockback",
+        "",
+        "§eRight-click to equip!",
+        "",
+        "§8§l* §r§8Co-op Soulbound §r§8§l*",
+        "§5§lEPIC GLOVES"
+      ],
+      "id": "DRAGONFUSE_GLOVE"
+    },
+    {
+      "slot": 28,
+      "item": "paper",
+      "name": "§9Royal Titanium Gauntlet",
+      "lore": [
+        "§7Mining Speed: §r§6+38 §r§9(+8)",
+        "§7Mining Fortune: §r§6+12 §r§9(+2)",
+        "",
+        "§7Grants §r§6+10 Mining Fortune §r§7while",
+        "§7mining §r§2Mithril §r§7and §r§fTitanium§r§7.",
+        "",
+        "§6Full Set Bonus: True Dwarf (4/4)",
+        "§7Grants §r§6+50 Mining Speed §r§7and §r§6+40",
+        "§6Mining Fortune §r§7while in the §r§2Dwarven",
+        "§2Mines§r§7.",
+        "",
+        "§eRight-click to equip!",
+        "",
+        "§9Royal Bonus",
+        "§7Earn §r§2+15% ᠅ Mithril Powder §r§7from",
+        "§bMining Events §r§7in the §r§2Dwarven Mines§r§7.",
+        "",
+        "§8§l* §r§8Co-op Soulbound §r§8§l*",
+        "§9§lRARE GLOVES"
+      ],
+      "id": "TITANIUM_GAUNTLET"
+    },
+    {
+      "slot": 29,
+      "item": "paper",
+      "name": "§9Blended Ichthyic Gloves",
+      "lore": [
+        "§7Health: §r§c+10 §r§9(+2)",
+        "§7Defense: §r§a+1 §r§9(+1)",
+        "§7Strength: §r§c+1 §r§9(+1)",
+        "§7Crit Chance: §r§9+2% §r§9(+2%)",
+        "§7Crit Damage: §r§9+2% §r§9(+2%)",
+        "§7Attack Speed: §r§e+1% §r§9(+1%)",
+        "§7Intelligence: §r§b+1 §r§9(+1)",
+        "§7Fishing Speed: §r§b+6",
+        "§7Speed: §r§f+1 §r§9(+1)",
+        "",
+        "§eRight-click to equip!",
+        "",
+        "§9§lRARE GLOVES"
+      ],
+      "id": "ICHTHYIC_GLOVES"
+    },
+    {
+      "slot": 30,
+      "item": "paper",
+      "name": "§9Mangrove Grippers",
+      "lore": [
+        "§7Sweep: §r§2+1",
+        "§7Foraging Fortune: §r§6+5",
+        "",
+        "§eRight-click to equip!",
+        "",
+        "§8This item can be reforged!",
+        "§9§lRARE GLOVES"
+      ],
+      "id": "MANGROVE_GRIPPERS"
+    },
+    {
+      "slot": 31,
+      "item": "paper",
+      "name": "§9Squeaky Pesthunter's Gloves",
+      "lore": [
+        "§7Bonus Pest Chance: §r§2+6% §r§9(+1%)",
+        "§7Farming Fortune: §r§6+6 §r§9(+6)",
+        "",
+        "§7Decreases the spawn cooldown of §r§2",
+        "§2Pests §r§7by §r§a10%§r§7.",
+        "",
+        "§8Tiered Bonus: Eradicator (0/4)",
+        "§7Grants §r§6+0 Farming Fortune §r§7when",
+        "§7vacuuming up §r§2 Pests",
+        "",
+        "§eRight-click to equip!",
+        "",
+        "§9Squeaky Bonus",
+        "§2 Pests §r§7spawn §r§a2.5% §r§7faster.",
+        "",
+        "§9§lRARE GLOVES"
+      ],
+      "id": "PESTHUNTERS_GLOVES"
+    },
+    {
+      "slot": 32,
+      "item": "paper",
+      "name": "§9Clay Bracelet",
+      "lore": [
+        "§7Fishing Speed: §r§b+2",
+        "§7Trophy Chance: §r§6+1%",
+        "",
+        "§eRight-click to equip!",
+        "",
+        "§8This item can be reforged!",
+        "§9§lRARE BRACELET"
+      ],
+      "id": "CLAY_BRACELET"
+    },
+    {
+      "slot": 33,
+      "item": "blue_stained_glass_pane",
+      "name": "§aSlot 7 Gloves/Bracelet",
+      "lore": [
+        "§7Place a pair of gloves or a bracelet",
+        "§7here to add it to this set."
+      ]
+    },
+    {
+      "slot": 34,
+      "item": "paper",
+      "name": "§9Blooming Peony Bracelet",
+      "lore": [
+        "§7Health: §r§c+10",
+        "§7Farming Fortune: §r§6+8 §r§9(+3)",
+        "§7Speed: §r§f+5 §r§9(+5)",
+        "",
+        "§6Piece Bonus: Salesperson",
+        "§7Complete §r§aGarden Visitor Offers §r§7to",
+        "§7gain §r§6 Farming Fortune§r§7.",
+        "",
+        "§7Piece Bonus: §r§6+9",
+        "§7Next Upgrade: §r§6+10 §r§8(§r§a404§r§7/§r§c500§r§8)",
+        "",
+        "§eRight-click to equip!",
+        "",
+        "§9§lRARE BRACELET"
+      ],
+      "id": "LOTUS_BRACELET"
+    },
+    {
+      "slot": 35,
+      "item": "paper",
+      "name": "§aBackwater Gloves",
+      "lore": [
+        "§7Fishing Speed: §r§b+2",
+        "§7Sea Creature Chance: §r§3+1%",
+        "§7Treasure Chance: §r§6+0.1%",
+        "",
+        "§8Tiered Bonus: Swamp Soldier (0/8)",
+        "§7Increases damage dealt to §r§3Sea",
+        "§3Creatures §r§7by §r§a5%§r§7.",
+        "",
+        "§eRight-click to equip!",
+        "",
+        "§8This item can be reforged!",
+        "§a§lUNCOMMON GLOVES"
+      ],
+      "id": "BACKWATER_GLOVES"
+    },
+    {
+      "slot": 36,
+      "item": "gray_dye",
+      "name": "Slot 1:§r§a Ready",
+      "lore": [
+        "§7This slot is ready to be equipped.",
+        "",
+        "§eClick to equip!"
+      ]
+    },
+    {
+      "slot": 37,
+      "item": "gray_dye",
+      "name": "Slot 2:§r§a Ready",
+      "lore": [
+        "§7This slot is ready to be equipped.",
+        "",
+        "§eClick to equip!"
+      ]
+    },
+    {
+      "slot": 38,
+      "item": "gray_dye",
+      "name": "Slot 3:§r§a Ready",
+      "lore": [
+        "§7This slot is ready to be equipped.",
+        "",
+        "§eClick to equip!"
+      ]
+    },
+    {
+      "slot": 39,
+      "item": "gray_dye",
+      "name": "Slot 4:§r§a Ready",
+      "lore": [
+        "§7This slot is ready to be equipped.",
+        "",
+        "§eClick to equip!"
+      ]
+    },
+    {
+      "slot": 40,
+      "item": "gray_dye",
+      "name": "Slot 5:§r§a Ready",
+      "lore": [
+        "§7This slot is ready to be equipped.",
+        "",
+        "§eClick to equip!"
+      ]
+    },
+    {
+      "slot": 41,
+      "item": "gray_dye",
+      "name": "Slot 6:§r§a Ready",
+      "lore": [
+        "§7This slot is ready to be equipped.",
+        "",
+        "§eClick to equip!"
+      ]
+    },
+    {
+      "slot": 42,
+      "item": "gray_dye",
+      "name": "Slot 7:§r§a Ready",
+      "lore": [
+        "§7This slot is ready to be equipped.",
+        "",
+        "§eClick to equip!"
+      ]
+    },
+    {
+      "slot": 43,
+      "item": "lime_dye",
+      "name": "Slot 8:§r§a Equipped",
+      "lore": [
+        "§7This slot contains your current set.",
+        "",
+        "§eClick to unequip!"
+      ]
+    },
+    {
+      "slot": 44,
+      "item": "gray_dye",
+      "name": "Slot 9:§r§a Ready",
+      "lore": [
+        "§7This slot is ready to be equipped.",
+        "",
+        "§eClick to equip!"
+      ]
+    },
+    {
+      "slot": 45,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 46,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 47,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 48,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 49,
+      "item": "barrier",
+      "name": "§cClose"
+    },
+    {
+      "slot": 50,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 51,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 52,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 53,
+      "item": "arrow",
+      "name": "§aNext Page",
+      "lore": [
+        "§ePage 2"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "size": [350, 196],
+  "objects": {
+    "collections": { "rect": [28, 10, 96, 32], "plate": [76, 41] },
+    "calendar":    { "rect": [27, 50, 49, 50], "plate": [51, 92] },
+    "skills":      { "rect": [82, 50, 48, 50], "plate": [106, 97] },
+    "bags":        { "rect": [33, 102, 40, 28], "plate": [53, 126] },
+    "pets":        { "rect": [90, 114, 48, 26], "plate": [114, 138] },
+    "storage":     { "rect": [3, 136, 90, 44], "plate": [48, 178] },
+    "leveling":    { "rect": [150, 2, 52, 50] },
+    "stats":       { "rect": [158, 70, 32, 72], "plate": [174, 127] },
+    "bestiary":    { "rect": [225, 10, 100, 34], "plate": [292, 41] },
+    "recipes":     { "rect": [222, 55, 52, 43], "plate": [242, 52] },
+    "quests":      { "rect": [285, 55, 36, 45], "plate": [303, 98] },
+    "fast_travel": { "rect": [222, 98, 88, 42], "plate": [262, 138] },
+    "loadouts":    { "rect": [320, 98, 30, 64], "plate": [334, 160] },
+    "crafting":    { "rect": [252, 148, 34, 34], "plate": [269, 180] },
+    "bank":        { "rect": [294, 148, 34, 40], "plate": [311, 185] },
+    "codex":       { "rect": [164, 143, 26, 30] },
+    "crafts":      { "rect": [131, 155, 16, 24] },
+    "chronicle":   { "rect": [147, 152, 15, 20] },
+    "hud":         { "rect": [189, 152, 15, 20] },
+    "config":      { "rect": [204, 155, 16, 24] },
+    "mirror":      { "rect": [224, 150, 24, 44] }
+  },
+  "altar": [177, 177],
+  "medallion": [174.5, 29.5, 17.5],
+  "fires": [
+    { "rect": [139, 72, 22, 42], "kind": "orange" },
+    { "rect": [186, 72, 22, 42], "kind": "orange" },
+    { "rect": [3, 46, 22, 26], "kind": "orange" },
+    { "rect": [323, 46, 24, 28], "kind": "orange" },
+    { "rect": [162, 138, 30, 34], "kind": "purple" }
+  ],
+  "window": [29, 52, 45, 46],
+  "pet": [88, 112, 52, 28]
+}

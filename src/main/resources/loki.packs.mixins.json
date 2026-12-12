@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "br.com.crowrvo.loki.packs.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["ConditionalPropertiesMixin", "EquipmentLayerMixin", "ItemModelResolverMixin", "ItemModelsMixin", "RangePropertiesMixin", "SelectPropertiesMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

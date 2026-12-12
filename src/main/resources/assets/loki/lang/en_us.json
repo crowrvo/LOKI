@@ -1,0 +1,22 @@
+{
+  "key.loki.codex_recipe": "Codex: recipe of hovered item",
+  "key.loki.codex_uses": "Codex: uses of hovered item",
+  "key.loki.codex_favorite": "Codex: favorite hovered item",
+  "key.loki.codex_pin": "Codex: pin hovered item to the craft list",
+  "key.loki.menu.character": "Character panel",
+  "key.loki.menu.journal": "Journal panel",
+  "key.loki.menu.social": "Social panel",
+  "key.loki.menu.skyblock_menu": "SkyBlock Menu",
+  "key.loki.menu.skills": "Skills",
+  "key.loki.menu.collections": "Collections",
+  "key.loki.menu.pets": "Pets",
+  "key.loki.menu.storage": "Storage",
+  "key.loki.menu.wardrobe": "Wardrobe",
+  "key.loki.menu.equipment": "Equipment",
+  "key.loki.menu.heart": "Heart of the Mountain / Forest",
+  "key.loki.menu.calendar": "Calendar",
+  "key.loki.menu.bazaar": "Bazaar",
+  "key.loki.menu.auction_house": "Auction House",
+  "key.category.loki.main": "LOKI",
+  "key.loki.lock_item": "Lock / unlock item"
+}

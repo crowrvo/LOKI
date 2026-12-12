@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "br.com.crowrvo.loki.dev.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["DataLogHudMixin", "DataLogBossMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

@@ -1,0 +1,131 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+repositories {
+	maven { url = 'https://maven.terraformersmc.com/releases' }
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	implementation "com.terraformersmc:modmenu:${project.modmenu_version}"
+
+	testImplementation platform("org.junit:junit-bom:${project.junit_version}")
+	testImplementation 'org.junit.jupiter:junit-jupiter'
+	testImplementation 'org.junit.jupiter:junit-jupiter-params'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+	useJUnitPlatform()
+}
+
+def pvKey = tasks.register('pvKey') {
+	def key = providers.gradleProperty('lokiPvKey').orElse('')
+	def out = layout.buildDirectory.dir('generated/pvkey')
+	inputs.property 'key', key
+	outputs.dir out
+	doLast {
+		def file = out.get().file('loki/pv.key').asFile
+		file.parentFile.mkdirs()
+		file.text = key.get()
+	}
+}
+
+processResources {
+	def version = project.version
+	inputs.property "version", version
+
+	filesMatching("fabric.mod.json") {
+		expand "version": version
+	}
+	from(pvKey)
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+}
+
+java {
+	withSourcesJar()
+
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+	from("LICENSE") {
+		rename { "${it}_loki" }
+	}
+}
+
+def modsDir = providers.gradleProperty('lokiModsDir')
+def releaseDir = providers.gradleProperty('lokiReleaseModsDir')
+
+def clearLoki = { String dir ->
+	new File(dir).listFiles({ f -> f.name ==~ /loki-.*\.jar/ } as FileFilter)?.each {
+		if (!it.delete()) System.err.println("WARNING: could not remove ${it.name} (game still open?). Delete it before launching or Fabric may load the old build.")
+	}
+}
+
+def devPack = tasks.register('devPack', Sync) {
+	enabled = modsDir.present
+	from(tasks.named('processResources')) { include 'assets/**' }
+	from 'tools/devpack'
+	into modsDir.map { "$it/../resourcepacks/loki-dev" }.orElse('build/devpack-disabled')
+}
+
+def deployMod = tasks.register('deployMod', Copy) {
+	enabled = modsDir.present
+	from tasks.named("jar")
+	into modsDir.orElse('build/deploy-disabled')
+	rename { name -> name.replace('.jar', "+dev${System.currentTimeMillis()}.jar") }
+	def dir = modsDir.orNull
+	doFirst { clearLoki(dir) }
+	finalizedBy devPack
+}
+tasks.named('build') { finalizedBy deployMod }
+
+tasks.register('release', Copy) {
+	enabled = releaseDir.present
+	dependsOn 'build'
+	from tasks.named("jar")
+	into releaseDir.orElse('build/release-disabled')
+	def dir = releaseDir.orNull
+	doFirst { clearLoki(dir) }
+}
+
+tasks.register('hotswap') {
+	enabled = modsDir.present
+	dependsOn 'classes', devPack
+	def mods = modsDir.orNull
+	def classesDir = layout.buildDirectory.dir('classes/java/main').get().asFile.path
+	def tool = file('tools/HotSwap.java').path
+	def log = layout.buildDirectory.file('hotswap.log').get().asFile
+	doLast {
+		def ask = { ->
+			try {
+				new Socket(InetAddress.loopbackAddress, 5006).withCloseable { it.inputStream.getText('UTF-8') }
+			} catch (ConnectException ignored) {
+				null
+			}
+		}
+		def report = ask()
+		if (report == null) {
+			def java = ProcessHandle.current().info().command().orElse('java')
+			def agent = new ProcessBuilder(java, tool, mods, classesDir)
+					.redirectErrorStream(true).redirectOutput(log).start()
+			for (int i = 0; i < 100 && report == null; i++) {
+				if (!agent.alive) throw new GradleException("Hotswap agent exited (game running with JDWP on 5005?):\n${log.text}")
+				Thread.sleep(200)
+				report = ask()
+			}
+			if (report == null) throw new GradleException("Hotswap agent did not answer, see ${log}")
+		}
+		print report
+		println 'Assets synced to resourcepacks/loki-dev: F3+T to reload'
+	}
+}

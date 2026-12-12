@@ -1,0 +1,405 @@
+{
+  "title": "SkyBlock Menu",
+  "type": "ContainerScreen",
+  "size": 54,
+  "slots": [
+    {
+      "slot": 0,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 1,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 2,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 3,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 4,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 5,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 6,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 7,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 8,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 9,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 10,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 11,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 12,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 13,
+      "item": "player_head",
+      "name": "§aStats & Equipment",
+      "lore": [
+        "§7View your equipment, stats,",
+        "§7achievements, and more!",
+        "",
+        " §r§a Rift Time §r§f3,575.4s",
+        " §r§5 Rift Damage §r§f23",
+        " §r§f Speed §r§f144",
+        " §r§b Intelligence §r§f73",
+        " §r§b Magic Find §r§f25",
+        " §r§b Mana Regen §r§f104%",
+        " §r§c Hearts §r§f13",
+        "",
+        "§7Progress to Level 343:",
+        "§3§l§m                         §r §r§b99§r§3/§r§b100 §r§bXP",
+        "",
+        "§8Also accessible via /stats",
+        "",
+        "§eClick to view!"
+      ]
+    },
+    {
+      "slot": 14,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 15,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 16,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 17,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 18,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 19,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 20,
+      "item": "diamond_sword",
+      "name": "§aYour Skills",
+      "lore": [
+        "§7View your Skill progression and",
+        "§7rewards.",
+        "",
+        "§647.7 Skill Avg. §r§8(non-cosmetic)",
+        "",
+        "§8Also accessible via /skills.",
+        "",
+        "§eClick to view!"
+      ]
+    },
+    {
+      "slot": 21,
+      "item": "painting",
+      "name": "§aCollections",
+      "lore": [
+        "§7View all of the items available in",
+        "§7SkyBlock. Collect more of an item to",
+        "§7unlock rewards on your way to",
+        "§7becoming a master of SkyBlock!",
+        "",
+        "§7Collections Unlocked: §r§e97.8§r§6%",
+        "§2§l§m                         §r §r§e89§r§6/§r§e91",
+        "",
+        "§8Also accessible via /collection.",
+        "",
+        "§eClick to view!"
+      ]
+    },
+    {
+      "slot": 22,
+      "item": "player_head",
+      "name": "§aSkyBlock Leveling",
+      "lore": [
+        "§7Your SkyBlock Level: §r§8[§r§d342§r§8]",
+        "",
+        "§7Determine how far you've",
+        "§7progressed in SkyBlock and earn",
+        "§7rewards from completing unique",
+        "§7tasks.",
+        "",
+        "§7Progress to Level 343:",
+        "§3§l§m                         §r §r§b99§r§3/§r§b100 §r§bXP"
+      ]
+    },
+    {
+      "slot": 23,
+      "item": "writable_book",
+      "name": "§aRift Guide",
+      "lore": [
+        "§7Worried you missed something? The",
+        "§dWizards §r§7prepared a book for you to",
+        "§7fill with checkmarks!",
+        "",
+        "§eClick to view!"
+      ]
+    },
+    {
+      "slot": 24,
+      "item": "ender_chest",
+      "name": "§aRift Storage",
+      "lore": [
+        "§7Store items here, it's free real",
+        "§7estate!",
+        "",
+        "§eClick to view!"
+      ]
+    },
+    {
+      "slot": 25,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 26,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 27,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 28,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 29,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 31,
+      "item": "crafting_table",
+      "name": "§aCrafting Table",
+      "lore": [
+        "§7Opens the crafting grid.",
+        "",
+        "§8Also accessible via /craft",
+        "",
+        "§eClick to open!"
+      ]
+    },
+    {
+      "slot": 32,
+      "item": "player_head",
+      "name": "§7[Lvl 100] §r§5Montezuma",
+      "lore": [
+        "§8Fractured Soul Pet",
+        "",
+        "§7Found: §r§99/9 Soul Pieces",
+        "",
+        "§7Rift Time: §r§a+145s",
+        "§7Mana Regen: §r§b+18%",
+        "",
+        "§6Nine Lives",
+        "§7Gain §r§a+15 Rift Time §r§7per soul piece.",
+        "",
+        "§6Trickery",
+        "§7Gain §r§b+2 Mana Regen §r§7per soul piece",
+        "§7found.",
+        "",
+        "§b§lMAX LEVEL",
+        "§8▸ 18,608,500 XP",
+        "",
+        "§eClick to hide!"
+      ]
+    },
+    {
+      "slot": 33,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 34,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 35,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 36,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 37,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 38,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 39,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 40,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 41,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 42,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 43,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 44,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 45,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 46,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 47,
+      "item": "player_head",
+      "name": "§aBack to Hub",
+      "lore": [
+        "§7Get out of this weird place because",
+        "§7you're freaked out.",
+        "",
+        "§eClick to warp!"
+      ]
+    },
+    {
+      "slot": 48,
+      "item": "name_tag",
+      "name": "§aProfile Management",
+      "lore": [
+        "§7You can have multiple SkyBlock",
+        "§7profiles at the same time.",
+        "",
+        "§7Each profile has its own island,",
+        "§7inventory, quest log...",
+        "",
+        "§7Profiles: §r§e3§r§6/§r§e4",
+        "§7Playing on: §r§aPeach",
+        "",
+        "§bPlay with friends using /coopadd <name>!",
+        "",
+        "§8Also accessible via /profiles",
+        "",
+        "§eClick to view!"
+      ]
+    },
+    {
+      "slot": 49,
+      "item": "barrier",
+      "name": "§cClose"
+    },
+    {
+      "slot": 50,
+      "item": "redstone_torch",
+      "name": "§aSettings",
+      "lore": [
+        "§7View and edit your SkyBlock settings.",
+        "",
+        "§8Also accessible via /viewsettings.",
+        "",
+        "§eClick to view!"
+      ]
+    },
+    {
+      "slot": 51,
+      "item": "cookie",
+      "name": "§6Booster Cookie",
+      "lore": [
+        "§7Obtain the §r§dCookie Buff §r§7from Booster",
+        "§7Cookies in the hub's Community Shop.",
+        "",
+        "§7Status: §r§cNot active!",
+        "§7Bits Available: §r§b31,859",
+        "",
+        "§8Also accessible via /boostercookie",
+        "",
+        "§cUnavailable in the Rift!"
+      ]
+    },
+    {
+      "slot": 52,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 53,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    }
+  ]
+}

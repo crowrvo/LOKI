@@ -1,0 +1,480 @@
+{
+  "title": "SkyBlock Menu",
+  "type": "ContainerScreen",
+  "size": 54,
+  "slots": [
+    {
+      "slot": 0,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 1,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 2,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 3,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 4,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 5,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 6,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 7,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 8,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 9,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 10,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 11,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 12,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 13,
+      "item": "player_head",
+      "name": "§aStats & Equipment",
+      "lore": [
+        "§7View your equipment, stats,",
+        "§7achievements, and more!",
+        "",
+        " §r§f Speed §r§f395.37",
+        " §r§c Strength §r§f467.38",
+        " §r§a Defense §r§f585",
+        " §r§9 Crit Damage §r§f469.77%",
+        " §r§9 Crit Chance §r§f115.5%",
+        " §r§c Health §r§f2,144",
+        " §r§b Intelligence §r§f219",
+        " §r§8and more...",
+        "",
+        "§8Also accessible via /stats",
+        "",
+        "§eClick to view!"
+      ]
+    },
+    {
+      "slot": 14,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 15,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 16,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 17,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 18,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 19,
+      "item": "diamond_sword",
+      "name": "§aYour Skills",
+      "lore": [
+        "§7View your Skill progression and",
+        "§7rewards.",
+        "",
+        "§625 Skill Avg. §r§8(non-cosmetic)",
+        "",
+        "§8Also accessible via /skills.",
+        "",
+        "§eClick to view!"
+      ]
+    },
+    {
+      "slot": 20,
+      "item": "painting",
+      "name": "§aCollections",
+      "lore": [
+        "§7View all of the items available in",
+        "§7SkyBlock. Collect more of an item to",
+        "§7unlock rewards on your way to",
+        "§7becoming a master of SkyBlock!",
+        "",
+        "§7Collections Unlocked: §r§e72.2§r§6%",
+        "§2§l§m                   §r§f§l§m      §r §r§e65§r§6/§r§e90",
+        "",
+        "§8Also accessible via /collection.",
+        "",
+        "§eClick to view!"
+      ]
+    },
+    {
+      "slot": 21,
+      "item": "book",
+      "name": "§aRecipe Book",
+      "lore": [
+        "§7Through your adventure, you will",
+        "§7unlock recipes for all kinds of",
+        "§7special items! You can view how to",
+        "§7craft these items here.",
+        "",
+        "§7Recipes Unlocked: §r§e56.3§r§6%",
+        "§2§l§m               §r§f§l§m          §r §r§e577§r§6/§r§e1k",
+        "",
+        "§8Also accessible via /recipes.",
+        "",
+        "§eClick to view!"
+      ]
+    },
+    {
+      "slot": 22,
+      "item": "player_head",
+      "name": "§aSkyBlock Leveling",
+      "lore": [
+        "§7Your SkyBlock Level: §r§8[§r§e106§r§8]",
+        "",
+        "§7Determine how far you've",
+        "§7progressed in SkyBlock and earn",
+        "§7rewards from completing unique",
+        "§7tasks.",
+        "",
+        "§7Progress to Level 107:",
+        "§3§l§m             §r§f§l§m            §r §r§b52§r§3/§r§b100 §r§bXP",
+        "",
+        "§8Also accessible via /levels",
+        "",
+        "§eClick to view!"
+      ]
+    },
+    {
+      "slot": 23,
+      "item": "writable_book",
+      "name": "§aQuests & Chapters",
+      "lore": [
+        "§7Each island has its own series of",
+        "§bChapters §r§7for you to complete!",
+        "",
+        "§7Complete tasks within a Chapter to",
+        "§7earn small §r§6rewards§r§7, or complete",
+        "§7entire Chapters to earn big ones!",
+        "",
+        "§7Some islands also have §r§aQuests §r§7for",
+        "§7you to complete! Some items can only",
+        "§7be obtained through Quests.",
+        "",
+        "§eClick to view!"
+      ]
+    },
+    {
+      "slot": 24,
+      "item": "clock",
+      "name": "§aCalendar and Events",
+      "lore": [
+        "§7View the SkyBlock Calendar, upcoming",
+        "§7events, and event rewards!",
+        "",
+        "§7Date: §r§a13th Late Summer 530",
+        "",
+        "§7Active Event: §r§d5th Grand Feast",
+        "§7Ends in: §r§e4d 1h 35m 58s",
+        "",
+        "§7Next Event: §r§b443rd Election Booth Opens",
+        "§7Starting in: §r§e4h 35m 59s",
+        "",
+        "§8Also accessible via /calendar",
+        "",
+        "§eClick to view!"
+      ]
+    },
+    {
+      "slot": 25,
+      "item": "chest",
+      "name": "§aStorage",
+      "lore": [
+        "§7Store global items that you want to",
+        "§7access at any time from anywhere",
+        "§7here.",
+        "",
+        "§8Also accessible via /storage",
+        "",
+        "§eClick to view!"
+      ]
+    },
+    {
+      "slot": 26,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 27,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 28,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 29,
+      "item": "player_head",
+      "name": "§aYour Bags",
+      "lore": [
+        "§7Different bags allow you to store",
+        "§7many different items inside!",
+        "",
+        "§8Also accessible via /bags",
+        "",
+        "§eClick to open!"
+      ]
+    },
+    {
+      "slot": 30,
+      "item": "bone",
+      "name": "§aPets",
+      "lore": [
+        "§7View and manage all of your Pets.",
+        "",
+        "§7Level up your pets faster by gaining",
+        "§7XP in their favorite skill!",
+        "",
+        "§7Selected pet: §r§6Wolf",
+        "",
+        "§7Progress to Level 73: §r§e27.4%",
+        "§2§l§m       §r§f§l§m                  §r §r§e65,132.2§r§6/§r§e237.7k",
+        "",
+        "§8Also accessible via /pets.",
+        "",
+        "§eClick to view!"
+      ]
+    },
+    {
+      "slot": 31,
+      "item": "crafting_table",
+      "name": "§aCrafting Table",
+      "lore": [
+        "§7Opens the crafting grid.",
+        "",
+        "§8Also accessible via /craft",
+        "",
+        "§eClick to open!"
+      ]
+    },
+    {
+      "slot": 32,
+      "item": "barrel",
+      "name": "§aLoadouts",
+      "lore": [
+        "§7View and edit preset armor and",
+        "§7equipment sets with other settings to",
+        "§7make switching activities easy.",
+        "",
+        "§8Also accessible via /loadouts",
+        "",
+        "§eClick to view!"
+      ]
+    },
+    {
+      "slot": 33,
+      "item": "gray_dye",
+      "name": "§cPersonal Bank",
+      "lore": [
+        "§7Contact your Banker from anywhere.",
+        "",
+        "§cRequires §r§aEmerald Collection VI"
+      ]
+    },
+    {
+      "slot": 34,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 35,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 36,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 37,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 38,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 39,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 40,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 41,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 42,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 43,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 44,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 45,
+      "item": "player_head",
+      "name": "§bAdvent Calendar 2026",
+      "lore": [
+        "§7Unlock cool rewards every day",
+        "§7throughout the holidays! Each day is",
+        "§7claimable once per account.",
+        "",
+        "§7Days until Christmas: §r§e18",
+        "",
+        "§eClick to view!"
+      ]
+    },
+    {
+      "slot": 46,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 47,
+      "item": "player_head",
+      "name": "§bFast Travel",
+      "lore": [
+        "§7Teleport to islands you've already",
+        "§7visited.",
+        "",
+        "§8Also accessible via /warp",
+        "",
+        "§8Right-click for hub warp!",
+        "§eClick to pick location!"
+      ]
+    },
+    {
+      "slot": 48,
+      "item": "name_tag",
+      "name": "§aProfile Management",
+      "lore": [
+        "§7You can have multiple SkyBlock",
+        "§7profiles at the same time.",
+        "",
+        "§7Each profile has its own island,",
+        "§7inventory, quest log...",
+        "",
+        "§7Profiles: §r§e2§r§6/§r§e4",
+        "§7Playing on: §r§aStrawberry",
+        "",
+        "§bPlay with friends using /coopadd <name>!",
+        "",
+        "§8Also accessible via /profiles",
+        "",
+        "§eClick to view!"
+      ]
+    },
+    {
+      "slot": 49,
+      "item": "barrier",
+      "name": "§cClose"
+    },
+    {
+      "slot": 50,
+      "item": "redstone_torch",
+      "name": "§aSettings",
+      "lore": [
+        "§7View and edit your SkyBlock settings.",
+        "",
+        "§8Also accessible via /viewsettings.",
+        "",
+        "§eClick to view!"
+      ]
+    },
+    {
+      "slot": 51,
+      "item": "cookie",
+      "name": "§6Booster Cookie",
+      "lore": [
+        "§7Obtain the §r§dCookie Buff §r§7from Booster",
+        "§7Cookies in the hub's Community Shop.",
+        "",
+        "§7Status: §r§cNot active!",
+        "§7Bits Available: §r§b4,769",
+        "",
+        "§8Also accessible via /boostercookie",
+        "",
+        "§eClick to view!"
+      ]
+    },
+    {
+      "slot": 52,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 53,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    }
+  ]
+}

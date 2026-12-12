@@ -1,0 +1,358 @@
+{
+  "title": "Golemforge ➜ Chapter I",
+  "type": "ContainerScreen",
+  "size": 54,
+  "slots": [
+    {
+      "slot": 0,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 1,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 2,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 3,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 4,
+      "item": "player_head",
+      "name": "§eChapter I",
+      "lore": [
+        "§8Golemforge",
+        "",
+        "§7Begin your journey into the mines.",
+        "",
+        "§7Chapter I Progress: §r§e14.3§r§6%",
+        "§2§l§m    §r§f§l§m                     §r §r§e1§r§6/§r§e7"
+      ]
+    },
+    {
+      "slot": 5,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 6,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 7,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 8,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 9,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 10,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 11,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 12,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 13,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 14,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 15,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 16,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 17,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 18,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 19,
+      "item": "gray_dye",
+      "name": "§cEnter the Copper Mine",
+      "lore": [
+        "§7You can mine the veins here to",
+        "§7increase your §r§6Copper Collection§r§7.",
+        "",
+        "§7Reward:",
+        "  §r§8+§r§3100 §r§7Mining Experience"
+      ]
+    },
+    {
+      "slot": 20,
+      "item": "gray_dye",
+      "name": "§cReach Copper Ingot Collection I",
+      "lore": [
+        "§7You can find a variety of useful",
+        "§7mining items in this collection.",
+        "",
+        "§7Reward:",
+        "  §r§8+§r§3100 §r§7Mining Experience"
+      ]
+    },
+    {
+      "slot": 21,
+      "item": "lime_dye",
+      "name": "§aBuy a Better Pickaxe",
+      "lore": [
+        "§7A merchant in the §r§7 §r§6Golemforge",
+        "§7village sells one.",
+        "",
+        "§7Reward:",
+        "  §r§8+§r§3100 §r§7Mining Experience",
+        "",
+        "§a§lCLAIMED"
+      ]
+    },
+    {
+      "slot": 22,
+      "item": "gray_dye",
+      "name": "§cHold a Golemheart Ripper",
+      "lore": [
+        "§7Used to harvest §r§aGolemhearts §r§7if",
+        "§7handled carefully. The recipe to",
+        "§7make one is found in §r§6Copper Ingot",
+        "§6Collection II§r§7.",
+        "",
+        "§7Reward:",
+        "  §r§8+§r§3100 §r§7Mining Experience"
+      ]
+    },
+    {
+      "slot": 23,
+      "item": "gray_dye",
+      "name": "§cExtract a Golemheart",
+      "lore": [
+        "§7You can find the §r§7 §r§6Golemheart Mine",
+        "§7at the back of the village.",
+        "",
+        "§7Reward:",
+        "  §r§8+§r§3100 §r§7Mining Experience"
+      ]
+    },
+    {
+      "slot": 24,
+      "item": "gray_dye",
+      "name": "§cForge a Copper Golem Pet",
+      "lore": [
+        "§7Visit §r§eGolemsmith Gertrude §r§7in the",
+        "§7village to learn how.",
+        "",
+        "§7Reward:",
+        "  §r§8+§r§3100 §r§7Mining Experience"
+      ]
+    },
+    {
+      "slot": 25,
+      "item": "gray_dye",
+      "name": "§cSummon a Copper Golem Pet",
+      "lore": [
+        "§7Summoned from the Pets menu, found",
+        "§7within your §r§aSkyBlock Menu§r§7.",
+        "",
+        "§7Reward:",
+        "  §r§8+§r§3100 §r§7Mining Experience"
+      ]
+    },
+    {
+      "slot": 26,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 27,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 28,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 29,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 30,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 31,
+      "item": "ender_chest",
+      "name": "§cCompletion Rewards",
+      "lore": [
+        "§8Chapter I",
+        "",
+        "§7Obtain rewards for completing all",
+        "§7tasks in this Chapter!",
+        "",
+        "§7Chapter I Progress: §r§e14.3§r§6%",
+        "§2§l§m    §r§f§l§m                     §r §r§e1§r§6/§r§e7",
+        "",
+        "§7Rewards:",
+        "  §r§bChapter II",
+        "  §r§9Travel Scroll to the Golemforge",
+        "  §r§8+§r§aAccess to the §r§7 §r§fIron Mine",
+        "  §r§8+§r§b5 SkyBlock XP",
+        "",
+        "§cComplete all tasks to claim!"
+      ]
+    },
+    {
+      "slot": 32,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 33,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 34,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 35,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 36,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 37,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 38,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 39,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 40,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 41,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 42,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 43,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 44,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 45,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 46,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 47,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 48,
+      "item": "arrow",
+      "name": "§aGo Back",
+      "lore": [
+        "§7To Golemforge"
+      ]
+    },
+    {
+      "slot": 49,
+      "item": "barrier",
+      "name": "§cClose"
+    },
+    {
+      "slot": 50,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 51,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 52,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 53,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    }
+  ]
+}

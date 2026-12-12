@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "br.com.crowrvo.loki.title.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["LoadingOverlayMixin", "LogoRendererMixin", "TitleButtonMixin", "TitleScreenMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

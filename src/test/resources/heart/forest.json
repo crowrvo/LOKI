@@ -1,0 +1,738 @@
+{
+  "title": "Heart of the Forest",
+  "type": "ContainerScreen",
+  "size": 54,
+  "slots": [
+    {
+      "slot": 0,
+      "item": "lime_stained_glass_pane",
+      "count": 5,
+      "name": "§aTier 5",
+      "lore": [
+        "§7You have unlocked this tier. All",
+        "§7perks and abilities on this tier are",
+        "§7available for unlocking with §r§aToken of",
+        "§athe Forest§r§7.",
+        "",
+        "§7Rewards",
+        "§8+§r§a2 §r§aToken of the Forest",
+        "§8+§r§b90 SkyBlock XP",
+        "§8+§r§aForaging Clover Emblem §r§7§l☘",
+        "",
+        "§a§lUNLOCKED"
+      ]
+    },
+    {
+      "slot": 1,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 2,
+      "item": "oak_log",
+      "name": "§aTree Whisperer",
+      "lore": [
+        "§aFig§r§7 and §r§2Mangrove Tree Gifts §r§7give",
+        "§a+§r§a200 §r§3Forest Whispers §r§7and §r§6Helix Tree",
+        "§6Gifts §r§7give §r§a+§r§a200 §r§6Desert Whispers§r§7.",
+        "",
+        "§a§lENABLED",
+        "",
+        "§eRight-click to §r§cdisable§r§e!"
+      ]
+    },
+    {
+      "slot": 3,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 4,
+      "item": "paper",
+      "name": "§eCenter of the Forest",
+      "lore": [
+        "§7Level 2§r§8/5",
+        "",
+        "§8+§r§c1 Axe Ability Level",
+        "§8+§r§a1 §r§aToken of the Forest",
+        "§8+§r§b60 SkyBlock XP",
+        "",
+        "§a=====[ §r§a§lUPGRADE §r§a]=====",
+        "§7Level 3§r§8/5",
+        "",
+        "§3+20 Forest Whispers §r§7per §r§aFig§r§7 and",
+        "§2Mangrove §r§7Tree Gift.",
+        "§3+2 Forest Whispers §r§7per §r§aFig§r§7 and",
+        "§2Mangrove §r§7log cut.",
+        "§6+20 Desert Whispers §r§7per §r§6Helix §r§7Tree",
+        "§7Gift.",
+        "§6+2 Desert Whispers §r§7per §r§6Helix §r§7log cut.",
+        "§8+§r§b50 SkyBlock XP",
+        "",
+        "§7Cost",
+        "§3100,000 Forest Whispers",
+        "",
+        "§eLeft-click to upgrade!"
+      ]
+    },
+    {
+      "slot": 5,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 6,
+      "item": "oak_log",
+      "name": "§aFree Trial",
+      "lore": [
+        "§7The first §r§2Tree Gift §r§7you obtain every",
+        "§7day will contain a §r§2Basic Safari Ticket§r§7.",
+        "",
+        "§cResets in: 9h 46m",
+        "",
+        "§a§lENABLED",
+        "",
+        "§eRight-click to §r§cdisable§r§e!"
+      ]
+    },
+    {
+      "slot": 7,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 8,
+      "item": "arrow",
+      "name": "§aScroll Up",
+      "lore": [
+        "§eLeft-click §r§7to scroll up!",
+        "",
+        "§eRight-click §r§7to go to the top tier!"
+      ]
+    },
+    {
+      "slot": 9,
+      "item": "lime_stained_glass_pane",
+      "count": 4,
+      "name": "§aTier 4",
+      "lore": [
+        "§7You have unlocked this tier. All",
+        "§7perks and abilities on this tier are",
+        "§7available for unlocking with §r§aToken of",
+        "§athe Forest§r§7.",
+        "",
+        "§7Rewards",
+        "§8+§r§a2 §r§aToken of the Forest",
+        "§8+§r§b75 SkyBlock XP",
+        "§aAccess to §r§6Torrhus Canyon",
+        "",
+        "§a§lUNLOCKED"
+      ]
+    },
+    {
+      "slot": 10,
+      "item": "oak_log",
+      "name": "§aLottery",
+      "lore": [
+        "§7Every SkyBlock day, you receive a",
+        "§7random effect.",
+        "",
+        "§7Possible Buffs",
+        "§8 ■ §r§7Gain §r§6+50 Fig Fortune§r§7.",
+        "§8 ■ §r§7Gain §r§6+50 Mangrove Fortune§r§7.",
+        "§8 ■ §r§7Gain §r§6+50 Helix Fortune§r§7.",
+        "§8 ■ §r§7Gain §r§2+10 Sweep§r§7.",
+        "",
+        "§aYour Current Effect",
+        "§8 ■ §r§7Gain §r§6+50 Mangrove Fortune§r§7.",
+        "",
+        "§a§lENABLED",
+        "",
+        "§eRight-click to §r§cdisable§r§e!"
+      ]
+    },
+    {
+      "slot": 11,
+      "item": "oak_log",
+      "name": "§aForaging Madness",
+      "lore": [
+        "§7Increase §r§2 Sweep §r§7by §r§a10§r§7 and §r§6",
+        "§6Foraging Fortune §r§7by §r§a50§r§7.",
+        "",
+        "§a§lENABLED",
+        "",
+        "§eRight-click to §r§cdisable§r§e!"
+      ]
+    },
+    {
+      "slot": 12,
+      "item": "paper",
+      "name": "§eIron Lungs",
+      "lore": [
+        "§7Level 1§r§8/50",
+        "",
+        "§7Grants §r§31 Respiration§r§7.",
+        "",
+        "§a=====[ §r§a§lUPGRADE §r§a]=====",
+        "§7Level 2§r§8/50",
+        "",
+        "§7Grants §r§32 Respiration§r§7.",
+        "",
+        "§7Cost",
+        "§624 Desert Whispers",
+        "",
+        "§a§lENABLED",
+        "",
+        "§eRight-click to §r§cdisable§r§e!",
+        "§eLeft-click to upgrade!",
+        "§eShift Left-click to upgrade 10 levels!"
+      ]
+    },
+    {
+      "slot": 13,
+      "item": "paper",
+      "name": "§e250 Gifts",
+      "lore": [
+        "§7Level 5§r§8/40",
+        "",
+        "§7Your first §r§a250 §r§7Tree Gifts of the day",
+        "§7grant §r§a5% §r§7more §r§eLoot §r§7and §r§a20 §r§7extra",
+        "§3Forest §r§7or §r§6Desert Whispers§r§7.",
+        "",
+        "§7Gifts Remaining: §r§a250",
+        "",
+        "§cResets in: 9h 46m",
+        "",
+        "§a=====[ §r§a§lUPGRADE §r§a]=====",
+        "§7Level 6§r§8/40",
+        "",
+        "§7Your first §r§a250 §r§7Tree Gifts of the day",
+        "§7grant §r§a6% §r§7more §r§eLoot §r§7and §r§a20 §r§7extra",
+        "§3Forest §r§7or §r§6Desert Whispers§r§7.",
+        "",
+        "§7Cost",
+        "§6393 Desert Whispers",
+        "",
+        "§a§lENABLED",
+        "",
+        "§eRight-click to §r§cdisable§r§e!",
+        "§eLeft-click to upgrade!",
+        "§eShift Left-click to upgrade 10 levels!"
+      ]
+    },
+    {
+      "slot": 14,
+      "item": "paper",
+      "name": "§eDaily Wishes",
+      "lore": [
+        "§7Level 1§r§8/100",
+        "",
+        "§7You gain §r§a400§r§7-§r§a800 §r§3Whispers §r§7from the",
+        "§7first type of log you cut on §r§2Galatea",
+        "§7every day.",
+        "",
+        "§eFig Log§r§7: §r§a+400 §r§3Forest Whispers",
+        "§eMangrove Log§r§7: §r§a+400 §r§3Forest Whispers",
+        "§eHelix Log§r§7: §r§a+800 §r§6Desert Whispers",
+        "",
+        "§cResets in: 9h 46m",
+        "",
+        "§a=====[ §r§a§lUPGRADE §r§a]=====",
+        "§7Level 2§r§8/100",
+        "",
+        "§7You gain §r§a800§r§7-§r§a1,600 §r§3Whispers §r§7from",
+        "§7the first type of log you cut on",
+        "§2Galatea §r§7every day.",
+        "",
+        "§7Cost",
+        "§6236 Desert Whispers",
+        "",
+        "§a§lENABLED",
+        "",
+        "§eRight-click to §r§cdisable§r§e!",
+        "§eLeft-click to upgrade!",
+        "§eShift Left-click to upgrade 10 levels!"
+      ]
+    },
+    {
+      "slot": 15,
+      "item": "oak_log",
+      "name": "§aEarly Bird",
+      "lore": [
+        "§7Increase §r§2 Sweep §r§7by §r§a20§r§7 and §r§6",
+        "§6Foraging Fortune §r§7by §r§a100§r§7 for the",
+        "§7first §r§a250 §r§7trees cut every day.",
+        "",
+        "§7Trees Remaining: §r§a250",
+        "",
+        "§cResets in: 9h 46m",
+        "",
+        "§a§lENABLED",
+        "",
+        "§eRight-click to §r§cdisable§r§e!"
+      ]
+    },
+    {
+      "slot": 16,
+      "item": "paper",
+      "name": "§cPrecision Cutting",
+      "lore": [
+        "§7A particle appears on every nearby",
+        "§7tree. Cutting the marked log grants",
+        "§7you a §r§a+§r§a10§r§7 §r§2 Sweep §r§7on that hit.",
+        "",
+        "§7Cost",
+        "§a1 §r§aToken of the Forest",
+        "",
+        "§cYou don't have enough §r§aToken of the",
+        "§aForest§r§c!"
+      ]
+    },
+    {
+      "slot": 17,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 18,
+      "item": "lime_stained_glass_pane",
+      "count": 3,
+      "name": "§aTier 3",
+      "lore": [
+        "§7You have unlocked this tier. All",
+        "§7perks and abilities on this tier are",
+        "§7available for unlocking with §r§aToken of",
+        "§athe Forest§r§7.",
+        "",
+        "§7Rewards",
+        "§8+§r§a2 §r§aToken of the Forest",
+        "§8+§r§b60 SkyBlock XP",
+        "",
+        "§a§lUNLOCKED"
+      ]
+    },
+    {
+      "slot": 19,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 20,
+      "item": "paper",
+      "name": "§cDeep Waters",
+      "lore": [
+        "§7Level 1§r§8/50",
+        "",
+        "§7You gain §r§a1 §r§9 Pressure Resistance§r§7.",
+        "",
+        "§7Cost",
+        "§a1 §r§aToken of the Forest",
+        "",
+        "§cYou don't have enough §r§aToken of the",
+        "§aForest§r§c!"
+      ]
+    },
+    {
+      "slot": 21,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 22,
+      "item": "paper",
+      "name": "§cHunter's Luck",
+      "lore": [
+        "§7Level 42§r§8/50",
+        "",
+        "§7You gain §r§a42 §r§d Hunting Fortune§r§7.",
+        "",
+        "§a=====[ §r§a§lUPGRADE §r§a]=====",
+        "§7Level 43§r§8/50",
+        "",
+        "§7You gain §r§a43 §r§d Hunting Fortune§r§7.",
+        "",
+        "§7Cost",
+        "§3181,571 Forest Whispers",
+        "",
+        "§a§lENABLED",
+        "",
+        "§eRight-click to §r§cdisable§r§e!",
+        "§cYou don't have enough Forest",
+        "§cWhispers!"
+      ]
+    },
+    {
+      "slot": 23,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 24,
+      "item": "paper",
+      "name": "§cGalatea's Might",
+      "lore": [
+        "§7Level 1§r§8/50",
+        "",
+        "§7Gain §r§a+§r§a0.5% §r§7Combat Stats on §r§2Galatea§r§7.",
+        "",
+        "§7Cost",
+        "§a1 §r§aToken of the Forest",
+        "",
+        "§cYou don't have enough §r§aToken of the",
+        "§aForest§r§c!"
+      ]
+    },
+    {
+      "slot": 25,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 26,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 27,
+      "item": "lime_stained_glass_pane",
+      "count": 2,
+      "name": "§aTier 2",
+      "lore": [
+        "§7You have unlocked this tier. All",
+        "§7perks and abilities on this tier are",
+        "§7available for unlocking with §r§aToken of",
+        "§athe Forest§r§7.",
+        "",
+        "§7Rewards",
+        "§8+§r§a2 §r§aToken of the Forest",
+        "§8+§r§b45 SkyBlock XP",
+        "",
+        "§a§lUNLOCKED"
+      ]
+    },
+    {
+      "slot": 28,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 29,
+      "item": "paper",
+      "name": "§cDamage Boost",
+      "lore": [
+        "§6Axe Ability: Damage Boost",
+        "§7Your axe deals double §r§c Damage §r§7to",
+        "§7creatures on §r§2Galatea §r§7for §r§a10s§r§7.",
+        "§8Cooldown: §r§a110s",
+        "",
+        "§8Axe Abilities apply to all of your",
+        "§8Axes. You can select an Axe Ability",
+        "§8from your Heart of the Forest.",
+        "",
+        "§8Upgrade your Axe Abilities by",
+        "§8unlocking §r§cCenter of the Forest §r§8in",
+        "§8this menu!",
+        "",
+        "§7Cost",
+        "§a1 §r§aToken of the Forest",
+        "",
+        "§cRequires Luck of the Forest"
+      ]
+    },
+    {
+      "slot": 30,
+      "item": "paper",
+      "name": "§cLuck of the Forest",
+      "lore": [
+        "§7Level 1§r§8/40",
+        "",
+        "§7Tree Gifts grant §r§a0.5% §r§7more loot.",
+        "",
+        "§7Cost",
+        "§a1 §r§aToken of the Forest",
+        "",
+        "§cYou don't have enough §r§aToken of the",
+        "§aForest§r§c!"
+      ]
+    },
+    {
+      "slot": 31,
+      "item": "paper",
+      "name": "§eForaging Fortune",
+      "lore": [
+        "§7Level 33§r§8/50",
+        "",
+        "§7Increase §r§6 Foraging Fortune §r§7by §r§a99§r§7.",
+        "",
+        "§a=====[ §r§a§lUPGRADE §r§a]=====",
+        "§7Level 34§r§8/50",
+        "",
+        "§7Increase §r§6 Foraging Fortune §r§7by §r§a102§r§7.",
+        "",
+        "§7Cost",
+        "§351,216 Forest Whispers",
+        "",
+        "§a§lENABLED",
+        "",
+        "§eRight-click to §r§cdisable§r§e!",
+        "§eLeft-click to upgrade!",
+        "§eShift Left-click to upgrade 10 levels!"
+      ]
+    },
+    {
+      "slot": 32,
+      "item": "paper",
+      "name": "§cCollector",
+      "lore": [
+        "§7Level 1§r§8/50",
+        "",
+        "§7Berries and Island Resources have",
+        "§7a §r§a2% §r§7chance to drop double",
+        "§7resource.",
+        "",
+        "§7Cost",
+        "§a1 §r§aToken of the Forest",
+        "",
+        "§cYou don't have enough §r§aToken of the",
+        "§aForest§r§c!"
+      ]
+    },
+    {
+      "slot": 33,
+      "item": "paper",
+      "name": "§cAxe Toss",
+      "lore": [
+        "§6Axe Ability: Axe Toss",
+        "§7Throwing your Axe has no §r§2 Sweep",
+        "§7penalty for §r§a10s§r§7.",
+        "§8Cooldown: §r§a112s",
+        "",
+        "§8Axe Abilities apply to all of your",
+        "§8Axes. You can select an Axe Ability",
+        "§8from your Heart of the Forest.",
+        "",
+        "§8Upgrade your Axe Abilities by",
+        "§8unlocking §r§cCenter of the Forest §r§8in",
+        "§8this menu!",
+        "",
+        "§7Cost",
+        "§a1 §r§aToken of the Forest",
+        "",
+        "§cRequires Collector"
+      ]
+    },
+    {
+      "slot": 34,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 35,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 36,
+      "item": "lime_stained_glass_pane",
+      "name": "§aTier 1",
+      "lore": [
+        "§7You have unlocked this tier. All",
+        "§7perks and abilities on this tier are",
+        "§7available for unlocking with §r§aToken of",
+        "§athe Forest§r§7.",
+        "",
+        "§7Rewards",
+        "§8+§r§a1 §r§aToken of the Forest",
+        "§8+§r§b35 SkyBlock XP",
+        "",
+        "§a§lUNLOCKED"
+      ]
+    },
+    {
+      "slot": 37,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 38,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 39,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 40,
+      "item": "paper",
+      "name": "§eSweep",
+      "lore": [
+        "§7Level 41§r§8/50",
+        "",
+        "§7Increase §r§2 Sweep §r§7by §r§a41§r§7.",
+        "",
+        "§a=====[ §r§a§lUPGRADE §r§a]=====",
+        "§7Level 42§r§8/50",
+        "",
+        "§7Increase §r§2 Sweep §r§7by §r§a42§r§7.",
+        "",
+        "§7Cost",
+        "§379,507 Forest Whispers",
+        "",
+        "§a§lENABLED",
+        "",
+        "§eRight-click to §r§cdisable§r§e!",
+        "§eLeft-click to upgrade!",
+        "§eShift Left-click to upgrade 10 levels!"
+      ]
+    },
+    {
+      "slot": 41,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 42,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 43,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 44,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 45,
+      "item": "barrier",
+      "name": "§cClose"
+    },
+    {
+      "slot": 46,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 47,
+      "item": "chest",
+      "name": "§aHeart of the Forest Slot",
+      "lore": [
+        "§7Quickly swap between saved trees.",
+        "",
+        "§7Current: §r§aHeart of the Forest 1",
+        "",
+        "§cSwapping trees has a 10m cooldown!",
+        "",
+        "§eClick to view!"
+      ]
+    },
+    {
+      "slot": 48,
+      "item": "arrow",
+      "name": "§aGo Back",
+      "lore": [
+        "§7To Foraging Skill"
+      ]
+    },
+    {
+      "slot": 49,
+      "item": "player_head",
+      "name": "§aHeart of the Forest",
+      "lore": [
+        "§7Tokens of the Forest: §r§a0",
+        "",
+        "§7Gain §r§aTokens of the Forest §r§7by",
+        "§7leveling up your §r§aHeart of the Forest",
+        "§7tiers.",
+        "",
+        "§3Forest Whispers",
+        "§3Forest Whispers §r§7are dropped from",
+        "§aFig§r§7 and §r§2Mangrove Tree Gifts §r§7on the",
+        "§2Moonglade Marsh§r§7.",
+        "",
+        "§6Desert Whispers",
+        "§6Desert Whispers §r§7are dropped from",
+        "§6Helix Tree Gifts §r§7on §r§6Torrhus Canyon§r§7.",
+        "",
+        "§7Forest Whispers: §r§3146,015",
+        "§7Desert Whispers: §r§636,386"
+      ]
+    },
+    {
+      "slot": 50,
+      "item": "player_head",
+      "name": "§2Moonglade Marsh",
+      "lore": [
+        "§8/chapters moonglade",
+        "",
+        "§7Welcome to the §r§2Moonglade Marsh§r§7, the",
+        "§7first island of §r§2Galatea§r§7.",
+        "",
+        "§7Here you'll learn about §r§aHunting§r§7,",
+        "§7advanced §r§aForaging§r§7, and maybe even",
+        "§7discover the secrets of the island!",
+        "",
+        "§7Total Progress: §r§e91.3§r§6%",
+        "§2§l§m                       §r§f§l§m  §r §r§e63§r§6/§r§e69",
+        "",
+        "§eClick to view!"
+      ]
+    },
+    {
+      "slot": 51,
+      "item": "player_head",
+      "name": "§6Torrhus Canyon",
+      "lore": [
+        "§8/chapters torrhus",
+        "",
+        "§6Torrhus Canyon §r§7is the second island",
+        "§7of §r§2Galatea§r§7.",
+        "",
+        "§7Here you'll continue to hone your",
+        "§aForaging §r§7and §r§aHunting §r§7skills as you",
+        "§7partake in §r§bMiria's Contests§r§7, explore",
+        "§7the §r§2Critter Safari§r§7, and dive deep into",
+        "§bTorrhus Springs§r§7.",
+        "",
+        "§7Total Progress: §r§e60§r§6%",
+        "§2§l§m               §r§f§l§m          §r §r§e39§r§6/§r§e65",
+        "",
+        "§eClick to view!"
+      ]
+    },
+    {
+      "slot": 52,
+      "item": "player_head",
+      "name": "§cReset Heart of the Forest",
+      "lore": [
+        "§7Resets the Perks and Abilities of",
+        "§7your §r§aHeart of the Forest§r§7, locking",
+        "§7them and resetting their levels.",
+        "",
+        "§7You will be reimbursed with:",
+        "  §r§8- §r§a12 §r§aToken of the Forest",
+        "  §r§8- §r§33,045,215 Forest Whispers",
+        "  §r§8- §r§6117,362 Desert Whispers",
+        "",
+        "§7You will §r§akeep §r§7any Tiers and §r§cCenter",
+        "§cof the Forest §r§7that you have",
+        "§7unlocked.",
+        "",
+        "§c§lWARNING: This is permanent.",
+        "§c§lYou can not go back after",
+        "§c§lresetting your Heart of the",
+        "§c§lForest!"
+      ]
+    },
+    {
+      "slot": 53,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    }
+  ]
+}

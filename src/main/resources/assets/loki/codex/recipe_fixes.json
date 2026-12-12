@@ -1,0 +1,3 @@
+{
+  "GOLEM;0": [{"type": "npc_shop", "npc": "GOLEMSMITH_GERTRUDE_NPC", "count": 1, "cost": ["GOLEMHEART:1", "IRON_INGOT:64"]}]
+}

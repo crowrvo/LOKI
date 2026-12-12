@@ -1,0 +1,278 @@
+{
+  "title": "Profile Management",
+  "type": "ContainerScreen",
+  "size": 36,
+  "slots": [
+    {
+      "slot": 0,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 1,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 2,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 3,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 4,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 5,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 6,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 7,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 8,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 9,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 10,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 11,
+      "item": "iron_chestplate",
+      "name": "§7♲ §r§7Ironman §r§eProfile: §r§aPeach",
+      "lore": [
+        "§8Selected slot",
+        "",
+        "§bCo-op:",
+        "§7+ 2 ex-members",
+        "",
+        "§7Combat: §r§eLevel 60",
+        "§7Mining: §r§eLevel 60",
+        "§7Enchanting: §r§eLevel 60",
+        "§7Taming: §r§eLevel 56",
+        "§7Farming: §r§eLevel 50",
+        "§7Carpentry: §r§eLevel 48",
+        "§7Foraging: §r§eLevel 41",
+        "§7Alchemy: §r§eLevel 40",
+        "§7Fishing: §r§eLevel 36",
+        "§7Hunting: §r§eLevel 26",
+        "§7Runecrafting: §r§eLevel 25",
+        "",
+        "§7Collection Unlocked: §r§e98.9%",
+        "§2§l§m                         §r §r§e89§r§6/§r§e90",
+        "§7Recipe Book Unlocked: §r§e95%",
+        "§2§l§m                        §r§f§l§m §r §r§e981§r§6/§r§e1k",
+        "",
+        "§5Mantid Fermento Helmet",
+        "§5Mantid Fermento Chestplate",
+        "§5Mantid Fermento Leggings",
+        "§9Mantid Squash Boots",
+        "",
+        "§7Purse Coins: §r§61,367,092.4",
+        "§7Age: §r§53 years, 5 months",
+        "",
+        "§aYou are playing on this profile!",
+        "",
+        "§6You cannot trade with players",
+        "§6outside of this profile in any way.",
+        "",
+        "§eClick to manage co-op!"
+      ]
+    },
+    {
+      "slot": 13,
+      "item": "oak_button",
+      "name": "§eEmpty Profile Slot",
+      "lore": [
+        "§8Available",
+        "",
+        "§7Use this slot if you want to",
+        "§7start a new SkyBlock adventure.",
+        "",
+        "§7Each profile has its own:",
+        "§8• §r§7Personal island",
+        "§8• §r§7Inventory",
+        "§8• §r§7Ender Chest",
+        "§8• §r§7Bank & Purse",
+        "§8• §r§7Quests",
+        "§8• §r§7Collections",
+        "",
+        "§4§lWARNING:§r§c Creation of profiles",
+        "§cwhich boost other profiles will",
+        "§cbe considered abusive and",
+        "§cpunished.",
+        "",
+        "§bUse /coopadd <name> to invite your friends!",
+        "§eClick to create solo profile!"
+      ]
+    },
+    {
+      "slot": 14,
+      "item": "oak_button",
+      "name": "§eEmpty Profile Slot",
+      "lore": [
+        "§8Available",
+        "",
+        "§7Use this slot if you want to",
+        "§7start a new SkyBlock adventure.",
+        "",
+        "§7Each profile has its own:",
+        "§8• §r§7Personal island",
+        "§8• §r§7Inventory",
+        "§8• §r§7Ender Chest",
+        "§8• §r§7Bank & Purse",
+        "§8• §r§7Quests",
+        "§8• §r§7Collections",
+        "",
+        "§4§lWARNING:§r§c Creation of profiles",
+        "§cwhich boost other profiles will",
+        "§cbe considered abusive and",
+        "§cpunished.",
+        "",
+        "§bUse /coopadd <name> to invite your friends!",
+        "§eClick to create solo profile!"
+      ]
+    },
+    {
+      "slot": 15,
+      "item": "bedrock",
+      "name": "§6Profile Slot #5",
+      "lore": [
+        "§8Unavailable",
+        "",
+        "§7Cost",
+        "§a2,750 SkyBlock Gems",
+        "",
+        "§7You have: §r§a80 Gems",
+        "",
+        "§cCannot afford this!",
+        "§eClick here to get gems!"
+      ]
+    },
+    {
+      "slot": 16,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 17,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 18,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 19,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 20,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 21,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 22,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 23,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 24,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 25,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 26,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 27,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 28,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 29,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 30,
+      "item": "arrow",
+      "name": "§aGo Back",
+      "lore": [
+        "§7To SkyBlock Menu"
+      ]
+    },
+    {
+      "slot": 31,
+      "item": "barrier",
+      "name": "§cClose"
+    },
+    {
+      "slot": 32,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 33,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 34,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 35,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    }
+  ]
+}

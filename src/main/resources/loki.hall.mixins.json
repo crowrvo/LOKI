@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "br.com.crowrvo.loki.hall.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["EscapeMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

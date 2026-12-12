@@ -1,0 +1,312 @@
+{
+  "title": "Mining Sack",
+  "type": "ContainerScreen",
+  "size": 36,
+  "slots": [
+    {
+      "slot": 0,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 1,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 2,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 3,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 4,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 5,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 6,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 7,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 8,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 9,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 10,
+      "item": "coal",
+      "name": "§fCoal",
+      "lore": [
+        "§8Mining Sack",
+        "",
+        "§7Stored: §r§e25§r§7/640",
+        "",
+        "§bRight-Click for stack!",
+        "§eClick to pickup!"
+      ],
+      "id": "COAL"
+    },
+    {
+      "slot": 11,
+      "item": "cobblestone",
+      "name": "§fCobblestone",
+      "lore": [
+        "§8Mining Sack",
+        "",
+        "§7Stored: §r§e487§r§7/640",
+        "",
+        "§bRight-Click for stack!",
+        "§eClick to pickup!"
+      ],
+      "id": "COBBLESTONE"
+    },
+    {
+      "slot": 12,
+      "item": "paper",
+      "name": "§fCopper Ingot",
+      "lore": [
+        "§8Mining Sack",
+        "",
+        "§7Stored: §r§e219§r§7/640",
+        "",
+        "§bRight-Click for stack!",
+        "§eClick to pickup!"
+      ],
+      "id": "COPPER_INGOT"
+    },
+    {
+      "slot": 13,
+      "item": "diamond",
+      "name": "§fDiamond",
+      "lore": [
+        "§8Mining Sack",
+        "",
+        "§7Stored: §r§80§r§7/640",
+        "",
+        "§8Empty sack!"
+      ],
+      "id": "DIAMOND"
+    },
+    {
+      "slot": 14,
+      "item": "emerald",
+      "name": "§fEmerald",
+      "lore": [
+        "§8Mining Sack",
+        "",
+        "§7Stored: §r§80§r§7/640",
+        "",
+        "§8Empty sack!"
+      ],
+      "id": "EMERALD"
+    },
+    {
+      "slot": 15,
+      "item": "end_stone",
+      "name": "§fEnd Stone",
+      "lore": [
+        "§8Mining Sack",
+        "",
+        "§7Stored: §r§80§r§7/640",
+        "",
+        "§8Empty sack!"
+      ],
+      "id": "ENDER_STONE"
+    },
+    {
+      "slot": 16,
+      "item": "flint",
+      "name": "§fFlint",
+      "lore": [
+        "§8Mining Sack",
+        "",
+        "§7Stored: §r§80§r§7/640",
+        "",
+        "§8Empty sack!"
+      ],
+      "id": "FLINT"
+    },
+    {
+      "slot": 17,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 18,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 19,
+      "item": "gold_ingot",
+      "name": "§fGold Ingot",
+      "lore": [
+        "§8Mining Sack",
+        "",
+        "§7Stored: §r§e115§r§7/640",
+        "",
+        "§bRight-Click for stack!",
+        "§eClick to pickup!"
+      ],
+      "id": "GOLD_INGOT"
+    },
+    {
+      "slot": 20,
+      "item": "gravel",
+      "name": "§fGravel",
+      "lore": [
+        "§8Mining Sack",
+        "",
+        "§7Stored: §r§80§r§7/640",
+        "",
+        "§8Empty sack!"
+      ],
+      "id": "GRAVEL"
+    },
+    {
+      "slot": 21,
+      "item": "iron_ingot",
+      "name": "§fIron Ingot",
+      "lore": [
+        "§8Mining Sack",
+        "",
+        "§7Stored: §r§e1§r§7/640",
+        "",
+        "§bRight-Click for stack!",
+        "§eClick to pickup!"
+      ],
+      "id": "IRON_INGOT"
+    },
+    {
+      "slot": 22,
+      "item": "lapis_lazuli",
+      "name": "§fLapis Lazuli",
+      "lore": [
+        "§8Mining Sack",
+        "",
+        "§7Stored: §r§80§r§7/640",
+        "",
+        "§8Empty sack!"
+      ],
+      "id": "INK_SACK:4"
+    },
+    {
+      "slot": 23,
+      "item": "obsidian",
+      "name": "§fObsidian",
+      "lore": [
+        "§8Mining Sack",
+        "",
+        "§7Stored: §r§80§r§7/640",
+        "",
+        "§8Empty sack!"
+      ],
+      "id": "OBSIDIAN"
+    },
+    {
+      "slot": 24,
+      "item": "redstone",
+      "name": "§fRedstone Dust",
+      "lore": [
+        "§8Mining Sack",
+        "",
+        "§7Stored: §r§80§r§7/640",
+        "",
+        "§8Empty sack!"
+      ],
+      "id": "REDSTONE"
+    },
+    {
+      "slot": 25,
+      "item": "sand",
+      "name": "§fSand",
+      "lore": [
+        "§8Mining Sack",
+        "",
+        "§7Stored: §r§80§r§7/640",
+        "",
+        "§8Empty sack!"
+      ],
+      "id": "SAND"
+    },
+    {
+      "slot": 26,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 27,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 28,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 29,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 30,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 31,
+      "item": "barrier",
+      "name": "§cClose"
+    },
+    {
+      "slot": 32,
+      "item": "cauldron",
+      "name": "§aPickup All",
+      "lore": [
+        "§7Attempts to pickup all items in this",
+        "§7sack.",
+        "",
+        "§7Total items: §r§e847",
+        "",
+        "§eClick to pickup!"
+      ]
+    },
+    {
+      "slot": 33,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 34,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 35,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    }
+  ]
+}

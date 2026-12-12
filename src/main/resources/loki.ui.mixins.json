@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "br.com.crowrvo.loki.shared.ui.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["ContainerScreenAccessor", "FontAccessor"],
+  "injectors": { "defaultRequire": 1 }
+}

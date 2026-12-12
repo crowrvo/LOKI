@@ -1,0 +1,28 @@
+{
+  "source": "Hypixel SkyBlock Wiki (hypixelskyblock.minecraft.wiki), CC BY-NC-SA 3.0: Enigma Souls, Montezuma Pet",
+  "enigma": [
+    ["Tough Bark", -14.5, 91, 94.5], ["Next to Enigma", -26.5, 71, 90.5], ["Woods Flower Pot", -5.5, 60, 226.5],
+    ["Wither Cage", -141.5, 68, 174.5], ["Pressurized", -136.5, 51, 120.5], ["Two Plates", -128.5, 72, 77.5],
+    ["Fleespook (Bastion)", -26.5, 89, 136.5], ["Up in the Sky", -136.5, 132, 156.5], ["Between Branches", -107.5, 117, 123.5],
+    ["Tel Kar", -114.5, 69, 61.5], ["Lagoon Cave", 43.5, 91, 56.5], ["Mushroom Guy", -167.5, 81, 12.5],
+    ["Roy", -204.6, 75, 49.3], ["Spinning Runes", -92.5, 73, 36.5], ["Hot Dog Contest", -103, 72, -104],
+    ["Fake Neuroscience", -33.5, 71, -87.5], ["2 Players Soul", -105.5, 78, -100.5], ["Cake House #1", -93.5, 70, -83.5],
+    ["Cake House #2", -94.5, 76, -81.5], ["Dolphin Parkour", -37.5, 44, 130.5], ["Between Roofs", -87.5, 79, -101.5],
+    ["Farm Flower Pot", -75.5, 90, -148.5], ["Beanstalk", -106.5, 249, -149.5], ["Buttons", -73.5, 65, -118.5],
+    ["Farm Balloons", -76.5, 72, -175.5], ["Rabbit in the Hat", -20.5, 72, -17.5], ["Back to Basics", -87.5, 20, 0.5],
+    ["Buy BZT Today", 27.5, 71, -78.5], ["Plaza Fleespook", 42.5, 88, -90.5], ["Plaza Balloons", 47.5, 68, -58.5],
+    ["Lonely Avaeikx", -33.5, 66, -24.5], ["Between Cooler Roofs", -22.5, 84, -91.5], ["Horsing Around", 40.5, 70, 27.5],
+    ["Behind a Living Wall", 38.5, 63, -197.5], ["Flowery Message", 3.5, 68, -203.5], ["Full Circle", -160.5, 98, -71.5],
+    ["Standing There", 255.5, 74, 160.5], ["Between Towers", 262.5, 118, 94.5], ["Castle Fleespook", 182.5, 92, 124.5],
+    ["Castle Flower Pot", 266.5, 60, 145.5], ["Castle Balloons", 232.5, 94, 168.5], ["Fairylosopher", 256, 130, 75.7],
+    ["Mountain Balloons", 7.5, 113, 73.5], ["Rose's End Flower Pot", 35.5, 98, 166.5], ["Ikrus", 8.5, 157, 59.5],
+    ["Leap of Faith", 26.5, 166, 7.5], ["Fleespook (Time-Torn Isles)", 22.5, 208, -4.5], ["Sun Gecko", 38.5, 89, 20.5],
+    ["Ubik's Averages", 39.5, 133, 16.5], ["Ubik's Boxes", 21.5, 108, 55.5], ["Ubik's Tit for Tats", -20.5, 135, 38.5],
+    ["Walk of Fame", -202.5, 24, -56.5]
+  ],
+  "montezuma": [
+    ["Wyld Woods tree", -93.5, 69, 112.5], ["Rift Gallery", 0, 56, 63.5], ["Leeches Lair waterfall", -139.7, 45, 15],
+    ["West Village roof", -62.5, 88, -81.5], ["Dreadfarm wall", -24.5, 72, -198.5], ["Plaza flower shop", 2.5, 63, -16.5],
+    ["Deja Vu Alley island", 38.5, 65, -117.5], ["Living Stillness", 22.5, 43, -219.5], ["Photon Pathway house", 152.5, 80, -13.5]
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "title": "Delete profile?",
+  "type": "ContainerScreen",
+  "size": 27,
+  "slots": [
+    {
+      "slot": 15,
+      "item": "red_terracotta",
+      "name": "§aCancel",
+      "lore": [
+        "§7Return to previous menu."
+      ]
+    }
+  ]
+}

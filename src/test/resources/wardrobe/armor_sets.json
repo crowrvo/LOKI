@@ -1,0 +1,904 @@
+{
+  "title": "(1/3) Armor Sets",
+  "type": "ContainerScreen",
+  "size": 54,
+  "slots": [
+    {
+      "slot": 0,
+      "item": "player_head",
+      "name": "§9Fig Cap",
+      "lore": [
+        "§7Health: §r§c+80",
+        "§7Defense: §r§a+30",
+        "§7Sweep: §r§2+12 §r§2(+2)",
+        "§7Foraging Fortune: §r§6+30",
+        "§7Boosters: §r§fꕮ",
+        "§7Gemstones: §r§8[§r§8§r§8]",
+        "",
+        "§8This item can be reforged!",
+        "§9§lRARE HELMET"
+      ],
+      "id": "FIG_HELMET"
+    },
+    {
+      "slot": 1,
+      "item": "player_head",
+      "name": "§5Mineral Helmet",
+      "lore": [
+        "§7Defense: §r§a+70",
+        "§7Block Fortune: §r§6+25",
+        "§7Speed: §r§f+10",
+        "",
+        "§8Tiered Bonus: Mineralworks (0/4)",
+        "§7Grants §r§e+0 Mining Spread §r§7on §r§6Ores",
+        "§7and §r§9Blocks§r§7.",
+        "",
+        "§8This item can be reforged!",
+        "§5§lEPIC HELMET"
+      ],
+      "id": "MINERAL_HELMET"
+    },
+    {
+      "slot": 2,
+      "item": "player_head",
+      "name": "§5Pure Shadow Assassin Helmet",
+      "lore": [
+        "§7Gear Score: §r§d540 §r§8(1214)",
+        "§7Health: §r§c+241 §r§9(+6) §r§8(+571.17)",
+        "§7Defense: §r§a+96 §r§9(+6) §r§8(+227.52)",
+        "§7Strength: §r§c+31 §r§9(+6) §r§8(+73.47)",
+        "§7Crit Chance: §r§9+8% §r§9(+8%) §r§8(+8.16%)",
+        "§7Crit Damage: §r§9+31% §r§9(+6%) §r§8(+73.47%)",
+        "§7Attack Speed: §r§e+3% §r§9(+3%) §r§8(+3.06%)",
+        "§7Intelligence: §r§b+6 §r§9(+6) §r§8(+14.22)",
+        "§7Speed: §r§f+8 §r§9(+1) §r§8(+18.96)",
+        "§7Respiration: §r§3+45 §r§8(+106.65)",
+        "§7Gemstones: §r§8[§r§8§r§8]",
+        "",
+        "§9Aqua Affinity I, §r§9Growth V, §r§9Protection V",
+        "§9Respiration III",
+        "",
+        "§6Piece Bonus: Pursuit",
+        "§7On teleport, gain §r§8invisibility §r§7and §r§f+20",
+        "§fSpeed §r§7for §r§a10 §r§7seconds.",
+        "§8Cooldown: §r§a3s",
+        "",
+        "§6Full Set Bonus: Shadow Assassin (4/4)",
+        "§7Grants §r§c+1 Strength §r§7for every mob",
+        "§7you kill in §r§cThe Catacombs§r§7.",
+        "§8(Strength resets after each run)",
+        "",
+        "§5§lEPIC DUNGEON HELMET"
+      ],
+      "id": "SHADOW_ASSASSIN_HELMET"
+    },
+    {
+      "slot": 3,
+      "item": "player_head",
+      "name": "§5Fierce Mastiff Crown",
+      "lore": [
+        "§7Health: §r§c+375",
+        "§7Strength: §r§c+8 §r§9(+8)",
+        "§7Crit Chance: §r§9+5% §r§9(+5%)",
+        "§7Crit Damage: §r§9+29% §r§9(+14%)",
+        "§7Intelligence: §r§b+125",
+        "§7Gemstones: §r§8[§r§7§r§8] §r§8[§r§7§r§8] §r§8[§r§8§r§8] §r§8[§r§8§r§8] §r§8[§r§8§r§8]",
+        "",
+        "§9Growth V",
+        "§7Grants §r§a+75 §r§c Health§r§7.",
+        "",
+        "§6Full Set Bonus: Absolute Unit §r§7(0/4)",
+        "§8- §r§7Receive §r§a-20% §r§7damage from §r§a Animal §r§7mobs.",
+        "§8- §r§7Gain §r§c+1%❤ Health §r§7per §r§925 Crit Damage§r§7. §r§8(Max",
+        "§840% HP).",
+        "§8- §r§7Gain §r§9+1 Crit Damage §r§7per §r§a2 Defense§r§7.",
+        "§8- §r§7Heal §r§c150❤ §r§7when hit, consuming §r§45§r§4 Vitality§r§7.",
+        "§8(1s cooldown).",
+        "§8- §r§7Your §r§a Defense §r§7is capped at §r§a300§r§7.",
+        "",
+        "§5§lEPIC HELMET"
+      ],
+      "id": "MASTIFF_HELMET"
+    },
+    {
+      "slot": 4,
+      "item": "player_head",
+      "name": "§aSnorkeling Visor",
+      "lore": [
+        "§7Health: §r§c+65",
+        "§7Defense: §r§a+60",
+        "§7Pressure Resistance: §r§9+10",
+        "",
+        "§8Tiered Bonus: Long Tuba (0/4)",
+        "§7Grants §r§3+2 Respiration§r§7.",
+        "",
+        "§8This item can be reforged!",
+        "§a§lUNCOMMON HELMET"
+      ],
+      "id": "SNORKELING_HELMET"
+    },
+    {
+      "slot": 5,
+      "item": "leather_helmet",
+      "name": "§5Fierce Tarantula Helmet",
+      "lore": [
+        "§7Health: §r§c+100",
+        "§7Defense: §r§a+80",
+        "§7Strength: §r§c+8 §r§9(+8)",
+        "§7Crit Chance: §r§9+5% §r§9(+5%)",
+        "§7Crit Damage: §r§9+14% §r§9(+14%)",
+        "§7Intelligence: §r§b+80",
+        "",
+        "§6Full Set Bonus: Octodexterity §r§7(0/4)",
+        "§7Every 4th strike, deal §r§c+100% ",
+        "§cDamage §r§7and apply §r§2Venom§r§7 reducing",
+        "§7healing by §r§240% §r§7for §r§a4 §r§7seconds.",
+        "",
+        "§6Piece Bonus: Spider Bulwark",
+        "§7Kill Spiders to accumulate defense",
+        "§7against them.",
+        "§7Piece Bonus: §r§a+0",
+        "§7Next Upgrade: §r§a+20 §r§8(§r§a0§r§7/§r§c50§r§8)",
+        "",
+        "§6Extra Bonus: §r§aRadioactive",
+        "§7Grants §r§9+1 Crit Damage §r§7per §r§c10",
+        "§cStrength§r§7. §r§8(Max 1,000 Strength)",
+        "",
+        "§5§lEPIC HELMET"
+      ],
+      "id": "TARANTULA_HELMET"
+    },
+    {
+      "slot": 6,
+      "item": "leather_helmet",
+      "name": "§9Salmon Helmet",
+      "lore": [
+        "§7Health: §r§c+100",
+        "§7Defense: §r§a+30",
+        "§7Sea Creature Chance: §r§3+1.5%",
+        "§7Gemstones: §r§8[§r§8§r§8]",
+        "",
+        "§6Ability: Water Burst §r§e§lSNEAK",
+        "§7When wearing the full set, grants the",
+        "§7wearer with the ability to §r§aburst",
+        "§aforward§r§7 when sneaking in water.",
+        "§8Mana Cost: §r§b20",
+        "",
+        "§8This item can be reforged!",
+        "§9§lRARE HELMET"
+      ],
+      "id": "SALMON_HELMET_NEW"
+    },
+    {
+      "slot": 7,
+      "item": "packed_ice",
+      "name": "§5Glacite Helmet",
+      "lore": [
+        "§7Defense: §r§a+70",
+        "§7True Defense: §r§f+5",
+        "§7Mining Speed: §r§6+10",
+        "§7Mining Fortune: §r§6+5",
+        "§7Speed: §r§f+10",
+        "§7Gemstones: §r§8[§r§7§r§8] §r§8[§r§8§r§8]",
+        "",
+        "§6Full Set Bonus: Expert Miner §r§7(0/4)",
+        "§7Grants §r§6+2 Mining Speed §r§7per Mining",
+        "§7Skill level unlocked.",
+        "",
+        "§8This item can be reforged!",
+        "§5§lEPIC HELMET"
+      ],
+      "id": "GLACITE_HELMET"
+    },
+    {
+      "slot": 8,
+      "item": "player_head",
+      "name": "§aBackwater Helmet",
+      "lore": [
+        "§7Health: §r§c+30",
+        "§7Defense: §r§a+15",
+        "§7Sea Creature Chance: §r§3+2%",
+        "§7Treasure Chance: §r§6+0.1%",
+        "",
+        "§8Tiered Bonus: Swamp Soldier (0/8)",
+        "§7Increases damage dealt to §r§3Sea",
+        "§3Creatures §r§7by §r§a5%§r§7.",
+        "",
+        "§8This item can be reforged!",
+        "§a§lUNCOMMON HELMET"
+      ],
+      "id": "BACKWATER_HELMET"
+    },
+    {
+      "slot": 9,
+      "item": "leather_chestplate",
+      "name": "§9Figmail",
+      "lore": [
+        "§7Health: §r§c+160",
+        "§7Defense: §r§a+45",
+        "§7Sweep: §r§2+12 §r§2(+2)",
+        "§7Foraging Fortune: §r§6+30",
+        "§7Foraging Wisdom: §r§3+1 §r§2(+1)",
+        "§7Boosters: §r§f⸙§r§8/§r§fꕮ",
+        "§7Gemstones: §r§8[§r§8§r§8]",
+        "",
+        "§8This item can be reforged!",
+        "§9§lRARE CHESTPLATE"
+      ],
+      "id": "FIG_CHESTPLATE"
+    },
+    {
+      "slot": 10,
+      "item": "leather_chestplate",
+      "name": "§5Mineral Chestplate",
+      "lore": [
+        "§7Defense: §r§a+125",
+        "§7Block Fortune: §r§6+25",
+        "§7Speed: §r§f+15",
+        "",
+        "§8Tiered Bonus: Mineralworks (0/4)",
+        "§7Grants §r§e+0 Mining Spread §r§7on §r§6Ores",
+        "§7and §r§9Blocks§r§7.",
+        "",
+        "§8This item can be reforged!",
+        "§5§lEPIC CHESTPLATE"
+      ],
+      "id": "MINERAL_CHESTPLATE"
+    },
+    {
+      "slot": 11,
+      "item": "leather_chestplate",
+      "name": "§5Fierce Shadow Assassin Chestplate",
+      "lore": [
+        "§7Gear Score: §r§d674 §r§8(1550)",
+        "§7Health: §r§c+315 §r§8(+746.55)",
+        "§7Defense: §r§a+130 §r§8(+308.1)",
+        "§7Strength: §r§c+33 §r§9(+8) §r§8(+78.21)",
+        "§7Crit Chance: §r§9+5% §r§9(+5%) §r§8(+5.1%)",
+        "§7Crit Damage: §r§9+39% §r§9(+14%) §r§8(+92.43%)",
+        "§7Speed: §r§f+7 §r§8(+16.59)",
+        "§7Gemstones: §r§8[§r§8§r§8]",
+        "",
+        "§9Growth V, §r§9Protection V",
+        "",
+        "§6Piece Bonus: Sinew",
+        "§7On teleport, gain §r§c+10 Strength §r§7for",
+        "§a10 §r§7seconds.",
+        "§8Cooldown: §r§a3s",
+        "",
+        "§6Full Set Bonus: Shadow Assassin (4/4)",
+        "§7Grants §r§c+1 Strength §r§7for every mob",
+        "§7you kill in §r§cThe Catacombs§r§7.",
+        "§8(Strength resets after each run)",
+        "",
+        "§5§lEPIC DUNGEON CHESTPLATE"
+      ],
+      "id": "SHADOW_ASSASSIN_CHESTPLATE"
+    },
+    {
+      "slot": 12,
+      "item": "golden_chestplate",
+      "name": "§5Fierce Mastiff Chestplate",
+      "lore": [
+        "§7Health: §r§c+575",
+        "§7Strength: §r§c+8 §r§9(+8)",
+        "§7Crit Chance: §r§9+5% §r§9(+5%)",
+        "§7Crit Damage: §r§9+29% §r§9(+14%)",
+        "§7Gemstones: §r§8[§r§7§r§8] §r§8[§r§7§r§8] §r§8[§r§8§r§8] §r§8[§r§8§r§8] §r§8[§r§8§r§8]",
+        "",
+        "§9Growth V",
+        "§7Grants §r§a+75 §r§c Health§r§7.",
+        "",
+        "§6Full Set Bonus: Absolute Unit §r§7(0/4)",
+        "§8- §r§7Receive §r§a-20% §r§7damage from §r§a Animal §r§7mobs.",
+        "§8- §r§7Gain §r§c+1%❤ Health §r§7per §r§925 Crit Damage§r§7. §r§8(Max",
+        "§840% HP).",
+        "§8- §r§7Gain §r§9+1 Crit Damage §r§7per §r§a2 Defense§r§7.",
+        "§8- §r§7Heal §r§c150❤ §r§7when hit, consuming §r§45§r§4 Vitality§r§7.",
+        "§8(1s cooldown).",
+        "§8- §r§7Your §r§a Defense §r§7is capped at §r§a300§r§7.",
+        "",
+        "§5§lEPIC CHESTPLATE"
+      ],
+      "id": "MASTIFF_CHESTPLATE"
+    },
+    {
+      "slot": 13,
+      "item": "leather_chestplate",
+      "name": "§aSnorkeling Vest",
+      "lore": [
+        "§7Health: §r§c+100",
+        "§7Defense: §r§a+100",
+        "§7Pressure Resistance: §r§9+10",
+        "",
+        "§8Tiered Bonus: Long Tuba (0/4)",
+        "§7Grants §r§3+2 Respiration§r§7.",
+        "",
+        "§8This item can be reforged!",
+        "§a§lUNCOMMON CHESTPLATE"
+      ],
+      "id": "SNORKELING_CHESTPLATE"
+    },
+    {
+      "slot": 14,
+      "item": "light_blue_stained_glass_pane",
+      "name": "§aSlot 6 Chestplate",
+      "lore": [
+        "§7Place a chestplate here to add it to",
+        "§7this set."
+      ]
+    },
+    {
+      "slot": 15,
+      "item": "leather_chestplate",
+      "name": "§9Salmon Chestplate",
+      "lore": [
+        "§7Health: §r§c+130",
+        "§7Defense: §r§a+55",
+        "§7Sea Creature Chance: §r§3+1.5%",
+        "§7Gemstones: §r§8[§r§8§r§8]",
+        "",
+        "§6Ability: Water Burst §r§e§lSNEAK",
+        "§7When wearing the full set, grants the",
+        "§7wearer with the ability to §r§aburst",
+        "§aforward§r§7 when sneaking in water.",
+        "§8Mana Cost: §r§b20",
+        "",
+        "§8This item can be reforged!",
+        "§9§lRARE CHESTPLATE"
+      ],
+      "id": "SALMON_CHESTPLATE_NEW"
+    },
+    {
+      "slot": 16,
+      "item": "leather_chestplate",
+      "name": "§5Glacite Chestplate",
+      "lore": [
+        "§7Defense: §r§a+150",
+        "§7True Defense: §r§f+10",
+        "§7Mining Speed: §r§6+10",
+        "§7Mining Fortune: §r§6+5",
+        "§7Speed: §r§f+15",
+        "§7Gemstones: §r§8[§r§7§r§8] §r§8[§r§8§r§8]",
+        "",
+        "§6Full Set Bonus: Expert Miner §r§7(0/4)",
+        "§7Grants §r§6+2 Mining Speed §r§7per Mining",
+        "§7Skill level unlocked.",
+        "",
+        "§8This item can be reforged!",
+        "§5§lEPIC CHESTPLATE"
+      ],
+      "id": "GLACITE_CHESTPLATE"
+    },
+    {
+      "slot": 17,
+      "item": "leather_chestplate",
+      "name": "§aBackwater Chestplate",
+      "lore": [
+        "§7Health: §r§c+50",
+        "§7Defense: §r§a+25",
+        "§7Sea Creature Chance: §r§3+2%",
+        "§7Treasure Chance: §r§6+0.1%",
+        "",
+        "§8Tiered Bonus: Swamp Soldier (0/8)",
+        "§7Increases damage dealt to §r§3Sea",
+        "§3Creatures §r§7by §r§a5%§r§7.",
+        "",
+        "§8This item can be reforged!",
+        "§a§lUNCOMMON CHESTPLATE"
+      ],
+      "id": "BACKWATER_CHESTPLATE"
+    },
+    {
+      "slot": 18,
+      "item": "leather_leggings",
+      "name": "§9Fig Trousers",
+      "lore": [
+        "§7Health: §r§c+140",
+        "§7Defense: §r§a+35",
+        "§7Sweep: §r§2+12 §r§2(+2)",
+        "§7Foraging Fortune: §r§6+30",
+        "§7Foraging Wisdom: §r§3+1 §r§2(+1)",
+        "§7Boosters: §r§f⸙§r§8/§r§fꕮ",
+        "§7Gemstones: §r§8[§r§8§r§8]",
+        "",
+        "§8This item can be reforged!",
+        "§9§lRARE LEGGINGS"
+      ],
+      "id": "FIG_LEGGINGS"
+    },
+    {
+      "slot": 19,
+      "item": "leather_leggings",
+      "name": "§5Mineral Leggings",
+      "lore": [
+        "§7Defense: §r§a+125",
+        "§7Block Fortune: §r§6+25",
+        "§7Speed: §r§f+15",
+        "",
+        "§8Tiered Bonus: Mineralworks (0/4)",
+        "§7Grants §r§e+0 Mining Spread §r§7on §r§6Ores",
+        "§7and §r§9Blocks§r§7.",
+        "",
+        "§8This item can be reforged!",
+        "§5§lEPIC LEGGINGS"
+      ],
+      "id": "MINERAL_LEGGINGS"
+    },
+    {
+      "slot": 20,
+      "item": "leather_leggings",
+      "name": "§5Fierce Shadow Assassin Leggings",
+      "lore": [
+        "§7Gear Score: §r§d614 §r§8(1408)",
+        "§7Health: §r§c+285 §r§8(+675.45)",
+        "§7Defense: §r§a+115 §r§8(+272.55)",
+        "§7Strength: §r§c+33 §r§9(+8) §r§8(+78.21)",
+        "§7Crit Chance: §r§9+5% §r§9(+5%) §r§8(+5.1%)",
+        "§7Crit Damage: §r§9+39% §r§9(+14%) §r§8(+92.43%)",
+        "§7Speed: §r§f+7 §r§8(+16.59)",
+        "§7Gemstones: §r§8[§r§8§r§8]",
+        "",
+        "§9Growth V, §r§9Protection V",
+        "",
+        "§6Piece Bonus: Salubrious",
+        "§7On kill, heal §r§c+15§r§7.",
+        "§8Cooldown: §r§a3s",
+        "",
+        "§6Full Set Bonus: Shadow Assassin (4/4)",
+        "§7Grants §r§c+1 Strength §r§7for every mob",
+        "§7you kill in §r§cThe Catacombs§r§7.",
+        "§8(Strength resets after each run)",
+        "",
+        "§5§lEPIC DUNGEON LEGGINGS"
+      ],
+      "id": "SHADOW_ASSASSIN_LEGGINGS"
+    },
+    {
+      "slot": 21,
+      "item": "diamond_leggings",
+      "name": "§5Pure Mastiff Leggings",
+      "lore": [
+        "§7Health: §r§c+481 §r§9(+6)",
+        "§7Defense: §r§a+6 §r§9(+6)",
+        "§7Strength: §r§c+6 §r§9(+6)",
+        "§7Crit Chance: §r§9+8% §r§9(+8%)",
+        "§7Crit Damage: §r§9+21% §r§9(+6%)",
+        "§7Attack Speed: §r§e+3% §r§9(+3%)",
+        "§7Intelligence: §r§b+6 §r§9(+6)",
+        "§7Speed: §r§f+1 §r§9(+1)",
+        "§7Gemstones: §r§8[§r§7§r§8] §r§8[§r§7§r§8] §r§8[§r§8§r§8] §r§8[§r§8§r§8] §r§8[§r§8§r§8]",
+        "",
+        "§9Growth V",
+        "§7Grants §r§a+75 §r§c Health§r§7.",
+        "",
+        "§6Full Set Bonus: Absolute Unit §r§7(0/4)",
+        "§8- §r§7Receive §r§a-20% §r§7damage from §r§a Animal §r§7mobs.",
+        "§8- §r§7Gain §r§c+1%❤ Health §r§7per §r§925 Crit Damage§r§7. §r§8(Max",
+        "§840% HP).",
+        "§8- §r§7Gain §r§9+1 Crit Damage §r§7per §r§a2 Defense§r§7.",
+        "§8- §r§7Heal §r§c150❤ §r§7when hit, consuming §r§45§r§4 Vitality§r§7.",
+        "§8(1s cooldown).",
+        "§8- §r§7Your §r§a Defense §r§7is capped at §r§a300§r§7.",
+        "",
+        "§5§lEPIC LEGGINGS"
+      ],
+      "id": "MASTIFF_LEGGINGS"
+    },
+    {
+      "slot": 22,
+      "item": "leather_leggings",
+      "name": "§aSnorkeling Pants",
+      "lore": [
+        "§7Health: §r§c+75",
+        "§7Defense: §r§a+85",
+        "§7Pressure Resistance: §r§9+10",
+        "",
+        "§8Tiered Bonus: Long Tuba (0/4)",
+        "§7Grants §r§3+2 Respiration§r§7.",
+        "",
+        "§8This item can be reforged!",
+        "§a§lUNCOMMON LEGGINGS"
+      ],
+      "id": "SNORKELING_LEGGINGS"
+    },
+    {
+      "slot": 23,
+      "item": "light_blue_stained_glass_pane",
+      "name": "§aSlot 6 Leggings",
+      "lore": [
+        "§7Place a pair of leggings here to add",
+        "§7it to this set."
+      ]
+    },
+    {
+      "slot": 24,
+      "item": "leather_leggings",
+      "name": "§9Salmon Leggings",
+      "lore": [
+        "§7Health: §r§c+115",
+        "§7Defense: §r§a+45",
+        "§7Sea Creature Chance: §r§3+1.5%",
+        "§7Gemstones: §r§8[§r§8§r§8]",
+        "",
+        "§6Ability: Water Burst §r§e§lSNEAK",
+        "§7When wearing the full set, grants the",
+        "§7wearer with the ability to §r§aburst",
+        "§aforward§r§7 when sneaking in water.",
+        "§8Mana Cost: §r§b20",
+        "",
+        "§8This item can be reforged!",
+        "§9§lRARE LEGGINGS"
+      ],
+      "id": "SALMON_LEGGINGS_NEW"
+    },
+    {
+      "slot": 25,
+      "item": "leather_leggings",
+      "name": "§5Glacite Leggings",
+      "lore": [
+        "§7Defense: §r§a+125",
+        "§7True Defense: §r§f+10",
+        "§7Mining Speed: §r§6+10",
+        "§7Mining Fortune: §r§6+5",
+        "§7Speed: §r§f+15",
+        "§7Gemstones: §r§8[§r§7§r§8] §r§8[§r§8§r§8]",
+        "",
+        "§6Full Set Bonus: Expert Miner §r§7(0/4)",
+        "§7Grants §r§6+2 Mining Speed §r§7per Mining",
+        "§7Skill level unlocked.",
+        "",
+        "§8This item can be reforged!",
+        "§5§lEPIC LEGGINGS"
+      ],
+      "id": "GLACITE_LEGGINGS"
+    },
+    {
+      "slot": 26,
+      "item": "leather_leggings",
+      "name": "§aBackwater Leggings",
+      "lore": [
+        "§7Health: §r§c+40",
+        "§7Defense: §r§a+20",
+        "§7Sea Creature Chance: §r§3+2%",
+        "§7Treasure Chance: §r§6+0.1%",
+        "",
+        "§8Tiered Bonus: Swamp Soldier (0/8)",
+        "§7Increases damage dealt to §r§3Sea",
+        "§3Creatures §r§7by §r§a5%§r§7.",
+        "",
+        "§8This item can be reforged!",
+        "§a§lUNCOMMON LEGGINGS"
+      ],
+      "id": "BACKWATER_LEGGINGS"
+    },
+    {
+      "slot": 27,
+      "item": "leather_boots",
+      "name": "§9Fig Striders",
+      "lore": [
+        "§7Health: §r§c+65",
+        "§7Defense: §r§a+25",
+        "§7Sweep: §r§2+12 §r§2(+2)",
+        "§7Foraging Fortune: §r§6+30",
+        "§7Foraging Wisdom: §r§3+1 §r§2(+1)",
+        "§7Boosters: §r§f⸙§r§8/§r§fꕮ",
+        "§7Gemstones: §r§8[§r§8§r§8]",
+        "",
+        "§8This item can be reforged!",
+        "§9§lRARE BOOTS"
+      ],
+      "id": "FIG_BOOTS"
+    },
+    {
+      "slot": 28,
+      "item": "leather_boots",
+      "name": "§5Mineral Boots",
+      "lore": [
+        "§7Defense: §r§a+70",
+        "§7Block Fortune: §r§6+25",
+        "§7Speed: §r§f+10",
+        "",
+        "§8Tiered Bonus: Mineralworks (0/4)",
+        "§7Grants §r§e+0 Mining Spread §r§7on §r§6Ores",
+        "§7and §r§9Blocks§r§7.",
+        "",
+        "§8This item can be reforged!",
+        "§5§lEPIC BOOTS"
+      ],
+      "id": "MINERAL_BOOTS"
+    },
+    {
+      "slot": 29,
+      "item": "leather_boots",
+      "name": "§5Pure Shadow Assassin Boots",
+      "lore": [
+        "§7Gear Score: §r§d485 §r§8(1070)",
+        "§7Health: §r§c+206 §r§9(+6) §r§8(+488.22)",
+        "§7Defense: §r§a+81 §r§9(+6) §r§8(+191.97)",
+        "§7Strength: §r§c+31 §r§9(+6) §r§8(+73.47)",
+        "§7Crit Chance: §r§9+8% §r§9(+8%) §r§8(+8.16%)",
+        "§7Crit Damage: §r§9+31% §r§9(+6%) §r§8(+73.47%)",
+        "§7Attack Speed: §r§e+3% §r§9(+3%) §r§8(+3.06%)",
+        "§7Intelligence: §r§b+6 §r§9(+6) §r§8(+14.22)",
+        "§7Speed: §r§f+8 §r§9(+1) §r§8(+18.96)",
+        "§7Gemstones: §r§8[§r§8§r§8]",
+        "",
+        "§9Depth Strider III, §r§9Feather Falling V, §r§9Growth V",
+        "§9Protection V",
+        "",
+        "§6Piece Bonus: Fluxation",
+        "§7On teleport, regen §r§b10§r§b Mana§r§7.",
+        "§8Cooldown: §r§a3s",
+        "",
+        "§6Full Set Bonus: Shadow Assassin (4/4)",
+        "§7Grants §r§c+1 Strength §r§7for every mob",
+        "§7you kill in §r§cThe Catacombs§r§7.",
+        "§8(Strength resets after each run)",
+        "",
+        "§5§lEPIC DUNGEON BOOTS"
+      ],
+      "id": "SHADOW_ASSASSIN_BOOTS"
+    },
+    {
+      "slot": 30,
+      "item": "diamond_boots",
+      "name": "§5Pure Mastiff Boots",
+      "lore": [
+        "§7Health: §r§c+281 §r§9(+6)",
+        "§7Defense: §r§a+6 §r§9(+6)",
+        "§7Strength: §r§c+6 §r§9(+6)",
+        "§7Crit Chance: §r§9+8% §r§9(+8%)",
+        "§7Crit Damage: §r§9+21% §r§9(+6%)",
+        "§7Attack Speed: §r§e+3% §r§9(+3%)",
+        "§7Intelligence: §r§b+31 §r§9(+6)",
+        "§7Speed: §r§f+1 §r§9(+1)",
+        "§7Gemstones: §r§8[§r§7§r§8] §r§8[§r§7§r§8] §r§8[§r§8§r§8] §r§8[§r§8§r§8] §r§8[§r§8§r§8]",
+        "",
+        "§9Growth V",
+        "§7Grants §r§a+75 §r§c Health§r§7.",
+        "",
+        "§6Full Set Bonus: Absolute Unit §r§7(0/4)",
+        "§8- §r§7Receive §r§a-20% §r§7damage from §r§a Animal §r§7mobs.",
+        "§8- §r§7Gain §r§c+1%❤ Health §r§7per §r§925 Crit Damage§r§7. §r§8(Max",
+        "§840% HP).",
+        "§8- §r§7Gain §r§9+1 Crit Damage §r§7per §r§a2 Defense§r§7.",
+        "§8- §r§7Heal §r§c150❤ §r§7when hit, consuming §r§45§r§4 Vitality§r§7.",
+        "§8(1s cooldown).",
+        "§8- §r§7Your §r§a Defense §r§7is capped at §r§a300§r§7.",
+        "",
+        "§5§lEPIC BOOTS"
+      ],
+      "id": "MASTIFF_BOOTS"
+    },
+    {
+      "slot": 31,
+      "item": "leather_boots",
+      "name": "§aSnorkeling Shoes",
+      "lore": [
+        "§7Health: §r§c+60",
+        "§7Defense: §r§a+55",
+        "§7Pressure Resistance: §r§9+10",
+        "",
+        "§9Depth Strider III",
+        "§7Reduces how much you are slowed in",
+        "§7the water by §r§a100%§r§7.",
+        "",
+        "§8Tiered Bonus: Long Tuba (0/4)",
+        "§7Grants §r§3+2 Respiration§r§7.",
+        "",
+        "§8This item can be reforged!",
+        "§a§lUNCOMMON BOOTS"
+      ],
+      "id": "SNORKELING_BOOTS"
+    },
+    {
+      "slot": 32,
+      "item": "light_blue_stained_glass_pane",
+      "name": "§aSlot 6 Boots",
+      "lore": [
+        "§7Place a pair of boots here to add it",
+        "§7to this set."
+      ]
+    },
+    {
+      "slot": 33,
+      "item": "leather_boots",
+      "name": "§9Salmon Boots",
+      "lore": [
+        "§7Health: §r§c+85",
+        "§7Defense: §r§a+20",
+        "§7Sea Creature Chance: §r§3+1.5%",
+        "§7Gemstones: §r§8[§r§8§r§8]",
+        "",
+        "§6Ability: Water Burst §r§e§lSNEAK",
+        "§7When wearing the full set, grants the",
+        "§7wearer with the ability to §r§aburst",
+        "§aforward§r§7 when sneaking in water.",
+        "§8Mana Cost: §r§b20",
+        "",
+        "§8This item can be reforged!",
+        "§9§lRARE BOOTS"
+      ],
+      "id": "SALMON_BOOTS_NEW"
+    },
+    {
+      "slot": 34,
+      "item": "leather_boots",
+      "name": "§5Glacite Boots",
+      "lore": [
+        "§7Defense: §r§a+70",
+        "§7True Defense: §r§f+5",
+        "§7Mining Speed: §r§6+10",
+        "§7Mining Fortune: §r§6+5",
+        "§7Speed: §r§f+10",
+        "§7Gemstones: §r§8[§r§7§r§8] §r§8[§r§8§r§8]",
+        "",
+        "§6Full Set Bonus: Expert Miner §r§7(0/4)",
+        "§7Grants §r§6+2 Mining Speed §r§7per Mining",
+        "§7Skill level unlocked.",
+        "",
+        "§8This item can be reforged!",
+        "§5§lEPIC BOOTS"
+      ],
+      "id": "GLACITE_BOOTS"
+    },
+    {
+      "slot": 35,
+      "item": "leather_boots",
+      "name": "§aBackwater Boots",
+      "lore": [
+        "§7Health: §r§c+20",
+        "§7Defense: §r§a+10",
+        "§7Sea Creature Chance: §r§3+2%",
+        "§7Treasure Chance: §r§6+0.1%",
+        "",
+        "§8Tiered Bonus: Swamp Soldier (0/8)",
+        "§7Increases damage dealt to §r§3Sea",
+        "§3Creatures §r§7by §r§a5%§r§7.",
+        "",
+        "§8This item can be reforged!",
+        "§a§lUNCOMMON BOOTS"
+      ],
+      "id": "BACKWATER_BOOTS"
+    },
+    {
+      "slot": 36,
+      "item": "gray_dye",
+      "name": "Slot 1:§r§a Ready",
+      "lore": [
+        "§7This slot is ready to be equipped.",
+        "",
+        "§eClick to equip!"
+      ]
+    },
+    {
+      "slot": 37,
+      "item": "gray_dye",
+      "name": "Slot 2:§r§a Ready",
+      "lore": [
+        "§7This slot is ready to be equipped.",
+        "",
+        "§eClick to equip!"
+      ]
+    },
+    {
+      "slot": 38,
+      "item": "lime_dye",
+      "name": "Slot 3:§r§a Equipped",
+      "lore": [
+        "§7This slot contains your current set.",
+        "",
+        "§eClick to unequip!"
+      ]
+    },
+    {
+      "slot": 39,
+      "item": "gray_dye",
+      "name": "Slot 4:§r§a Ready",
+      "lore": [
+        "§7This slot is ready to be equipped.",
+        "",
+        "§eClick to equip!"
+      ]
+    },
+    {
+      "slot": 40,
+      "item": "gray_dye",
+      "name": "Slot 5:§r§a Ready",
+      "lore": [
+        "§7This slot is ready to be equipped.",
+        "",
+        "§eClick to equip!"
+      ]
+    },
+    {
+      "slot": 41,
+      "item": "gray_dye",
+      "name": "Slot 6:§r§a Ready",
+      "lore": [
+        "§7This slot is ready to be equipped.",
+        "",
+        "§eClick to equip!"
+      ]
+    },
+    {
+      "slot": 42,
+      "item": "gray_dye",
+      "name": "Slot 7:§r§a Ready",
+      "lore": [
+        "§7This slot is ready to be equipped.",
+        "",
+        "§eClick to equip!"
+      ]
+    },
+    {
+      "slot": 43,
+      "item": "gray_dye",
+      "name": "Slot 8:§r§a Ready",
+      "lore": [
+        "§7This slot is ready to be equipped.",
+        "",
+        "§eClick to equip!"
+      ]
+    },
+    {
+      "slot": 44,
+      "item": "gray_dye",
+      "name": "Slot 9:§r§a Ready",
+      "lore": [
+        "§7This slot is ready to be equipped.",
+        "",
+        "§eClick to equip!"
+      ]
+    },
+    {
+      "slot": 45,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 46,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 47,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 48,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 49,
+      "item": "barrier",
+      "name": "§cClose"
+    },
+    {
+      "slot": 50,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 51,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 52,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 53,
+      "item": "arrow",
+      "name": "§aNext Page",
+      "lore": [
+        "§ePage 2"
+      ]
+    }
+  ]
+}
