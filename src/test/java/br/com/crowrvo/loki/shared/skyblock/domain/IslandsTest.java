@@ -16,6 +16,14 @@ class IslandsTest {
 	}
 
 	@Test
+	void catacombsAreDungeons() {
+		assertTrue(Islands.dungeon("Catacombs (F7)", ""));
+		assertTrue(Islands.dungeon("", "The Catacombs (M3)"));
+		assertFalse(Islands.dungeon("Dungeon Hub", "Dungeon Hub"));
+		assertFalse(Islands.dungeon(null, null));
+	}
+
+	@Test
 	void golemforgeIsMining() {
 		assertTrue(Islands.mining("Golemforge"));
 		assertTrue(Islands.mining("Dwarven Mines"));

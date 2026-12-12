@@ -17,7 +17,8 @@ public enum HudElement {
 	RIFT("Rift", 150, 70),
 	TARGET("Target", 180, 31),
 	DIALOGUE("NPC Dialogue", 280, 66),
-	SKILL_XP("Skill XP", 180, 41);
+	SKILL_XP("Skill XP", 180, 41),
+	DUNGEON_MAP("Dungeon Map", 100, 100);
 
 	public final String label;
 	public final int width, height;
@@ -26,5 +27,10 @@ public enum HudElement {
 		this.label = label;
 		this.width = width;
 		this.height = height;
+	}
+
+	@Override
+	public String toString() {
+		return label;
 	}
 }

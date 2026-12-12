@@ -24,6 +24,11 @@ public final class Islands {
 		return in(FORAGING, area);
 	}
 
+	public static boolean dungeon(String area, String location) {
+		return area != null && (area.startsWith("Catacombs") || area.equals("Dungeon"))
+				|| location != null && location.contains("The Catacombs");
+	}
+
 	public static boolean in(Set<String> islands, String area) {
 		return area != null && islands.stream().anyMatch(a -> area.regionMatches(true, 0, a, 0, a.length()));
 	}

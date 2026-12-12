@@ -1,5 +1,6 @@
 package br.com.crowrvo.loki.nameplates.ui;
 
+import br.com.crowrvo.loki.dungeon.infra.DungeonFocus;
 import br.com.crowrvo.loki.LokiClient;
 import br.com.crowrvo.loki.nameplates.NameplatesConfig;
 import br.com.crowrvo.loki.nameplates.domain.MobTag;
@@ -44,7 +45,7 @@ public final class Nameplates {
 	}
 
 	public static boolean replaces(Entity entity) {
-		return LokiClient.CONFIG.nameplates.enabled && entity instanceof ArmorStand && tag(entity) != null;
+		return LokiClient.CONFIG.nameplates.enabled && !DungeonFocus.hidesWorld() && entity instanceof ArmorStand && tag(entity) != null;
 	}
 
 	private static MobTag tag(Entity entity) {
@@ -60,7 +61,7 @@ public final class Nameplates {
 
 	private static void collect(Minecraft mc) {
 		NameplatesConfig c = LokiClient.CONFIG.nameplates;
-		if (!c.enabled || mc.level == null || mc.player == null) {
+		if (!c.enabled || DungeonFocus.hidesWorld() || mc.level == null || mc.player == null) {
 			plates = List.of();
 			return;
 		}

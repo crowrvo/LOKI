@@ -1,5 +1,6 @@
 package br.com.crowrvo.loki.combat.infra;
 
+import br.com.crowrvo.loki.dungeon.infra.DungeonFocus;
 import br.com.crowrvo.loki.LokiClient;
 import br.com.crowrvo.loki.combat.domain.DamageTag;
 import br.com.crowrvo.loki.nameplates.domain.MobTag;
@@ -52,7 +53,7 @@ public final class Combatants {
 	}
 
 	public static boolean hides(Entity entity) {
-		return LokiClient.CONFIG.combat.damageNumbers && entity instanceof ArmorStand && damage(entity) != null;
+		return LokiClient.CONFIG.combat.damageNumbers && !DungeonFocus.hidesWorld() && entity instanceof ArmorStand && damage(entity) != null;
 	}
 
 	public static Target target() {

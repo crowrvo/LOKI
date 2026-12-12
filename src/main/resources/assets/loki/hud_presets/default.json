@@ -15,5 +15,6 @@
   "RIFT": {"anchor": "RIGHT", "x": 4, "y": -70},
   "TARGET": {"anchor": "TOP", "x": 0, "y": 24},
   "DIALOGUE": {"anchor": "BOTTOM", "x": 0, "y": 80},
-  "SKILL_XP": {"anchor": "TOP", "x": 0, "y": 60}
+  "SKILL_XP": {"anchor": "TOP", "x": 0, "y": 60},
+  "DUNGEON_MAP": {"anchor": "TOP_RIGHT", "x": 4, "y": 4}
 }
