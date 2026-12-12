@@ -15,6 +15,7 @@ import br.com.crowrvo.loki.codex.ui.CodexPanel;
 import br.com.crowrvo.loki.commands.ui.HypixelCommands;
 import br.com.crowrvo.loki.dev.infra.DataLog;
 import br.com.crowrvo.loki.dev.infra.MenuRecorder;
+import br.com.crowrvo.loki.dungeon.ui.DungeonMap;
 import br.com.crowrvo.loki.hall.ui.HallScreen;
 import br.com.crowrvo.loki.shared.skyblock.infra.Menus;
 import br.com.crowrvo.loki.heart.ui.HeartScreen;
@@ -132,6 +133,7 @@ public class LokiClient implements ClientModInitializer {
 		NpcBeacon.register();
 		StorageSearch.register();
 		PartyHud.register();
+		DungeonMap.register();
 		LootCelebration.register();
 		LootWatcher.register();
 		LootWatcher.onDrop(LootToasts::show);

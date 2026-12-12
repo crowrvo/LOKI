@@ -1,5 +1,6 @@
 package br.com.crowrvo.loki.shared.skyblock.infra;
 
+import br.com.crowrvo.loki.shared.skyblock.domain.Islands;
 import br.com.crowrvo.loki.shared.skyblock.domain.Sidebar;
 import br.com.crowrvo.loki.shared.skyblock.domain.TabWidgets;
 import br.com.crowrvo.loki.shared.skyblock.domain.TabWidgets.Section;
@@ -66,6 +67,10 @@ public final class WorldInfo {
 	public static Sidebar sidebar() {
 		refresh();
 		return sidebar;
+	}
+
+	public static boolean inDungeon() {
+		return Islands.dungeon(area(), sidebar().location());
 	}
 
 	public static boolean skyBlockSidebar() {

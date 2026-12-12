@@ -134,7 +134,7 @@ public final class HudLayouts {
 		boolean outdated = hud.layoutVersion < LAYOUT_VERSION;
 		boolean adaptive = hud.preset.equals("default") || hud.preset.equals("compact");
 		String want = fitting(screenWidth);
-		if (!outdated && (!adaptive || hud.preset.equals(want) || !hud.layout.positions.equals(preset(hud.preset)))) return;
+		if (!outdated && (!adaptive || hud.preset.equals(want) || !preset(hud.preset).entrySet().containsAll(hud.layout.positions.entrySet()))) return;
 		apply(adaptive || !isBuiltIn(hud.preset) ? want : hud.preset);
 		hud.layoutVersion = LAYOUT_VERSION;
 		LokiClient.CONFIG.save();

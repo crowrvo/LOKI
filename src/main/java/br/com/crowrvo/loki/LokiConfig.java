@@ -8,6 +8,7 @@ import br.com.crowrvo.loki.inventory.InventoryConfig;
 import br.com.crowrvo.loki.lock.LockConfig;
 import br.com.crowrvo.loki.garden.GardenConfig;
 import br.com.crowrvo.loki.fishing.FishingConfig;
+import br.com.crowrvo.loki.dungeon.DungeonConfig;
 import br.com.crowrvo.loki.discovery.DiscoveryConfig;
 import br.com.crowrvo.loki.levelup.LevelUpConfig;
 import br.com.crowrvo.loki.loot.LootConfig;
@@ -65,6 +66,9 @@ public class LokiConfig {
 
 	@Category(name = "Party", desc = "MMO party frame.")
 	public PartyConfig party = new PartyConfig();
+
+	@Category(name = "Dungeons", desc = "A clean screen inside dungeons and the dungeon map.")
+	public DungeonConfig dungeon = new DungeonConfig();
 
 	@Category(name = "Item lock", desc = "Lock items against dropping, selling and salvaging.")
 	public LockConfig lock = new LockConfig();

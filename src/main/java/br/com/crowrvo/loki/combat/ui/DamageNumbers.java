@@ -1,5 +1,6 @@
 package br.com.crowrvo.loki.combat.ui;
 
+import br.com.crowrvo.loki.dungeon.infra.DungeonFocus;
 import br.com.crowrvo.loki.LokiClient;
 import br.com.crowrvo.loki.combat.domain.DamageTag;
 import br.com.crowrvo.loki.combat.infra.Combatants;
@@ -24,7 +25,7 @@ public final class DamageNumbers {
 	}
 
 	private static void render(GuiGraphicsExtractor g) {
-		if (!LokiClient.CONFIG.combat.damageNumbers) return;
+		if (!LokiClient.CONFIG.combat.damageNumbers || DungeonFocus.hidesWorld()) return;
 		long now = System.currentTimeMillis();
 		boolean motion = Theme.hudMotion();
 		Font font = Theme.font();

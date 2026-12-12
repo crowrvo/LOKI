@@ -14,5 +14,6 @@
   "MINING": {"anchor": "RIGHT", "x": 4, "y": -70},
   "RIFT": {"anchor": "RIGHT", "x": 4, "y": -70},
   "DIALOGUE": {"anchor": "BOTTOM", "x": 0, "y": 142},
-  "SKILL_XP": {"anchor": "TOP", "x": 0, "y": 40}
+  "SKILL_XP": {"anchor": "TOP", "x": 0, "y": 40},
+  "DUNGEON_MAP": {"anchor": "TOP_RIGHT", "x": 4, "y": 4}
 }

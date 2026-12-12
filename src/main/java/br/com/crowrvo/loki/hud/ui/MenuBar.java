@@ -2,6 +2,7 @@ package br.com.crowrvo.loki.hud.ui;
 
 import br.com.crowrvo.loki.LokiClient;
 import br.com.crowrvo.loki.codex.infra.SkyItems;
+import br.com.crowrvo.loki.dungeon.infra.DungeonFocus;
 import br.com.crowrvo.loki.hud.HudConfig;
 import br.com.crowrvo.loki.hud.infra.HudLayouts;
 import br.com.crowrvo.loki.shared.skyblock.domain.Islands;
@@ -69,7 +70,7 @@ public final class MenuBar {
 	public static int lift() {
 		HudConfig c = LokiClient.CONFIG.hud;
 		Minecraft mc = Minecraft.getInstance();
-		return c.enabled && c.menuBar && mc.player != null && !mc.player.isSpectator() ? Theme.BAR_LIFT : 0;
+		return c.enabled && c.menuBar && mc.player != null && !mc.player.isSpectator() && !DungeonFocus.hidesBar() ? Theme.BAR_LIFT : 0;
 	}
 
 	public static String keyName(MenuButton b) {
