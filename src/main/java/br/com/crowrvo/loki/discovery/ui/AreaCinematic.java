@@ -57,7 +57,7 @@ public final class AreaCinematic {
 			String tip = NOTES.feed(RawText.toLegacy(message));
 			if (tip != null && latest != null && System.currentTimeMillis() - latest.at < TIPS_MS && latest.tips.size() < MAX_TIPS) latest.tips.add(tip);
 		});
-		HudElementRegistry.attachElementAfter(VanillaHudElements.BOSS_BAR, Identifier.fromNamespaceAndPath("loki", "area_discovery"), AreaCinematic::render);
+		HudElementRegistry.attachElementAfter(VanillaHudElements.BOSS_BAR, Identifier.fromNamespaceAndPath("loki", "area_discovery"), (g, d) -> render(g));
 	}
 
 	private static boolean on() {

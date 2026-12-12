@@ -67,7 +67,7 @@ public final class Menus {
 	}
 
 	public static int button(MouseButtonEvent event) {
-		return event.isLeftMouse() ? 0 : event.isRightMouse() ? 1 : event.button();
+		return event.button();
 	}
 
 	public static void click(AbstractContainerScreen<?> screen, int slot, int button, ContainerInput input) {

@@ -50,20 +50,20 @@ public final class MenuBar {
 			skipHiddenSlot(mc);
 		});
 		for (Identifier id : BOTTOM) {
-			HudElementRegistry.replaceElement(id, original -> g -> {
+			HudElementRegistry.replaceElement(id, original -> (g, d) -> {
 				int lift = lift();
 				if (lift == 0) {
-					original.extractRenderState(g);
+					original.extractRenderState(g, d);
 					return;
 				}
 				g.pose().pushMatrix();
 				g.pose().translate(id == VanillaHudElements.HOTBAR ? hotbarShift() : 0, -lift);
-				original.extractRenderState(g);
+				original.extractRenderState(g, d);
 				g.pose().popMatrix();
 			});
 		}
 		HudElementRegistry.attachElementBefore(VanillaHudElements.HOTBAR, Identifier.fromNamespaceAndPath("loki", "bar"),
-				g -> render(g));
+				(g, d) -> render(g));
 	}
 
 	public static int lift() {

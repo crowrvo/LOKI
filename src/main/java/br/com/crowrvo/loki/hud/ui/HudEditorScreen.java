@@ -114,11 +114,10 @@ public class HudEditorScreen extends Screen {
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor g) {}
+	public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor g) {
-		int mouseX = g.mouseX(), mouseY = g.mouseY();
+	public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
 		if (dragging != null) {
 			if (grid) {
 				for (int gx = 0; gx < width; gx += GRID * 4) g.fill(gx, 0, gx + 1, height, 0x14FFFFFF);
@@ -154,7 +153,7 @@ public class HudEditorScreen extends Screen {
 		Theme.field(g, name.getX() - 4, BAR_Y - 1, name.getWidth() + 8, Theme.FIELD_H);
 		String hint = System.currentTimeMillis() < statusUntil ? status : "Drag to move · scroll to resize · right click: x1 · G: grid " + (grid ? "on" : "off") + " · Esc saves";
 		g.text(font, hint, (width - font.width(hint)) / 2, BAR_Y + BUTTON_H + 7, Theme.GRAY, true);
-		super.extractRenderState(g);
+		super.extractRenderState(g, mouseX, mouseY, a);
 	}
 
 	private HudElement at(double mx, double my) {
@@ -182,11 +181,11 @@ public class HudEditorScreen extends Screen {
 			}
 		}
 		HudElement e = at(mx, my);
-		if (e != null && event.isRightMouse()) {
+		if (e != null && event.button() == 1) {
 			resize(e, 1f);
 			return true;
 		}
-		if (e != null && event.isLeftMouse()) {
+		if (e != null && event.button() == 0) {
 			int[] b = HudLayouts.box(e, width, height);
 			dragging = e;
 			grabX = (int) mx - b[0];

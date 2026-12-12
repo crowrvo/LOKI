@@ -36,7 +36,7 @@ public final class SkillXpHud {
 			if (SkillGains.parse(ChatFormatting.stripFormatting(legacy)) == null) return message;
 			return RawText.fromLegacy(SkillGains.strip(legacy), '§');
 		});
-		HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, Identifier.fromNamespaceAndPath("loki", "skill_xp"), g -> render(g));
+		HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, Identifier.fromNamespaceAndPath("loki", "skill_xp"), (g, d) -> render(g));
 	}
 
 	private static final java.util.ArrayDeque<long[]> TEST = new java.util.ArrayDeque<>();

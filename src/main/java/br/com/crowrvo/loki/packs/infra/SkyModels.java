@@ -19,12 +19,11 @@ import net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemMode
 import net.minecraft.client.renderer.item.properties.select.SelectItemModelProperty;
 import net.minecraft.client.resources.model.ModelManager;
 import net.minecraft.client.resources.model.ResolvableModel;
-import net.minecraft.core.Registry;
-import net.minecraft.core.WritableRegistry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
+import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.entity.ItemOwner;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemDisplayContext;
@@ -80,26 +79,26 @@ public final class SkyModels {
 		return Identifier.fromNamespaceAndPath("catharsis", path);
 	}
 
-	public static void bootstrapModels(WritableRegistry<MapCodec<? extends ItemModel.Unbaked>> registry) {
-		if (!CATHARSIS) Registry.register(registry, id("fallthrough"), Fallthrough.Unbaked.CODEC);
+	public static void bootstrapModels(ExtraCodecs.LateBoundIdMapper<Identifier, MapCodec<? extends ItemModel.Unbaked>> registry) {
+		if (!CATHARSIS) registry.put(id("fallthrough"), Fallthrough.Unbaked.CODEC);
 	}
 
-	public static void bootstrapConditions(WritableRegistry<MapCodec<? extends ConditionalItemModelProperty>> registry) {
+	public static void bootstrapConditions(ExtraCodecs.LateBoundIdMapper<Identifier, MapCodec<? extends ConditionalItemModelProperty>> registry) {
 		if (CATHARSIS) return;
-		Registry.register(registry, id("data_type"), DataTypeTest.CODEC);
-		Registry.register(registry, id("is_data_type_present"), DataTypePresent.CODEC);
-		Registry.register(registry, id("has_gemstones"), HasGems.CODEC);
+		registry.put(id("data_type"), DataTypeTest.CODEC);
+		registry.put(id("is_data_type_present"), DataTypePresent.CODEC);
+		registry.put(id("has_gemstones"), HasGems.CODEC);
 	}
 
-	public static void bootstrapSelects(WritableRegistry<SelectItemModelProperty.Type<?, ?>> registry) {
+	public static void bootstrapSelects(ExtraCodecs.LateBoundIdMapper<Identifier, SelectItemModelProperty.Type<?, ?>> registry) {
 		if (CATHARSIS) return;
-		Registry.register(registry, id("data_type"), DataTypeSelect.TYPE);
-		Registry.register(registry, id("skyblock_island"), IslandSelect.TYPE);
-		Registry.register(registry, id("dungeon_class"), ClassSelect.TYPE);
+		registry.put(id("data_type"), DataTypeSelect.TYPE);
+		registry.put(id("skyblock_island"), IslandSelect.TYPE);
+		registry.put(id("dungeon_class"), ClassSelect.TYPE);
 	}
 
-	public static void bootstrapRanges(WritableRegistry<MapCodec<? extends RangeSelectItemModelProperty>> registry) {
-		if (!CATHARSIS) Registry.register(registry, id("data_type"), DataTypeRange.CODEC);
+	public static void bootstrapRanges(ExtraCodecs.LateBoundIdMapper<Identifier, MapCodec<? extends RangeSelectItemModelProperty>> registry) {
+		if (!CATHARSIS) registry.put(id("data_type"), DataTypeRange.CODEC);
 	}
 
 	public static String island() {

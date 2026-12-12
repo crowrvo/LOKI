@@ -175,8 +175,7 @@ public final class ViewerScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor g) {
-		int mx = g.mouseX(), my = g.mouseY();
+	public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float a) {
 		hits.clear();
 		Font font = Theme.font();
 		int sw = g.guiWidth(), sh = g.guiHeight();
@@ -202,7 +201,7 @@ public final class ViewerScreen extends Screen {
 		Theme.inset(g, rx - 4, contentTop - 4, rw + 8, contentBottom - contentTop + 4);
 		if (p == null) {
 			g.text(font, legacy("§7No SkyBlock profiles."), rx + 4, contentTop + 4, Theme.WHITE, true);
-			super.extractRenderState(g);
+			super.extractRenderState(g, mx, my, a);
 			return;
 		}
 		int scroll = scrolls.getOrDefault(page, 0);
@@ -234,7 +233,7 @@ public final class ViewerScreen extends Screen {
 			int barY = contentTop + (int) ((long) (view - barH) * scroll / Math.max(1, contentH - view));
 			g.fill(rx + rw + 1, barY, rx + rw + 3, barY + barH, Theme.GOLD_FILL);
 		}
-		super.extractRenderState(g);
+		super.extractRenderState(g, mx, my, a);
 	}
 
 	private void hit(Hit hit) {

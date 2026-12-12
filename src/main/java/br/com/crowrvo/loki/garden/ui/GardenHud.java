@@ -42,7 +42,7 @@ public final class GardenHud {
 			status = garden() ? GardenStatus.read(WorldInfo.tab(), WorldInfo.sidebar().groups()) : GardenStatus.EMPTY;
 			alerts();
 		});
-		HudElementRegistry.attachElementAfter(VanillaHudElements.SCOREBOARD, Identifier.fromNamespaceAndPath("loki", "garden"), g -> render(g));
+		HudElementRegistry.attachElementAfter(VanillaHudElements.SCOREBOARD, Identifier.fromNamespaceAndPath("loki", "garden"), (g, d) -> render(g));
 		ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
 			if (!LokiClient.CONFIG.garden.offerValue || !stack.getHoverName().getString().equals("Accept Offer")) return;
 			var lore = stack.get(DataComponents.LORE);

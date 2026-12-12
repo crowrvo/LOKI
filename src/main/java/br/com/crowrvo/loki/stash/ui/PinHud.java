@@ -39,7 +39,7 @@ public final class PinHud {
 
 	public static void register() {
 		HudElementRegistry.attachElementAfter(VanillaHudElements.SCOREBOARD, Identifier.fromNamespaceAndPath("loki", "pins"),
-				g -> render(g));
+				(g, d) -> render(g));
 	}
 
 	private static void render(GuiGraphicsExtractor g) {

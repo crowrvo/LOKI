@@ -34,7 +34,7 @@ public final class PartyHud {
 	private static final Map<String, ResolvableProfile> FACES = new HashMap<>();
 
 	public static void register() {
-		HudElementRegistry.attachElementAfter(VanillaHudElements.SCOREBOARD, Identifier.fromNamespaceAndPath("loki", "party"), g -> render(g));
+		HudElementRegistry.attachElementAfter(VanillaHudElements.SCOREBOARD, Identifier.fromNamespaceAndPath("loki", "party"), (g, d) -> render(g));
 	}
 
 	private static void render(GuiGraphicsExtractor g) {

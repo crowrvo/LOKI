@@ -5,15 +5,16 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.google.gson.JsonPrimitive;
 import com.mojang.serialization.JsonOps;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.item.ItemTintSource;
 import net.minecraft.client.color.item.ItemTintSources;
-import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.renderer.item.SelectItemModel;
 import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperties;
 import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperty;
+import net.minecraft.client.renderer.item.properties.select.SelectItemModelProperties;
 import net.minecraft.client.renderer.item.properties.select.SelectItemModelProperty;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackType;
@@ -139,7 +140,7 @@ public final class ArmorLooks {
 
 	private static Select select(JsonObject o) {
 		Identifier id = Identifier.parse(o.get("property").getAsString());
-		SelectItemModelProperty.Type<?, ?> type = BuiltInClientRegistries.SELECT_ITEM_MODEL_PROPERTY_TYPE.getValue(id);
+		SelectItemModelProperty.Type<?, ?> type = SelectItemModelProperties.CODEC.parse(JsonOps.INSTANCE, new JsonPrimitive(id.toString())).result().orElse(null);
 		if (type == null) throw new IllegalArgumentException("unknown select property " + id);
 		JsonObject stub = o.deepCopy();
 		stub.remove("fallback");

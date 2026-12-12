@@ -46,7 +46,7 @@ public final class UiSounds {
 
 	public static void play(Holder<SoundEvent> sound, float pitch, float volume) {
 		float v = volume * LokiClient.CONFIG.sounds.volume / 100f;
-		if (v > 0.001f) Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(sound, pitch, v));
+		if (v > 0.001f) Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(sound.value(), pitch, v));
 	}
 
 	private UiSounds() {}

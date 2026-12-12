@@ -92,7 +92,7 @@ public final class DataLog {
 		String text = RawText.toLegacy(message);
 		if (!overlay) {
 			log("GAME", text);
-			message.visitUnbounded((style, part) -> {
+			message.visit((style, part) -> {
 				if (style.getClickEvent() != null && !part.isBlank()) log("CLICK", part + " -> " + style.getClickEvent());
 				return java.util.Optional.empty();
 			}, net.minecraft.network.chat.Style.EMPTY);

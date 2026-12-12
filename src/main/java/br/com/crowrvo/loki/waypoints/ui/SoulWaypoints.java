@@ -28,7 +28,7 @@ public final class SoulWaypoints {
 	private static final int MAX = 30, PINK = 0xFFE070E0;
 
 	public static void register() {
-		HudElementRegistry.attachElementBefore(VanillaHudElements.CROSSHAIR, Identifier.fromNamespaceAndPath("loki", "fairy_souls"), g -> render(g));
+		HudElementRegistry.attachElementBefore(VanillaHudElements.CROSSHAIR, Identifier.fromNamespaceAndPath("loki", "fairy_souls"), (g, d) -> render(g));
 	}
 
 	public static void attach(LiteralArgumentBuilder<FabricClientCommandSource> root) {

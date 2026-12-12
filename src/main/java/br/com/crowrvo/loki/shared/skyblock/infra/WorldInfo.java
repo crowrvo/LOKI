@@ -149,7 +149,7 @@ public final class WorldInfo {
 	private static List<String> splitLines(Component component) {
 		List<String> lines = new ArrayList<>();
 		MutableComponent[] line = {Component.empty()};
-		component.visitUnbounded((style, text) -> {
+		component.visit((style, text) -> {
 			String[] parts = text.split("\n", -1);
 			for (int i = 0; i < parts.length; i++) {
 				if (i > 0) {

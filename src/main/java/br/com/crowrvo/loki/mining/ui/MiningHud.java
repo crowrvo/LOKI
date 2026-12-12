@@ -35,7 +35,7 @@ public final class MiningHud {
 			SESSION.update(MiningSession.powders(tab), System.currentTimeMillis());
 			commissions = MiningSession.commissions(tab);
 		});
-		HudElementRegistry.attachElementAfter(VanillaHudElements.SCOREBOARD, Identifier.fromNamespaceAndPath("loki", "mining"), g -> render(g));
+		HudElementRegistry.attachElementAfter(VanillaHudElements.SCOREBOARD, Identifier.fromNamespaceAndPath("loki", "mining"), (g, d) -> render(g));
 	}
 
 	private static boolean mines() {

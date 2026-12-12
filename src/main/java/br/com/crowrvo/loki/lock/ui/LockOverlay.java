@@ -27,13 +27,12 @@ public final class LockOverlay {
 
 	public static void register() {
 		key = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.loki.lock_item", InputConstants.Type.KEYBOARD, InputConstants.KEY_L, LokiClient.KEYS));
-		HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, Identifier.fromNamespaceAndPath("loki", "hotbar_locks"), g -> hotbar(g));
+		HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, Identifier.fromNamespaceAndPath("loki", "hotbar_locks"), (g, d) -> hotbar(g));
 		ScreenEvents.AFTER_INIT.register((mc, screen, w, h) -> {
 			if (!(screen instanceof AbstractContainerScreen<?> container)) return;
 			ScreenKeyboardEvents.allowKeyPress(screen).register((s, event) -> {
 				if (!LockStore.enabled() || !key.matches(event) || s.getFocused() instanceof EditBox box && box.isFocused()) return true;
-				var widget = ((ContainerScreenAccessor) container).loki$hoveredWidget();
-				Slot hovered = widget == null ? null : widget.slot();
+				Slot hovered = ((ContainerScreenAccessor) container).loki$hoveredSlot();
 				Boolean locked = LockStore.toggle(hovered);
 				if (locked == null) return true;
 				UiSounds.play(locked ? SoundEvents.IRON_TRAPDOOR_CLOSE : SoundEvents.IRON_TRAPDOOR_OPEN, 1.4f, 0.25f);
@@ -41,7 +40,7 @@ public final class LockOverlay {
 						: "§7🔓 Unlocked " + hovered.getItem().getHoverName().getString(), '§'));
 				return false;
 			});
-			ScreenEvents.afterForeground(screen).register((s, g) -> padlocks(container, g));
+			ScreenEvents.afterForeground(screen).register((s, g, mx, my, dt) -> padlocks(container, g));
 		});
 	}
 

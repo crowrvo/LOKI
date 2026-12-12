@@ -6,7 +6,8 @@ import br.com.crowrvo.loki.hud.ui.MenuBar;
 import br.com.crowrvo.loki.shared.ui.Theme;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import net.minecraft.client.gui.GuiPipeline;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
 import net.minecraft.resources.Identifier;
@@ -22,8 +23,8 @@ public abstract class HudHotbarMixin {
 	@Unique private static final Identifier SELECTION = Identifier.withDefaultNamespace("hud/hotbar_selection");
 
 	@WrapOperation(method = "extractItemHotbar", at = @At(value = "INVOKE",
-			target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIII)V"))
-	private void loki$norseHotbar(GuiGraphicsExtractor g, GuiPipeline pipeline, Identifier sprite, int x, int y, int w, int h,
+			target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIII)V"))
+	private void loki$norseHotbar(GuiGraphicsExtractor g, RenderPipeline pipeline, Identifier sprite, int x, int y, int w, int h,
 			Operation<Void> original) {
 		HudConfig c = LokiClient.CONFIG.hud;
 		if (c.enabled && c.hotbar) {
@@ -40,10 +41,10 @@ public abstract class HudHotbarMixin {
 	}
 
 	@WrapOperation(method = "extractItemHotbar", at = @At(value = "INVOKE",
-			target = "Lnet/minecraft/client/gui/Hud;extractSlot(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IILnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;I)V"))
-	private void loki$hideMenuSlot(Hud hud, GuiGraphicsExtractor g, int x, int y, Player player, ItemStack stack,
+			target = "Lnet/minecraft/client/gui/Hud;extractSlot(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IILnet/minecraft/client/DeltaTracker;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;I)V"))
+	private void loki$hideMenuSlot(Hud hud, GuiGraphicsExtractor g, int x, int y, DeltaTracker delta, Player player, ItemStack stack,
 			int seed, Operation<Void> original) {
 		if (MenuBar.hotbarSlots() == 8 && x == g.guiWidth() / 2 - 90 + 8 * 20 + 2) return;
-		original.call(hud, g, x, y, player, stack, seed);
+		original.call(hud, g, x, y, delta, player, stack, seed);
 	}
 }

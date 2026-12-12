@@ -186,15 +186,14 @@ public final class QuestScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor g) {
-		int mx = g.mouseX(), my = g.mouseY();
+	public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float a) {
 		hits.clear();
 		Theme.panel(g, x0, y0, x1 - x0, y1 - y0);
 		g.text(font, Theme.title("§6§lMy Quests"), x0 + Theme.PANEL_BORDER + 4, y0 + (Theme.PANEL_EDGE + TOP) / 2 - 6, Theme.WHITE, true);
 		Theme.inset(g, x0 + SIDE, y0 + TOP, split - x0 - SIDE, y1 - BOTTOM - y0 - TOP);
 		drawLog(g, mx, my);
 		drawComposer(g, mx, my);
-		super.extractRenderState(g);
+		super.extractRenderState(g, mx, my, a);
 		if (hovered != null && !hovered.isEmpty()) g.setTooltipForNextFrame(Minecraft.getInstance().font, hovered, mx, my);
 		hovered = null;
 	}
@@ -387,7 +386,7 @@ public final class QuestScreen extends Screen {
 
 	@Override
 	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-		if (event.isLeftMouse())
+		if (event.button() == 0)
 			for (Hit h : List.copyOf(hits))
 				if (h.over(event.x(), event.y())) {
 					h.action().run();

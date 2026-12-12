@@ -44,7 +44,7 @@ public final class ImageMarkers {
 		if (!marker.matcher(plain).find()) return original;
 
 		MutableComponent out = Component.empty();
-		original.visitUnbounded((style, text) -> {
+		original.visit((style, text) -> {
 			Matcher m = marker.matcher(text);
 			int last = 0;
 			while (m.find()) {
@@ -74,7 +74,7 @@ public final class ImageMarkers {
 
 	public static Set<String> urls(Component component) {
 		Set<String> urls = new LinkedHashSet<>();
-		component.visitUnbounded((style, text) -> {
+		component.visit((style, text) -> {
 			if (style.getClickEvent() instanceof ClickEvent.OpenUrl open) {
 				String url = open.uri().toString();
 				if (isImageUrl(url)) urls.add(url);

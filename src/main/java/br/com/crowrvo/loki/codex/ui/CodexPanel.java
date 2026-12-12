@@ -111,8 +111,7 @@ public final class CodexPanel {
 			if (!(screen instanceof AbstractContainerScreen<?> container) || screen instanceof CreativeModeInventoryScreen) return;
 			View v = new View(container);
 			view = v;
-			ScreenEvents.afterBackground(screen).register((s, g) -> {
-				int mx = g.mouseX(), my = g.mouseY();
+			ScreenEvents.afterBackground(screen).register((s, g, mx, my, dt) -> {
 				if (v.active()) v.render(g, mx, my);
 				supercraft(g, container);
 			});
@@ -338,7 +337,7 @@ public final class CodexPanel {
 			search.setX(ix + 6);
 			search.setY(fy + 5);
 			search.setWidth(iw - 12);
-			search.extractRenderState(g);
+			search.extractRenderState(g, mx, my, 0f);
 			hits.add(new Hit(ix, fy, iw, 18, () -> search.setFocused(true), () -> {
 				search.setValue("");
 				search.setFocused(true);
@@ -1043,8 +1042,7 @@ public final class CodexPanel {
 
 		private String hoveredItem(double mx, double my) {
 			for (Hit h : hits) if (h.item != null && h.contains(mx, my)) return h.item.split("\u0000")[0];
-			var widget = acc().loki$hoveredWidget();
-			Slot slot = widget == null ? null : widget.slot();
+			Slot slot = acc().loki$hoveredSlot();
 			if (slot == null || slot.getItem().isEmpty()) return null;
 			ItemStack stack = slot.getItem();
 			String id = SkyItems.idOf(stack);
@@ -1069,15 +1067,15 @@ public final class CodexPanel {
 		boolean click(MouseButtonEvent e) {
 			double mx = e.x(), my = e.y();
 			if (prompt != null) {
-				if (e.isLeftMouse()) for (Hit h : promptHits) if (h.contains(mx, my)) h.left.run();
+				if (e.button() == 0) for (Hit h : promptHits) if (h.contains(mx, my)) h.left.run();
 				return false;
 			}
 			boolean onField = list != null && search.isMouseOver(mx, my);
 			if (!onField) search.setFocused(false);
 			for (Hit h : hits) {
 				if (!h.contains(mx, my)) continue;
-				Runnable action = e.isRightMouse() && h.right != null ? h.right : h.left;
-				if (action != null && (e.isLeftMouse() || e.isRightMouse())) action.run();
+				Runnable action = e.button() == 1 && h.right != null ? h.right : h.left;
+				if (action != null && (e.button() == 0 || e.button() == 1)) action.run();
 				return false;
 			}
 			return !inside(list, mx, my) && !inside(recipe, mx, my);

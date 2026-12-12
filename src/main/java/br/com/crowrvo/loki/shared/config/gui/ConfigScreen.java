@@ -220,8 +220,7 @@ public final class ConfigScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor g) {
-		int mouseX = g.mouseX(), mouseY = g.mouseY();
+	public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
 		Theme.panel(g, x0, y0, x1 - x0, y1 - y0);
 		int ty = y0 + TITLE_Y + 5;
 		int subX = Theme.logo(g, x0 + FRAME + 2, y0 + TITLE_Y) + 8;
@@ -232,7 +231,7 @@ public final class ConfigScreen extends Screen {
 		drawSidebar(g, mouseX, mouseY);
 		drawRows(g, mouseX, mouseY);
 		placeEditor();
-		super.extractRenderState(g);
+		super.extractRenderState(g, mouseX, mouseY, a);
 	}
 
 	private static final int RESET_W = 62;
@@ -378,7 +377,7 @@ public final class ConfigScreen extends Screen {
 			}
 		}
 		Row r = rowAt(mx, my);
-		if (r != null && r.click(this, mx, my, event.isRightMouse() ? 1 : event.isLeftMouse() ? 0 : event.button())) return true;
+		if (r != null && r.click(this, mx, my, event.button())) return true;
 		return super.mouseClicked(event, doubleClick);
 	}
 

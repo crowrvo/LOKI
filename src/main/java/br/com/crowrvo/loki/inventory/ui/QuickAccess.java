@@ -59,10 +59,10 @@ public final class QuickAccess {
 	public static void register() {
 		ScreenEvents.AFTER_INIT.register((mc, screen, w, h) -> {
 			if (!(screen instanceof InventoryScreen inv) || !InventoryScreens.redesigned(screen)) return;
-			ScreenEvents.afterBackground(screen).register((s, g) -> render(g, inv, g.mouseX(), g.mouseY()));
+			ScreenEvents.afterBackground(screen).register((s, g, mx, my, dt) -> render(g, inv, mx, my));
 			ScreenMouseEvents.allowMouseClick(screen).register((s, e) -> {
 				Spot spot = at(inv, e.x(), e.y());
-				if (spot == null || !e.isLeftMouse()) return true;
+				if (spot == null || e.button() != 0) return true;
 				var player = Minecraft.getInstance().player;
 				if (player != null) player.connection.sendCommand(spot.button.command);
 				return false;

@@ -6,10 +6,10 @@ import br.com.crowrvo.loki.hall.domain.HallScene;
 import br.com.crowrvo.loki.hall.domain.MirrorGlass;
 import br.com.crowrvo.loki.shared.ui.Theme;
 import com.mojang.blaze3d.platform.NativeImage;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.PlayerFaceExtractor;
-import net.minecraft.client.gui.GuiPipeline;
 import br.com.crowrvo.loki.shared.render.Textures;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
@@ -107,13 +107,13 @@ public final class HallArt {
 	void drawScene(GuiGraphicsExtractor g, HallScene.Fit fit, double t, String pet, ItemStack petStack, boolean frozen) {
 		if (Theme.menuMotion()) tick();
 		int w = (int) Math.round(scene.width() * fit.scale()), h = (int) Math.round(scene.height() * fit.scale());
-		g.blit(GuiPipeline.TEXTURED, texture, fit.x(), fit.y(), 0, 0, w, h, scene.width(), scene.height(), scene.width(), scene.height());
+		g.blit(RenderPipelines.GUI_TEXTURED, texture, fit.x(), fit.y(), 0, 0, w, h, scene.width(), scene.height(), scene.width(), scene.height());
 		stars(g, fit, t);
 		for (Flame f : flames) {
 			HallScene.Rect r = f.fire.rect();
 			int fw = (int) Math.round(r.w() * fit.scale()), fh = (int) Math.round(r.h() * fit.scale());
 			glow(g, fit, f, t);
-			g.blit(GuiPipeline.TEXTURED, f.id, fit.sx(r.x()), fit.sy(r.y()), 0, 0, fw, fh, r.w(), r.h(), r.w(), r.h());
+			g.blit(RenderPipelines.GUI_TEXTURED, f.id, fit.sx(r.x()), fit.sy(r.y()), 0, 0, fw, fh, r.w(), r.h(), r.w(), r.h());
 			embers(g, fit, f, t);
 		}
 		pet(g, fit, t, pet, petStack);
@@ -168,7 +168,7 @@ public final class HallArt {
 		int breathe = (int) Math.round(Math.max(0, Math.sin(t * 2.2)) * 0.6 * fit.scale());
 		if (size != null) {
 			int w = (int) (size[0] * fit.scale()), h = (int) (size[1] * fit.scale());
-			g.blitSprite(GuiPipeline.TEXTURED, HallScreen.id(sprite), fit.sx(cx) - w / 2, fit.sy(cy + 5) - h - breathe, w, h);
+			g.blitSprite(RenderPipelines.GUI_TEXTURED, HallScreen.id(sprite), fit.sx(cx) - w / 2, fit.sy(cy + 5) - h - breathe, w, h);
 			return;
 		}
 		float k = (float) (15 * fit.scale() / 16);
@@ -245,7 +245,7 @@ public final class HallArt {
 		int gx = r.x() + m.x(), gy = r.y() + m.y();
 		if (m.w() > 0) {
 			int w = (int) Math.round(m.w() * fit.scale()), h = (int) Math.round(m.h() * fit.scale());
-			g.blit(GuiPipeline.TEXTURED, beyond.glass(), fit.sx(gx), fit.sy(gy), 0, 0, w, h, m.w(), m.h(), m.w(), m.h());
+			g.blit(RenderPipelines.GUI_TEXTURED, beyond.glass(), fit.sx(gx), fit.sy(gy), 0, 0, w, h, m.w(), m.h(), m.w(), m.h());
 		}
 		int tint = beyond.scene.mirror() ? 0xFFE8C8 : 0xE0A8FF;
 		for (int y = 0; y < m.h(); y++) {

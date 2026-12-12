@@ -33,7 +33,7 @@ public final class RiftHud {
 
 	public static void register() {
 		RiftWatch.register();
-		HudElementRegistry.attachElementAfter(VanillaHudElements.SCOREBOARD, Identifier.fromNamespaceAndPath("loki", "rift"), g -> render(g));
+		HudElementRegistry.attachElementAfter(VanillaHudElements.SCOREBOARD, Identifier.fromNamespaceAndPath("loki", "rift"), (g, d) -> render(g));
 		InfoHud.addQuests(() -> {
 			Zone zone = RiftWatch.zone();
 			if (!LokiClient.CONFIG.rift.guide || zone == null || !RiftWatch.inRift()) return List.of();

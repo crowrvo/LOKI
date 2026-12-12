@@ -64,7 +64,7 @@ public final class StatusHud {
 			return overlay ? onActionBar(message) : message;
 		});
 		HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, Identifier.fromNamespaceAndPath("loki", "status"),
-				g -> render(g));
+				(g, d) -> render(g));
 		UseItemCallback.EVENT.register((player, level, hand) -> {
 			if (level.isClientSide() && hand == InteractionHand.MAIN_HAND && ESTIMATE.known()) {
 				ESTIMATE.spend(AbilityCost.of(loreOf(player.getItemInHand(hand)), true, player.isShiftKeyDown()), System.currentTimeMillis());
@@ -79,10 +79,10 @@ public final class StatusHud {
 		hideWhen(VanillaHudElements.EXPERIENCE_LEVEL, c -> c.experience);
 		hideWhen(VanillaHudElements.INFO_BAR, c -> c.experience && !Minecraft.getInstance().player.isPassenger());
 		hideWhen(VanillaHudElements.HELD_ITEM_TOOLTIP, c -> c.heldItem);
-		HudElementRegistry.replaceElement(VanillaHudElements.OVERLAY_MESSAGE, original -> g -> {
+		HudElementRegistry.replaceElement(VanillaHudElements.OVERLAY_MESSAGE, original -> (g, d) -> {
 			Component message = ((HudAccessor) Minecraft.getInstance().gui.hud).loki$overlayMessage();
 			if (message != null && message.getString().isBlank()) return;
-			original.extractRenderState(g);
+			original.extractRenderState(g, d);
 		});
 	}
 
@@ -93,10 +93,10 @@ public final class StatusHud {
 	}
 
 	private static void hideWhen(Identifier element, Predicate<HudConfig> replaced) {
-		HudElementRegistry.replaceElement(element, original -> g -> {
+		HudElementRegistry.replaceElement(element, original -> (g, d) -> {
 			HudConfig c = LokiClient.CONFIG.hud;
 			if (c.enabled && c.hideVanilla && Minecraft.getInstance().player != null && replaced.test(c)) return;
-			original.extractRenderState(g);
+			original.extractRenderState(g, d);
 		});
 	}
 

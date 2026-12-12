@@ -237,7 +237,7 @@ public final class StashTracker {
 	}
 
 	private static void readSackMessage(Component message) {
-		Optional<String> hover = message.visitUnbounded((Style style, String text) -> style.getHoverEvent() instanceof HoverEvent.ShowText(Component value)
+		Optional<String> hover = message.visit((Style style, String text) -> style.getHoverEvent() instanceof HoverEvent.ShowText(Component value)
 				? Optional.of(RawText.toLegacy(value)) : Optional.empty(), Style.EMPTY);
 		if (hover.isEmpty()) return;
 		var codex = NeuRepo.CODEX;

@@ -80,8 +80,7 @@ public final class DmScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor g) {
-		int mouseX = g.mouseX(), mouseY = g.mouseY();
+	public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
 		Theme.panel(g, x0, y0, x1 - x0, y1 - y0);
 		g.text(font, Component.literal("Direct Messages").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD), x0 + Theme.PANEL_BORDER + 4, y0 + (Theme.PANEL_EDGE + TOP) / 2 - 4, Theme.WHITE, true);
 		Theme.inset(g, x0 + SIDE, y0 + TOP, LIST_W - SIDE, y1 - BOTTOM - y0 - TOP);
@@ -89,7 +88,7 @@ public final class DmScreen extends Screen {
 		Theme.field(g, input.getX() - 6, input.getY() - 5, input.getWidth() + 12, Theme.FIELD_H);
 		drawList(g, mouseX, mouseY);
 		drawConversation(g);
-		super.extractRenderState(g);
+		super.extractRenderState(g, mouseX, mouseY, a);
 	}
 
 	private void drawList(GuiGraphicsExtractor g, int mouseX, int mouseY) {

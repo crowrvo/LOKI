@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(EffectsInInventory.class)
 public abstract class InventoryEffectsMixin {
 	@Inject(method = "extractRenderState", at = @At("HEAD"), cancellable = true)
-	private void loki$hide(GuiGraphicsExtractor g, CallbackInfo ci) {
+	private void loki$hide(GuiGraphicsExtractor g, int mouseX, int mouseY, CallbackInfo ci) {
 		if (hidden()) ci.cancel();
 	}
 

@@ -90,7 +90,7 @@ final class ProfileDeleteScreen implements MenuRedesigns.View {
 
 	@Override
 	public boolean allowClick(MouseButtonEvent event) {
-		if (event.isLeftMouse()) holding = true;
+		if (event.button() == 0) holding = true;
 		if (cancel != null && event.x() >= cancelX && event.x() < cancelX + bw && event.y() >= by && event.y() < by + ProfilesScreen.BUTTON_H) {
 			Menus.click(screen, cancel.slot(), 0, ContainerInput.PICKUP);
 		}

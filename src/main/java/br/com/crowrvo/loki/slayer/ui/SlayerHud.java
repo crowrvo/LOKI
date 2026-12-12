@@ -31,7 +31,7 @@ public final class SlayerHud {
 	private static final int PAD = 7, LINE = 10, IDLE_MS = 5 * 60_000;
 
 	public static void register() {
-		HudElementRegistry.attachElementAfter(VanillaHudElements.SCOREBOARD, Identifier.fromNamespaceAndPath("loki", "slayer"), g -> render(g));
+		HudElementRegistry.attachElementAfter(VanillaHudElements.SCOREBOARD, Identifier.fromNamespaceAndPath("loki", "slayer"), (g, d) -> render(g));
 	}
 
 	public static void attach(LiteralArgumentBuilder<FabricClientCommandSource> root) {

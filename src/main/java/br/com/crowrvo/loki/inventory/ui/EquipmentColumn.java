@@ -25,9 +25,9 @@ public final class EquipmentColumn {
 		if (!LokiClient.CONFIG.inventory.equipment) return;
 		ScreenEvents.AFTER_INIT.register((mc, screen, w, h) -> {
 			if (!enabled(screen)) return;
-			ScreenEvents.afterBackground(screen).register((s, g) -> hover(g, (AbstractContainerScreen<?>) s, g.mouseX(), g.mouseY()));
+			ScreenEvents.afterBackground(screen).register((s, g, mx, my, dt) -> hover(g, (AbstractContainerScreen<?>) s, mx, my));
 			ScreenMouseEvents.allowMouseClick(screen).register((s, e) -> {
-				if (!e.isLeftMouse() || slotAt((AbstractContainerScreen<?>) s, e.x(), e.y()) < 0) return true;
+				if (e.button() != 0 || slotAt((AbstractContainerScreen<?>) s, e.x(), e.y()) < 0) return true;
 				if (mc.player != null) mc.player.connection.sendCommand("equipment");
 				return false;
 			});

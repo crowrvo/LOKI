@@ -67,3 +67,20 @@ O LOKI lê sozinho os packs feitos para o Catharsis (`packs/`); o Catharsis em s
 - [ ] Passar pelas telas principais: título, inventário (E) com Codex e Crônica, um menu redesenhado (SkyBlock Menu, HotM), chat com abas e sugestões, HUD completa e o editor (`/loki hud`), nameplates e números de dano, F1.
 - [ ] `./gradlew hotswap` ainda conecta (o agente JDI de `tools/HotSwap.java`).
 - [ ] `./gradlew release` e testar o jar final na instância de release.
+
+## 26.3
+
+A branch `mc/26.3` é a `main` (26.4) portada para trás. Ao trazer um commit da `main`, conferir:
+
+- [ ] Blits: `GuiPipeline.TEXTURED` vira `RenderPipelines.GUI_TEXTURED` (`net.minecraft.client.renderer.RenderPipelines`); nos mixins o descritor usa `Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;`.
+- [ ] Telas: `extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float a)` (e `super` com os mesmos argumentos); `extractBackground(g, mouseX, mouseY, a)`; widgets filhos também recebem mouse e `a`. `g.mouseX()`/`g.mouseY()` não existem.
+- [ ] HUD: `HudElement` e `replaceElement` recebem `(g, DeltaTracker)`; `g.deltaTracker()` não existe (`Nameplates` usa o `DeltaTracker`; `DialogueBox` lê o mouse de `Minecraft.mouseHandler.getScaledXPos/YPos`).
+- [ ] Eventos de tela do Fabric (`afterBackground`, `afterForeground`, `afterExtract`) recebem `(screen, g, mouseX, mouseY, delta)`.
+- [ ] Mouse: `event.button() == 0`/`1` no lugar de `isLeftMouse()`/`isRightMouse()`; `Menus.button(event)` devolve `event.button()`.
+- [ ] Containers: `Slot` no lugar de `SlotWidget` (`LockClickMixin` mira `slotClicked(Slot, int, int, ContainerInput)` com descritor, porque existe uma sobrecarga privada com `MouseButtonEvent`; `InventorySlotIconMixin` mira `AbstractContainerScreen.extractSlot`; o accessor lê o campo `hoveredSlot`, que só é atualizado quando o desenho vanilla roda).
+- [ ] Mixins com assinatura diferente: `ChatScreenMixin` (alvo `CommandSuggestions.extractRenderState(g, II)`), `MenuRedesignScreenMixin`, `MenuRedesignBackgroundMixin`, `InventoryEffectsMixin`, `InventoryScreenMixin.extractLabels(g, xm, ym)`, `HudHotbarMixin` (`Hud.extractSlot` leva `DeltaTracker`), `TitleScreenMixin` (`extractPanorama(g, a)`), `EquipmentLayerMixin` (`renderLayers` é `void`: cancela em vez de devolver a ordem).
+- [ ] Texto: `Component.visit(...)` no lugar de `visitUnbounded(...)`.
+- [ ] Texturas: `shared/render/Textures` usa `DynamicTexture` + `TextureManager.register/release`.
+- [ ] Packs: não existe `BuiltInClientRegistries`; os registros de modelo de item são `ItemModels.ID_MAPPER`, `ConditionalItemModelProperties.ID_MAPPER`, `SelectItemModelProperties.ID_MAPPER`, `RangeSelectItemModelProperties.ID_MAPPER` (`LateBoundIdMapper.put`), os mixins de `bootstrap` não recebem argumento, e o tipo de seleção por id sai de `SelectItemModelProperties.CODEC`; `ResourceCondition.test(RegistryOps.@Nullable RegistryInfoLookup)`.
+- [ ] Outros: `SharedSuggestionProvider.suggest` no lugar de `SuggestionContext.suggest`; `SimpleSoundInstance.forUI(SoundEvent, pitch, volume)` (sem `Holder`); `MultiPlayerGameMode.releaseUsingItem(player)` no lugar de `LocalPlayer.cancelUsingItem` (`EscapeMenu`).
+- [ ] `tools/devpack/pack.mcmeta`: `min_format`/`max_format` = 97 (26.3).

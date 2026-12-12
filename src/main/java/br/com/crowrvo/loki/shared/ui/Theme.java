@@ -4,12 +4,12 @@ import br.com.crowrvo.loki.LokiClient;
 import br.com.crowrvo.loki.shared.skyblock.MenusConfig;
 import br.com.crowrvo.loki.shared.text.RawText;
 import br.com.crowrvo.loki.shared.ui.mixin.FontAccessor;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GlyphSource;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.font.glyphs.EffectGlyph;
-import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FontDescription;
 import net.minecraft.resources.Identifier;
@@ -222,9 +222,9 @@ public final class Theme {
 			blit(g, s, x, y + BAR_LIFT, w, h - BAR_LIFT);
 			return;
 		}
-		g.blitSprite(GuiPipeline.TEXTURED, s, full, h, 0, 0, x, y, cap, h);
-		g.blitSprite(GuiPipeline.TEXTURED, s, full, h, (full - mid) / 2, 0, x + cap, y, mid, h);
-		g.blitSprite(GuiPipeline.TEXTURED, s, full, h, full - cap, 0, x + w - cap, y, cap, h);
+		g.blitSprite(RenderPipelines.GUI_TEXTURED, s, full, h, 0, 0, x, y, cap, h);
+		g.blitSprite(RenderPipelines.GUI_TEXTURED, s, full, h, (full - mid) / 2, 0, x + cap, y, mid, h);
+		g.blitSprite(RenderPipelines.GUI_TEXTURED, s, full, h, full - cap, 0, x + w - cap, y, cap, h);
 	}
 
 	public static void barWing(GuiGraphicsExtractor g, int x, int y, int w, boolean left) {
@@ -513,8 +513,8 @@ public final class Theme {
 
 	private static void blit(GuiGraphicsExtractor g, Identifier sprite, int x, int y, int w, int h, float alpha) {
 		if (plain() && PlainSkin.draw(g, sprite.getPath(), x, y, w, h, alpha)) return;
-		if (alpha >= 1) g.blitSprite(GuiPipeline.TEXTURED, sprite, x, y, w, h);
-		else g.blitSprite(GuiPipeline.TEXTURED, sprite, x, y, w, h, alpha);
+		if (alpha >= 1) g.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x, y, w, h);
+		else g.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x, y, w, h, alpha);
 	}
 
 	private static Identifier sprite(String name) {

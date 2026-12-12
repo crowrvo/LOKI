@@ -9,8 +9,8 @@ import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(TitleScreen.class)
 abstract class TitleScreenMixin {
-	@WrapWithCondition(method = "extractRenderState", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/TitleScreen;extractPanorama(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V"))
-	private boolean loki$backdrop(TitleScreen screen, GuiGraphicsExtractor g) {
+	@WrapWithCondition(method = "extractRenderState", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/TitleScreen;extractPanorama(Lnet/minecraft/client/gui/GuiGraphicsExtractor;F)V"))
+	private boolean loki$backdrop(TitleScreen screen, GuiGraphicsExtractor g, float a) {
 		return !TitleArt.backdrop(g);
 	}
 }

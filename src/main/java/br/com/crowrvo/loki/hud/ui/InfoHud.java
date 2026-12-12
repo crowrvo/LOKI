@@ -70,11 +70,11 @@ public final class InfoHud {
 
 	public static void register() {
 		HudElementRegistry.attachElementAfter(VanillaHudElements.SCOREBOARD, Identifier.fromNamespaceAndPath("loki", "info"),
-				g -> render(g));
-		HudElementRegistry.replaceElement(VanillaHudElements.SCOREBOARD, original -> g -> {
+				(g, d) -> render(g));
+		HudElementRegistry.replaceElement(VanillaHudElements.SCOREBOARD, original -> (g, d) -> {
 			HudConfig c = LokiClient.CONFIG.hud;
 			if (c.enabled && c.hideSidebar && (c.tracker || c.infoFrame) && WorldInfo.skyBlockSidebar()) return;
-			original.extractRenderState(g);
+			original.extractRenderState(g, d);
 		});
 	}
 

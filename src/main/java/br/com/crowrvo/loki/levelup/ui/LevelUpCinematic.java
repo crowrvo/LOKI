@@ -52,7 +52,7 @@ public final class LevelUpCinematic {
 			if (up != null) JournalLog.record(up.kind() == Kind.SKILL ? Journal.Kind.LEVEL : Journal.Kind.COLLECTION, (up.kind() == Kind.SKILL ? "§3" : "§e") + up.name() + " §f" + up.to());
 			read(legacy);
 		});
-		HudElementRegistry.attachElementAfter(VanillaHudElements.BOSS_BAR, Identifier.fromNamespaceAndPath("loki", "level_up"), g -> render(g));
+		HudElementRegistry.attachElementAfter(VanillaHudElements.BOSS_BAR, Identifier.fromNamespaceAndPath("loki", "level_up"), (g, d) -> render(g));
 	}
 
 	public static void read(String legacy) {

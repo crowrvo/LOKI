@@ -11,8 +11,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(ChatScreen.class)
 public abstract class ChatScreenMixin {
 	@Inject(method = "extractRenderState", at = @At(value = "INVOKE",
-			target = "Lnet/minecraft/client/gui/components/CommandSuggestions;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V"))
-	private void loki$tabsUnderSuggestions(GuiGraphicsExtractor graphics, CallbackInfo ci) {
-		ChatOverlay.drawTabs((ChatScreen) (Object) this, graphics);
+			target = "Lnet/minecraft/client/gui/components/CommandSuggestions;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;II)V"))
+	private void loki$tabsUnderSuggestions(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
+		ChatOverlay.drawTabs((ChatScreen) (Object) this, graphics, mouseX, mouseY);
 	}
 }
