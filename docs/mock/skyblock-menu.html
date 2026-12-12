@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LOKI — SkyBlock Menu mock</title>
+<style>
+:root{
+  --gold:#d8a640; --gold-hi:#ffd46b; --gold-lo:#7a5a1e;
+  --wood:#2a1c12; --wood-hi:#3b2818; --wood-lo:#160e08;
+  --cloth:#4a1016; --cloth-lo:#2c080c;
+  --purple:#8f5ad8; --text:#f0e2c0; --dim:#a8946c;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#0b0705;color:var(--text);font:13px/1.25 Georgia,"Segoe UI Historic",serif;display:flex;flex-direction:column;align-items:center;min-height:100vh}
+nav{display:flex;gap:6px;padding:10px;flex-wrap:wrap;justify-content:center}
+nav button{background:var(--wood-hi);color:var(--text);border:2px solid var(--gold-lo);padding:6px 14px;font:inherit;cursor:pointer}
+nav button.on{border-color:var(--gold);color:var(--gold-hi)}
+.wrap{width:min(100vw,1200px);aspect-ratio:16/9;position:relative;overflow:hidden;border:1px solid #000}
+.stage{position:absolute;left:0;top:0;width:960px;height:540px;transform-origin:0 0}
+.rune{font-family:"Segoe UI Historic","Noto Sans Runic",serif}
+.ab{position:absolute}
+.frame{border:2px solid var(--gold);box-shadow:inset 0 0 0 1px #000,0 0 0 1px #000,inset 0 0 0 3px var(--gold-lo);background:repeating-linear-gradient(0deg,var(--wood) 0 6px,var(--wood-hi) 6px 7px)}
+.frame.purple{border-color:var(--purple);box-shadow:inset 0 0 0 1px #000,0 0 0 1px #000,inset 0 0 0 3px #4a2c78}
+.frame.red{border-color:#c8283c;box-shadow:inset 0 0 0 1px #000,0 0 0 1px #000,inset 0 0 0 3px #5a1018}
+.well{background:repeating-linear-gradient(45deg,var(--cloth) 0 3px,var(--cloth-lo) 3px 4px);border:2px solid var(--gold-lo);box-shadow:inset 0 0 6px #000}
+.title{font-variant:small-caps;letter-spacing:1px;color:var(--gold-hi);text-shadow:1px 1px 0 #000}
+.dim{color:var(--dim)} .g{color:#55ff55} .r{color:#ff5555} .y{color:#ffff55} .a{color:#55ffff} .p{color:#ff55ff} .o{color:#ffaa00}
+.bar{height:5px;background:#3a2a1c;border:1px solid #000;position:relative}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(#e8c060,#a0741c)}
+.bar.green i{background:linear-gradient(#5fd06a,#2e8b3a)}
+.bar.blue i{background:linear-gradient(#6f9cff,#2f5fd0)}
+.gem{display:inline-block;width:7px;height:7px;transform:rotate(45deg);border:1px solid #000;margin-right:3px}
+.gem.red{background:#c8283c;animation:pulse 1.2s infinite alternate}
+.gem.green{background:#2fb34a}
+@keyframes pulse{to{box-shadow:0 0 6px 2px #ff4040}}
+.hall-label{font-size:10px;letter-spacing:2px;color:var(--gold);font-variant:small-caps;display:flex;align-items:center;gap:6px}
+.hall-label::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold-lo),transparent)}
+.view{display:none}.view.on{display:block}
+.btn{cursor:pointer}
+.btn:hover{filter:brightness(1.25)}
+/* scene */
+.obj{cursor:pointer;transition:filter .12s}
+.obj:hover,.obj.hl{filter:drop-shadow(0 0 2px #ffd46b) drop-shadow(0 0 4px #d8a640) brightness(1.2)}
+.plaque{position:absolute;padding:2px 6px;font-size:9px;white-space:nowrap;background:linear-gradient(#3b2818,#22150c);border:1px solid var(--gold);box-shadow:0 0 0 1px #000,0 2px 0 #000;color:var(--text);pointer-events:auto;cursor:pointer;opacity:0;transform:translateY(4px);transition:opacity .3s,transform .3s}
+.plaque.in{opacity:1;transform:none}
+.plaque b{font-variant:small-caps;color:var(--gold-hi);font-weight:normal;letter-spacing:.5px}
+.plaque.purple{border-color:var(--purple)}
+.plaque.hot{border-color:var(--gold-hi);filter:brightness(1.3)}
+.key{font-size:8px;color:var(--dim);border:1px solid var(--gold-lo);padding:0 2px;margin-left:3px}
+.flame{animation:flick .18s infinite alternate;transform-origin:center bottom;transform-box:fill-box}
+@keyframes flick{to{transform:scaleY(1.12) scaleX(.94)}}
+.ember{position:absolute;width:2px;height:2px;background:#ffb040;opacity:0;pointer-events:none}
+.ptab{padding:3px 10px;font-size:10px;cursor:pointer;border-bottom:none}
+.ptab.on{border-color:var(--gold-hi);color:var(--gold-hi)}
+#frozen{display:none;position:absolute;inset:30px 0 44px 0;background:rgba(40,30,20,.35);backdrop-filter:sepia(.9) brightness(.7);pointer-events:none}
+#frozenBar{display:none}
+/* tooltip */
+#tip{position:fixed;pointer-events:none;background:#100010f0;border:2px solid #2a0a5e;outline:1px solid #100010;padding:4px 6px;font:12px/1.35 Consolas,monospace;color:#aaa;display:none;z-index:9;max-width:320px;white-space:pre-wrap}
+/* chest */
+.chest{position:absolute;left:392px;top:100px;width:176px;height:222px;background:#c6c6c6;border:2px solid #fff;border-right-color:#555;border-bottom-color:#555}
+.chest .grid{display:grid;grid-template-columns:repeat(9,18px);margin:16px 7px 0}
+.chest .grid div{width:18px;height:18px;background:#8b8b8b;border:1px solid #373737;border-right-color:#fff;border-bottom-color:#fff;font-size:11px;color:#222;text-align:center;line-height:16px}
+.chest .grid div.pane{background:#1d1d1d}
+/* profiles */
+.card{position:absolute;top:70px;width:168px;height:360px;padding:8px;cursor:pointer;transition:transform .15s}
+.card:hover{transform:translateY(-4px)}
+.card.current{border-color:var(--gold-hi);box-shadow:inset 0 0 0 1px #000,0 0 0 1px #000,inset 0 0 0 3px var(--gold-lo),0 0 12px rgba(255,200,80,.35)}
+.emblem{width:34px;height:40px;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:22px;clip-path:polygon(0 0,100% 0,100% 70%,50% 100%,0 70%);border:0}
+.mann{height:110px;margin:6px 0;position:relative}
+.mann .body{position:absolute;left:62px;top:8px;width:30px;height:92px;border:1px solid #000}
+.mann .slots{position:absolute;left:4px;top:8px;display:grid;gap:3px}
+.mann .slots div{width:18px;height:18px}
+.stat{display:flex;justify-content:space-between;font-size:9px}
+.notes{max-width:1200px;padding:10px 16px;color:var(--dim);font-size:12px}
+.hold{position:relative;overflow:hidden}
+.hold i{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,60,60,.45)}
+</style>
+</head>
+<body>
+<nav>
+  <button data-v="full" class="on">Full (cena)</button>
+  <button data-v="minimal">Minimal</button>
+  <button data-v="off">Off</button>
+  <button data-v="profiles">/profiles</button>
+  <button data-v="detail">Profile: Peach</button>
+  <button data-v="delete">Delete profile?</button>
+</nav>
+<div class="wrap" id="wrap"><div class="stage" id="stage">
+
+<!-- ================= FULL: SCENE ================= -->
+<div class="view on" id="full">
+<svg class="ab" style="left:0;top:0" width="960" height="540" viewBox="0 0 960 540">
+  <defs>
+    <linearGradient id="wall" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#140c07"/><stop offset="1" stop-color="#241710"/></linearGradient>
+    <linearGradient id="floor" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2a1b10"/><stop offset="1" stop-color="#120a05"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#ff9a30" stop-opacity=".35"/><stop offset="1" stop-color="#ff9a30" stop-opacity="0"/></radialGradient>
+    <radialGradient id="pglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#a060ff" stop-opacity=".45"/><stop offset="1" stop-color="#a060ff" stop-opacity="0"/></radialGradient>
+    <pattern id="planks" width="40" height="300" patternUnits="userSpaceOnUse"><rect width="40" height="300" fill="url(#wall)"/><rect width="2" height="300" fill="#0a0603"/></pattern>
+  </defs>
+  <!-- walls / roof -->
+  <rect width="960" height="330" fill="url(#planks)"/>
+  <polygon points="0,30 480,30 960,30 960,70 480,48 0,70" fill="#0d0805"/>
+  <g stroke="#0a0603" stroke-width="10"><line x1="0" y1="60" x2="480" y2="34"/><line x1="960" y1="60" x2="480" y2="34"/></g>
+  <!-- floor -->
+  <polygon points="0,330 960,330 960,496 0,496" fill="url(#floor)"/>
+  <g stroke="#0c0704" stroke-width="2"><line x1="480" y1="330" x2="40" y2="496"/><line x1="480" y1="330" x2="250" y2="496"/><line x1="480" y1="330" x2="710" y2="496"/><line x1="480" y1="330" x2="920" y2="496"/><line x1="0" y1="380" x2="960" y2="380"/><line x1="0" y1="440" x2="960" y2="440"/></g>
+  <ellipse cx="480" cy="300" rx="380" ry="200" fill="url(#glow)"/>
+  <!-- pillars -->
+  <g fill="#2f1f12" stroke="#000"><rect x="140" y="40" width="22" height="456"/><rect x="798" y="40" width="22" height="456"/></g>
+  <g fill="#d8a640"><rect x="140" y="120" width="22" height="3"/><rect x="798" y="120" width="22" height="3"/><rect x="140" y="300" width="22" height="3"/><rect x="798" y="300" width="22" height="3"/></g>
+  <!-- braziers -->
+  <g><rect x="136" y="96" width="30" height="10" fill="#5a3d16" stroke="#000"/><path class="flame" d="M141 96 Q151 70 161 96Z" fill="#ff9a30"/><path class="flame" d="M146 96 Q151 80 156 96Z" fill="#ffe080"/></g>
+  <g><rect x="794" y="96" width="30" height="10" fill="#5a3d16" stroke="#000"/><path class="flame" d="M799 96 Q809 70 819 96Z" fill="#ff9a30"/><path class="flame" d="M804 96 Q809 80 814 96Z" fill="#ffe080"/></g>
+
+  <!-- WINDOW = calendar -->
+  <g class="obj" data-tip="calendar" data-p="pl-cal">
+    <rect x="30" y="80" width="90" height="110" fill="#0d1830" stroke="#d8a640" stroke-width="3"/>
+    <circle cx="75" cy="120" r="16" fill="#ffd060"/><circle cx="100" cy="98" r="5" fill="#cfd8ff"/>
+    <line x1="75" y1="80" x2="75" y2="190" stroke="#2a1c12" stroke-width="4"/><line x1="30" y1="135" x2="120" y2="135" stroke="#2a1c12" stroke-width="4"/>
+  </g>
+  <!-- TROPHIES = collections -->
+  <g class="obj" data-tip="collections" data-p="pl-col">
+    <rect x="180" y="78" width="150" height="52" fill="#24170d" stroke="#7a5a1e" stroke-width="2"/>
+    <circle cx="205" cy="104" r="15" fill="#6a4a2a" stroke="#d8a640" stroke-width="2"/><rect x="232" y="88" width="22" height="30" fill="#8a8a9a" stroke="#000"/><circle cx="280" cy="104" r="15" fill="#3a6ad0" stroke="#d8a640" stroke-width="2"/><polygon points="305,90 322,90 318,120 309,120" fill="#d8a640" stroke="#000"/>
+  </g>
+  <!-- SLAYER shields -->
+  <g class="obj" data-tip="slayer" data-p="pl-sla">
+    <path d="M560 70 h34 v24 l-17 14 l-17 -14z" fill="#7a1010" stroke="#d8a640" stroke-width="2"/>
+    <path d="M602 70 h34 v24 l-17 14 l-17 -14z" fill="#1a3a1a" stroke="#d8a640" stroke-width="2"/>
+    <circle cx="660" cy="86" r="14" fill="#ddd" stroke="#000"/><circle cx="655" cy="84" r="3" fill="#000"/><circle cx="665" cy="84" r="3" fill="#000"/>
+  </g>
+  <!-- WEAPON RACK = skills -->
+  <g class="obj" data-tip="skills" data-p="pl-ski">
+    <rect x="180" y="160" width="130" height="10" fill="#4a3018" stroke="#000"/><rect x="180" y="240" width="130" height="10" fill="#4a3018" stroke="#000"/>
+    <g stroke="#000" stroke-width="1"><rect x="196" y="150" width="6" height="104" fill="#c0c0d0"/><rect x="226" y="156" width="5" height="96" fill="#7a5030"/><polygon points="219,156 238,156 238,176 219,170" fill="#c0c0d0"/><rect x="258" y="152" width="5" height="100" fill="#7a5030"/><polygon points="248,152 273,160 248,168" fill="#9090a0"/><rect x="286" y="160" width="5" height="90" fill="#7a5030"/><rect x="280" y="160" width="18" height="10" fill="#9090a0"/></g>
+  </g>
+  <!-- HEARTH + medallion -->
+  <g>
+    <polygon points="390,330 400,150 560,150 570,330" fill="#3a3530" stroke="#000" stroke-width="2"/>
+    <rect x="420" y="230" width="120" height="100" fill="#0a0604"/>
+    <path class="flame" d="M430 330 Q480 200 530 330Z" fill="#ff7a20"/><path class="flame" d="M450 330 Q480 240 510 330Z" fill="#ffc040"/><path class="flame" d="M465 330 Q480 270 495 330Z" fill="#fff0a0"/>
+  </g>
+  <g class="obj" data-tip="level" data-p="pl-lvl">
+    <circle cx="480" cy="190" r="36" fill="#160e08" stroke="#000" stroke-width="2"/>
+    <circle cx="480" cy="190" r="30" fill="none" stroke="#3a2a1c" stroke-width="7"/>
+    <circle id="ring" cx="480" cy="190" r="30" fill="none" stroke="#d8a640" stroke-width="7" stroke-dasharray="0 189" transform="rotate(-90 480 190)" style="transition:stroke-dasharray 1.2s ease-out"/>
+    <circle cx="480" cy="190" r="24" fill="#2c080c" stroke="#7a5a1e" stroke-width="1.5"/>
+    <text x="480" y="196" text-anchor="middle" fill="#ffd46b" font-size="18" font-family="Georgia" font-weight="bold">106</text>
+  </g>
+  <!-- BOOKSHELF = recipes -->
+  <g class="obj" data-tip="recipes" data-p="pl-rec">
+    <rect x="640" y="130" width="130" height="110" fill="#2a1a0e" stroke="#7a5a1e" stroke-width="2"/>
+    <g stroke="#000"><rect x="640" y="164" width="130" height="5" fill="#4a3018"/><rect x="640" y="200" width="130" height="5" fill="#4a3018"/></g>
+    <g stroke="#000" stroke-width=".8"><rect x="648" y="138" width="9" height="26" fill="#8a2020"/><rect x="658" y="140" width="8" height="24" fill="#2a5a8a"/><rect x="667" y="136" width="10" height="28" fill="#7a6a20"/><rect x="690" y="142" width="9" height="22" fill="#3a7a3a"/><rect x="700" y="138" width="8" height="26" fill="#6a2a7a"/><rect x="730" y="140" width="10" height="24" fill="#8a2020"/><rect x="650" y="172" width="9" height="28" fill="#2a5a8a"/><rect x="660" y="176" width="8" height="24" fill="#8a6a2a"/><rect x="700" y="174" width="10" height="26" fill="#3a7a3a"/><rect x="712" y="172" width="8" height="28" fill="#8a2020"/><rect x="745" y="178" width="9" height="22" fill="#6a2a7a"/><rect x="655" y="210" width="10" height="26" fill="#7a6a20"/><rect x="690" y="212" width="9" height="24" fill="#2a5a8a"/></g>
+  </g>
+  <!-- QUEST BOARD -->
+  <g class="obj" data-tip="quests" data-p="pl-que">
+    <rect x="660" y="252" width="90" height="62" fill="#5a3d20" stroke="#000" stroke-width="2"/>
+    <rect x="668" y="260" width="30" height="22" fill="#e8d8a8"/><rect x="704" y="258" width="38" height="28" fill="#d8c898"/><rect x="676" y="288" width="34" height="20" fill="#e0d0a0"/><circle cx="683" cy="262" r="2" fill="#a00"/><circle cx="723" cy="260" r="2" fill="#a00"/>
+  </g>
+  <!-- WARDROBE / armor stand -->
+  <g class="obj" data-tip="loadouts" data-p="pl-loa">
+    <rect x="720" y="330" width="62" height="10" fill="#4a3018" stroke="#000"/><rect x="748" y="270" width="6" height="62" fill="#4a3018"/>
+    <rect x="736" y="276" width="30" height="34" fill="#4a6ad0" stroke="#000"/><rect x="740" y="256" width="22" height="20" fill="#5a7ae0" stroke="#000"/><rect x="738" y="310" width="26" height="20" fill="#3a5ab0" stroke="#000"/>
+  </g>
+  <!-- THRONE + hero -->
+  <g class="obj" data-tip="stats" data-p="pl-sta">
+    <rect x="440" y="250" width="80" height="130" fill="#3a2414" stroke="#d8a640" stroke-width="2"/>
+    <polygon points="440,250 480,226 520,250" fill="#3a2414" stroke="#d8a640" stroke-width="2"/>
+    <rect x="430" y="330" width="100" height="16" fill="#4a3018" stroke="#000"/>
+    <rect x="466" y="262" width="28" height="20" fill="#c89a70" stroke="#000"/><rect x="462" y="282" width="36" height="42" fill="#3a6ad0" stroke="#000"/><rect x="462" y="324" width="36" height="22" fill="#2a3a7a" stroke="#000"/>
+    <rect x="430" y="346" width="100" height="40" fill="#2a1a0e" stroke="#000"/>
+  </g>
+  <!-- WOLF = pets -->
+  <g class="obj" data-tip="pets" data-p="pl-pet">
+    <ellipse cx="370" cy="352" rx="40" ry="12" fill="#6a6a70" stroke="#000"/><circle cx="335" cy="340" r="12" fill="#7a7a80" stroke="#000"/><polygon points="326,330 330,318 336,330" fill="#7a7a80" stroke="#000"/><polygon points="338,330 344,318 346,332" fill="#7a7a80" stroke="#000"/><circle cx="331" cy="339" r="1.6" fill="#ffd040"/>
+  </g>
+  <!-- MAP TABLE = fast travel -->
+  <g class="obj" data-tip="travel" data-p="pl-tra">
+    <polygon points="560,370 700,370 720,400 540,400" fill="#5a3d20" stroke="#000" stroke-width="2"/>
+    <polygon points="570,372 690,372 704,396 556,396" fill="#d8c898"/>
+    <path d="M590 384 q20 -10 40 0 t40 0" fill="none" stroke="#2a5a8a" stroke-width="2"/><polygon points="620,380 640,380 636,386 624,386" fill="#5a3010"/><rect x="629" y="372" width="2" height="9" fill="#5a3010"/>
+    <rect x="550" y="400" width="8" height="30" fill="#4a3018"/><rect x="702" y="400" width="8" height="30" fill="#4a3018"/>
+  </g>
+  <!-- CHESTS = storage -->
+  <g class="obj" data-tip="storage" data-p="pl-sto">
+    <rect x="180" y="400" width="60" height="38" fill="#6a4420" stroke="#000" stroke-width="2"/><rect x="180" y="400" width="60" height="12" fill="#7a5028" stroke="#000"/><rect x="206" y="408" width="8" height="10" fill="#d8a640" stroke="#000"/>
+    <rect x="246" y="410" width="50" height="30" fill="#3a2a5a" stroke="#000" stroke-width="2"/><rect x="246" y="410" width="50" height="10" fill="#4a3a6a" stroke="#000"/><rect x="267" y="416" width="8" height="8" fill="#8f5ad8" stroke="#000"/>
+  </g>
+  <!-- SACKS = bags -->
+  <g class="obj" data-tip="bags" data-p="pl-bag">
+    <path d="M316 440 q-10 -30 10 -40 h14 q20 10 10 40z" fill="#a08050" stroke="#000" stroke-width="2"/><path d="M350 440 q-8 -24 8 -32 h10 q16 8 8 32z" fill="#8a6a40" stroke="#000" stroke-width="2"/>
+  </g>
+  <!-- ANVIL = crafting -->
+  <g class="obj" data-tip="craft" data-p="pl-cra">
+    <polygon points="600,412 670,412 660,424 610,424" fill="#5a5a66" stroke="#000" stroke-width="2"/><rect x="622" y="424" width="26" height="16" fill="#4a4a56" stroke="#000"/><rect x="610" y="440" width="50" height="8" fill="#3a3a46" stroke="#000"/>
+  </g>
+  <!-- SAFE = bank -->
+  <g class="obj" data-tip="bank" data-p="pl-ban" style="opacity:.7">
+    <rect x="690" y="404" width="50" height="44" fill="#4a4a50" stroke="#000" stroke-width="2"/><circle cx="715" cy="426" r="9" fill="#2a2a30" stroke="#d8a640"/><rect x="711" y="410" width="8" height="6" fill="#c8283c"/>
+  </g>
+  <!-- LOKI ALTAR -->
+  <ellipse cx="480" cy="455" rx="130" ry="40" fill="url(#pglow)"/>
+  <g>
+    <polygon points="400,470 560,470 545,445 415,445" fill="#2a2235" stroke="#8f5ad8" stroke-width="2"/>
+    <path class="flame" d="M462 445 Q480 400 498 445Z" fill="#8f5ad8"/><path class="flame" d="M470 445 Q480 418 490 445Z" fill="#e0c0ff"/>
+  </g>
+  <g id="altarStones"></g>
+</svg>
+
+<!-- top bar: profile tabs + banner + currencies -->
+<div class="ab frame" style="left:0;top:0;width:960px;height:30px"></div>
+<div class="ab" style="left:8px;top:7px;display:flex;gap:3px" id="ptabs">
+  <div class="frame ptab on" data-prof="live">Strawberry</div>
+  <div class="frame ptab" data-prof="frozen">♲ Peach</div>
+  <div class="frame ptab btn" onclick="show('profiles')">+</div>
+</div>
+<div class="ab title" style="left:380px;top:6px;width:200px;text-align:center;font-size:15px">— SkyBlock —</div>
+<div class="ab" style="right:10px;top:9px;font-size:10px"><span class="o">⛁ 1,204,388</span> &nbsp; <span class="o">⚱ Bank 45.4M</span> &nbsp; <span class="a">✦ 4,769</span></div>
+
+<!-- chronicle banner on right pillar -->
+<div class="ab" style="left:830px;top:40px;width:122px;height:440px;padding:8px 8px 18px;background:linear-gradient(#5a1018,#3a080c);border:2px solid var(--gold);clip-path:polygon(0 0,100% 0,100% 96%,50% 100%,0 96%);font-size:9px">
+  <div class="title" style="text-align:center;font-size:11px">Chronicle</div>
+  <div class="hall-label" style="margin-top:4px">Realm</div>
+  <div class="btn" data-tip="calendar">13th Late Summer 530</div>
+  <div class="btn" data-tip="calendar"><span class="y">Mayor Finnegan</span><br><span class="dim">Grand Feast · ends</span> <span class="cd" data-s="351358"></span></div>
+  <div class="btn" data-tip="calendar" style="margin-top:2px"><span class="a">Election Booth</span> <span class="dim">in</span> <span class="cd" data-s="16559"></span></div>
+  <div class="hall-label" style="margin-top:6px">Timers</div>
+  <div>Jacob's Contest <span class="y cd" data-s="742"></span><br><span class="dim">Wheat · Cane · Melon</span></div>
+  <div style="margin-top:2px">Dark Auction <span class="y cd" data-s="2580"></span></div>
+  <div class="hall-label" style="margin-top:6px">Buffs</div>
+  <div class="btn" data-tip="cookie"><span class="gem red"></span>Cookie <span class="r">inactive</span></div>
+  <div><span class="gem green"></span>God Potion <span class="g cd" data-s="183600"></span></div>
+  <div class="hall-label" style="margin-top:6px">Forge</div>
+  <div>Titanium Drill <span class="y cd" data-s="4320"></span></div>
+  <div><span class="gem green"></span>Refined Mithril <span class="g">ready</span></div>
+  <div class="hall-label" style="margin-top:6px">Pinned</div>
+  <div class="btn" data-tip="crafts"><span class="p">Hyperion</span> <span class="dim">62%</span><div class="bar green"><i style="width:62%"></i></div></div>
+  <div class="btn" data-tip="crafts" style="margin-top:2px"><span class="o">Terminator</span> <span class="dim">18%</span><div class="bar"><i style="width:18%"></i></div></div>
+</div>
+
+<!-- plaques -->
+<div class="plaque" id="pl-cal" data-tip="calendar" style="left:28px;top:194px"><b>Calendar</b> <span class="cd y" data-s="351358"></span></div>
+<div class="plaque" id="pl-col" data-tip="collections" style="left:205px;top:134px"><b>Collections</b> <span class="y">72.2%</span> <span class="dim">65/90</span><span class="key">C</span></div>
+<div class="plaque" id="pl-sla" data-tip="slayer" style="left:560px;top:112px"><b>Slayer</b> <span class="dim">Spider 7 · Wolf 6</span></div>
+<div class="plaque" id="pl-ski" data-tip="skills" style="left:186px;top:254px"><b>Skills</b> <span class="y">25 avg</span><span class="key">S</span></div>
+<div class="plaque" id="pl-lvl" data-tip="level" style="left:445px;top:136px"><b>Level</b> <span class="a">52/100</span></div>
+<div class="plaque" id="pl-rec" data-tip="recipes" style="left:660px;top:244px;display:none"></div>
+<div class="plaque" id="pl-rec2" data-tip="recipes" style="left:668px;top:114px"><b>Recipes</b> <span class="y">56.3%</span><span class="key">R</span></div>
+<div class="plaque" id="pl-que" data-tip="quests" style="left:668px;top:316px"><b>Quests</b><span class="key">Q</span></div>
+<div class="plaque" id="pl-loa" data-tip="loadouts" style="left:722px;top:344px"><b>Loadouts</b><span class="key">W</span></div>
+<div class="plaque" id="pl-sta" data-tip="stats" style="left:428px;top:390px"><b>Hero</b> <span class="r">❤2,144</span> <span class="g">❈585</span> <span class="r">❁467</span></div>
+<div class="plaque" id="pl-pet" data-tip="pets" style="left:300px;top:368px"><b>Wolf</b> <span class="dim">Lv72</span> <span class="g">27%</span><span class="key">P</span></div>
+<div class="plaque" id="pl-tra" data-tip="travel" style="left:582px;top:350px"><b>Fast Travel</b> <span class="a">Hub</span><span class="key">T</span></div>
+<div class="plaque" id="pl-sto" data-tip="storage" style="left:186px;top:442px"><b>Storage</b> <span class="dim">9 EC · 18 BP</span><span class="key">B</span></div>
+<div class="plaque" id="pl-bag" data-tip="bags" style="left:316px;top:444px"><b>Bags</b></div>
+<div class="plaque" id="pl-cra" data-tip="craft" style="left:604px;top:452px"><b>Craft</b></div>
+<div class="plaque" id="pl-ban" data-tip="bank" style="left:688px;top:452px"><b>Bank</b> <span class="r">🔒</span></div>
+<div id="altarPlaques"></div>
+
+<div id="embers"></div>
+<div id="frozen"></div>
+<div class="ab frame" id="frozenBar" style="left:300px;top:44px;width:360px;height:38px;padding:5px 10px;font-size:10px;align-items:center;justify-content:space-between">
+  <div><span class="title">♲ Peach</span> <span class="dim">· Ironman · seen 3 days ago</span></div>
+  <div class="frame btn" style="padding:3px 8px;color:var(--gold-hi)" onclick="show('detail')">Switch to this profile ›</div>
+</div>
+
+<!-- bottom rail -->
+<div class="ab frame" style="left:0;top:496px;width:960px;height:44px"></div>
+<div class="ab" style="left:10px;top:503px;display:flex;gap:6px">
+  <div class="frame btn" data-tip="profile" style="padding:6px 8px;font-size:10px" onclick="show('profiles')"><span class="rune">ᛈ</span> Profiles <span class="dim">2/4</span></div>
+  <div class="frame btn" data-tip="settings" style="padding:6px 8px;font-size:10px"><span class="rune">ᛋ</span> Settings</div>
+  <div class="frame btn" data-tip="cookie" style="padding:6px 8px;font-size:10px"><span class="gem red"></span>Cookie</div>
+  <div class="frame btn" data-tip="advent" style="padding:6px 8px;font-size:10px"><span class="gem red"></span>Advent <span class="dim">18</span></div>
+  <div class="frame btn" style="padding:6px 8px;font-size:10px" data-tip="other">Other…</div>
+</div>
+<div class="ab dim" style="left:470px;top:514px;font-size:9px">S skills · C coll. · P pets · T travel · B storage · W wardrobe · X codex</div>
+<div class="ab frame btn" data-tip="close" style="right:12px;top:503px;width:84px;height:30px;display:flex;align-items:center;justify-content:center"><span class="title" style="color:#ff5555">✖ Close</span></div>
+</div>
+
+<!-- ================= MINIMAL ================= -->
+<div class="view" id="minimal">
+  <div style="position:absolute;inset:0;background:linear-gradient(#5e8fc8 0 40%,#6d9b4c 40%);filter:brightness(.4)"></div>
+  <div class="ab frame" style="left:366px;top:80px;width:228px;height:330px;padding:8px">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div class="title" style="font-size:15px">SkyBlock</div>
+      <div class="frame btn" data-tip="level" style="width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold-hi);font-weight:bold">106</div>
+    </div>
+    <div id="minigrid"></div>
+  </div>
+</div>
+
+<!-- ================= OFF ================= -->
+<div class="view" id="off">
+  <div style="position:absolute;inset:0;background:linear-gradient(#5e8fc8 0 40%,#6d9b4c 40%);filter:brightness(.5)"></div>
+  <div class="chest"><div style="position:absolute;left:8px;top:4px;font:11px Consolas;color:#404040">SkyBlock Menu</div><div class="grid" id="vgrid"></div></div>
+</div>
+
+<!-- ================= PROFILES ================= -->
+<div class="view" id="profiles">
+  <svg class="ab" width="960" height="540"><rect width="960" height="540" fill="#120b06"/><ellipse cx="480" cy="300" rx="460" ry="260" fill="#ff9a30" opacity=".06"/></svg>
+  <div class="ab frame" style="left:0;top:0;width:960px;height:44px"></div>
+  <div class="ab title" style="left:0;top:10px;width:960px;text-align:center;font-size:18px">Hall of Profiles</div>
+  <div class="ab dim" style="left:16px;top:16px;font-size:10px">2 / 4 slots</div>
+  <div id="cards"></div>
+  <div class="ab frame" style="left:0;top:496px;width:960px;height:44px"></div>
+  <div class="ab frame btn" data-tip="back" style="left:12px;top:503px;padding:6px 12px" onclick="show('full')">‹ SkyBlock Menu</div>
+  <div class="ab dim" style="left:250px;top:514px;font-size:9px">Click a profile to see details · nicknames and crests are only visible to you</div>
+  <div class="ab frame btn" data-tip="close" style="right:12px;top:503px;width:84px;height:30px;display:flex;align-items:center;justify-content:center"><span class="title" style="color:#ff5555">✖ Close</span></div>
+</div>
+
+<!-- ================= DETAIL ================= -->
+<div class="view" id="detail">
+  <svg class="ab" width="960" height="540"><rect width="960" height="540" fill="#120b06"/></svg>
+  <div class="ab frame" style="left:0;top:0;width:960px;height:44px"></div>
+  <div class="ab" style="left:16px;top:6px;display:flex;align-items:center;gap:10px">
+    <div class="emblem" style="background:#3a3a46;width:28px;height:32px;color:#fff">ᚹ</div>
+    <div><div class="title" style="font-size:16px">♲ Peach <span class="dim" style="font-size:11px">"the iron one"</span></div><div class="dim" style="font-size:9px">Ironman · 3 years, 5 months · co-op +2 ex-members · seen 3 days ago</div></div>
+  </div>
+  <div class="ab frame" style="left:12px;top:56px;width:220px;height:428px;padding:8px">
+    <div class="hall-label">Gear</div>
+    <div class="well mann" style="height:150px"><div class="body" style="left:92px;top:14px;height:120px;background:linear-gradient(#7a8a2a 0 25%,#6a7a1a 25% 62%,#5a6a10 62%)"></div>
+      <div class="slots" style="left:8px;top:14px"><div class="frame"></div><div class="frame"></div><div class="frame"></div><div class="frame"></div></div>
+      <div class="slots" style="left:auto;right:8px;top:14px"><div class="frame purple"></div><div class="frame purple"></div><div class="frame purple"></div><div class="frame purple"></div></div></div>
+    <div style="font-size:9px;line-height:1.5"><span class="o">Mantid Fermento Helmet</span><br><span class="o">Mantid Fermento Chestplate</span><br><span class="o">Mantid Fermento Leggings</span><br><span class="p">Mantid Squash Boots</span></div>
+    <div class="hall-label" style="margin-top:6px">Pet</div><div style="font-size:9px"><span class="o">Elephant</span> <span class="dim">Lv100</span></div>
+    <div class="hall-label" style="margin-top:6px">Wealth</div><div style="font-size:9px"><span class="o">Purse 1,367,092</span><br><span class="o">Bank 45.4M</span><br><span class="dim">Networth ≈ 1.2B (phase 2)</span></div>
+  </div>
+  <div class="ab frame" style="left:242px;top:56px;width:380px;height:428px;padding:8px" id="skillsBox"></div>
+  <div class="ab frame" style="left:632px;top:56px;width:316px;height:300px;padding:8px;font-size:9px">
+    <div class="hall-label">Progress</div>
+    <div class="stat"><span>Collections</span><span class="y">98.9% · 89/90</span></div><div class="bar"><i style="width:98.9%"></i></div>
+    <div class="stat" style="margin-top:4px"><span>Recipe Book</span><span class="y">95% · 981/1k</span></div><div class="bar"><i style="width:95%"></i></div>
+    <div class="stat" style="margin-top:4px"><span>Heart of the Mountain</span><span class="a">Tier 10</span></div>
+    <div class="stat"><span>Heart of the Forest</span><span class="a">Tier 6</span></div>
+    <div class="hall-label" style="margin-top:8px">Chronicle (saved)</div>
+    <div>God Potion <span class="g">1d 2h</span> · Cookie <span class="g">3d</span></div>
+    <div>Forge: Gemstone Chamber <span class="g">ready</span></div>
+    <div class="hall-label" style="margin-top:8px">Pinned crafts</div>
+    <div><span class="o">Fermento Artifact</span> <span class="dim">74%</span><div class="bar green"><i style="width:74%"></i></div></div>
+    <div class="hall-label" style="margin-top:8px">Your notes</div>
+    <div class="dim">Nickname · crest · color — click to edit</div>
+  </div>
+  <div class="ab frame btn" data-tip="switch" style="left:632px;top:366px;width:316px;height:52px;display:flex;align-items:center;justify-content:center;border-color:#55ff55"><span class="title" style="font-size:16px;color:#7fff7f">⚔ Enter Peach</span></div>
+  <div class="ab frame btn" data-tip="back" style="left:632px;top:428px;width:150px;height:56px;display:flex;align-items:center;justify-content:center" onclick="show('profiles')"><span class="title">‹ Back</span></div>
+  <div class="ab frame red btn" data-tip="delete" style="left:798px;top:428px;width:150px;height:56px;display:flex;align-items:center;justify-content:center" onclick="show('delete')"><span class="title" style="color:#ff6060">☠ Delete</span></div>
+</div>
+
+<!-- ================= DELETE ================= -->
+<div class="view" id="delete">
+  <svg class="ab" width="960" height="540"><rect width="960" height="540" fill="#0a0303"/><ellipse cx="480" cy="270" rx="300" ry="200" fill="#c8283c" opacity=".12"/></svg>
+  <div class="ab frame red" style="left:280px;top:110px;width:400px;height:300px;padding:16px;text-align:center">
+    <div style="font-size:40px;color:#c8283c">☠</div>
+    <div class="title" style="font-size:18px;color:#ff6060">Delete profile?</div>
+    <div style="margin-top:10px;font-size:12px">You are about to erase <span class="title" style="font-size:14px">♲ Peach</span> forever.</div>
+    <div class="dim" style="font-size:10px;margin-top:4px">Ironman · 3 years, 5 months · skill avg 49.3 · 1.36M purse</div>
+    <div class="r" style="font-size:10px;margin-top:6px">This cannot be undone.</div>
+    <div style="display:flex;gap:12px;justify-content:center;margin-top:28px">
+      <div class="frame btn" data-tip="cancel" style="width:150px;padding:12px" onclick="show('detail')"><span class="title">Cancel</span></div>
+      <div class="frame red btn hold" id="holdBtn" data-tip="confirm" style="width:150px;padding:12px"><i></i><span class="title" style="color:#ff6060;position:relative">Hold to delete</span></div>
+    </div>
+  </div>
+</div>
+
+</div></div>
+<div id="tip"></div>
+<p class="notes">Mock de layout (480x270 de GUI desenhado em 2x). Formas SVG = lugar da cena do GPT; cada objeto é clicável e acende no hover. Abas no topo: "Peach" mostra a cena congelada com dados guardados. Roxo = atalhos do LOKI. Passe o mouse para o tooltip original do Hypixel.</p>
+
+<script>
+const T={
+ stats:"§aStats & Equipment\n§7View your equipment, stats,\n§7achievements, and more!\n\n §c❤ Health §f2,144\n §a❈ Defense §f585\n §c❁ Strength §f467.38\n §f✦ Speed §f395.37\n §9☣ Crit Chance §f115.5%\n §9☠ Crit Damage §f469.77%\n §b✎ Intelligence §f219\n\n§eClick to view!",
+ skills:"§aYour Skills\n§7View your Skill progression and\n§7rewards.\n\n§625 Skill Avg. §7(non-cosmetic)\n\n§eClick to view!",
+ collections:"§aCollections\n§7Collections Unlocked: §e72.2%\n§f65§6/§f90\n\n§eClick to view!",
+ recipes:"§aRecipe Book\n§7Recipes Unlocked: §e56.3%\n§f577§6/§f1k\n\n§eClick to view!",
+ level:"§aSkyBlock Leveling\n§7Your SkyBlock Level: §8[§b106§8]\n\n§7Progress to Level 107:\n§b52§3/§b100 §bXP\n\n§eClick to view!",
+ quests:"§aQuests & Chapters\n§7Each island has its own series of\n§7Chapters for you to complete!\n\n§eClick to view!",
+ calendar:"§aCalendar and Events\n§7Date: §a13th Late Summer 530\n\n§7Active Event: §65th Grand Feast\n§7Ends in: §e4d 1h 35m 58s\n\n§7Next Event: §b443rd Election Booth Opens\n§7Starting in: §e4h 35m 59s\n\n§eClick to view!",
+ storage:"§aStorage\n§7Store global items that you want to\n§7access at any time from anywhere\n§7here.\n\n§eClick to view!",
+ bags:"§aYour Bags\n§7Different bags allow you to store\n§7many different items inside!\n\n§eClick to open!",
+ pets:"§aPets\n§7Selected pet: §6Wolf\n\n§7Progress to Level 73: §e27.4%\n§e65,132.2§6/§e237.7k\n\n§eClick to view!",
+ craft:"§aCrafting Table\n§7Opens the crafting grid.\n\n§eClick to open!",
+ loadouts:"§aLoadouts\n§7View and edit preset armor and\n§7equipment sets.\n\n§eClick to view!\n§5LOKI §8· §7Right-click: §e/wardrobe",
+ bank:"§aPersonal Bank\n§7Contact your Banker from anywhere.\n\n§cRequires Emerald Collection VI",
+ advent:"§aAdvent Calendar 2026\n§7Days until Christmas: §a18\n\n§eClick to view!",
+ travel:"§bFast Travel\n§7Teleport to islands you've already\n§7visited.\n\n§bRight-click for hub warp!\n§eClick to pick location!",
+ profile:"§aProfile Management\n§7Profiles: §e2§6/§e4\n§7Playing on: §aStrawberry\n\n§eClick to view!",
+ close:"§cClose",
+ settings:"§aSettings\n§7View and edit your SkyBlock settings.\n\n§eClick to view!",
+ cookie:"§6Booster Cookie\n§7Status: §cNot active!\n§7Bits Available: §b4,769\n\n§eClick to view!",
+ slayer:"§5LOKI §8· §aSlayer\n§7From the tab: Spider 7, Wolf 6\n§7Runs §e/slayer",
+ other:"§5LOKI §8· §7Any slot LOKI does not know yet\n§7(new events) lands here.",
+ codex:"§5LOKI §8· §dCodex\n§7Every item: recipes, uses, drops,\n§7wiki pages and pets.",
+ crafts:"§5LOKI §8· §dCrafts\n§7Pinned recipes and what is missing.",
+ chronicle:"§5LOKI §8· §dChronicle\n§7Buffs, forges and timers board.",
+ hud:"§5LOKI §8· §dHUD editor\n§7Drag the HUD pieces (/loki hud).",
+ config:"§5LOKI §8· §dConfig\n§7Every LOKI feature on/off.",
+ back:"§aGo Back",
+ switch:"§aSwitch to Profile\n§7Teleports you to your island on\n§7another profile and loads your\n§7inventory, skills, collections and\n§7more...\n\n§7Current: §aStrawberry\n§7Switching to: §aPeach\n\n§eClick to select profile!",
+ delete:"§cDelete Profile\n§7Clear this profile slot by\n§7deleting this profile forever.\n\n§c§lWarning!\n§cYou cannot revert this action!",
+ cancel:"§aCancel\n§7Return to previous menu.",
+ confirm:"§cConfirm\n§7Delete this profile forever."
+};
+const C={0:"#000",1:"#00a",2:"#0a0",3:"#0aa",4:"#a00",5:"#a0a",6:"#fa0",7:"#aaa",8:"#555",9:"#55f",a:"#5f5",b:"#5ff",c:"#f55",d:"#f5f",e:"#ff5",f:"#fff",l:null};
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const fmt=s=>s.split("\n").map(line=>{let col="#aaa";return line.split("§").map((p,i)=>{if(i){col=C[p[0]]||col;p=p.slice(1)}return `<span style="color:${col}">${esc(p)}</span>`}).join("")}).join("\n").replace(/^<span style="color:#aaa">/,'<span style="color:#fff">');
+const tip=document.getElementById("tip");
+document.addEventListener("mousemove",e=>{const el=e.target.closest("[data-tip]");if(!el||!T[el.dataset.tip]){tip.style.display="none";return}
+ tip.innerHTML=fmt(T[el.dataset.tip]);tip.style.display="block";tip.style.left=Math.min(e.clientX+14,innerWidth-330)+"px";tip.style.top=(e.clientY+10)+"px"});
+
+// object <-> plaque highlight
+document.querySelectorAll(".obj").forEach(o=>{const p=document.getElementById(o.dataset.p);if(!p)return;
+ o.addEventListener("mouseenter",()=>p.classList.add("hot"));o.addEventListener("mouseleave",()=>p.classList.remove("hot"));
+ p.addEventListener("mouseenter",()=>o.classList.add("hl"));p.addEventListener("mouseleave",()=>o.classList.remove("hl"))});
+
+// altar shortcuts
+const ns="http://www.w3.org/2000/svg";
+[["ᛇ","crafts",412],["ᛊ","chronicle",446],["ᛝ","hud",514],["ᛥ","config",548]].forEach(([r,t,cx])=>{const cy=430;
+ const g=document.createElementNS(ns,"g");g.setAttribute("class","obj");g.dataset.tip=t;
+ g.innerHTML=`<path d="M${cx-12} ${cy+14} L${cx-10} ${cy-8} Q${cx} ${cy-17} ${cx+10} ${cy-8} L${cx+12} ${cy+14}Z" fill="#3a3248" stroke="#8f5ad8" stroke-width="2"/><text x="${cx}" y="${cy+6}" text-anchor="middle" fill="#d8b0ff" font-size="13" font-family="Segoe UI Historic">${r}</text>`;
+ document.getElementById("altarStones").appendChild(g)});
+const flame=document.querySelector("#full svg path.flame[fill='#8f5ad8']").parentNode;flame.setAttribute("class","obj");flame.dataset.tip="codex";
+const ap=document.createElement("div");ap.className="plaque purple";ap.style.left="330px";ap.style.top="476px";
+ap.innerHTML='<b style="color:#d8b0ff">Forge of Loki</b> &nbsp;<span data-tip="codex">Codex<span class="key">X</span></span> · <span data-tip="crafts">Crafts <span class="g">62%</span></span> · <span data-tip="chronicle">Chronicle</span> · <span data-tip="hud">HUD</span> · <span data-tip="config">Config</span>';
+document.getElementById("altarPlaques").appendChild(ap);
+
+function fit(){const w=document.getElementById("wrap").clientWidth;document.getElementById("stage").style.transform=`scale(${w/960})`}
+addEventListener("resize",fit);fit();
+
+const start=Date.now();
+const dur=s=>{const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60;return d?`${d}d ${h}h`:h?`${h}h ${m}m`:`${m}m ${x}s`};
+const tick=()=>{const el=(Date.now()-start)/1000|0;document.querySelectorAll(".cd").forEach(c=>c.textContent=dur(Math.max(0,+c.dataset.s-el)))};
+setInterval(tick,1000);tick();
+
+function enter(){const ps=[...document.querySelectorAll("#full .plaque")];ps.forEach(p=>p.classList.remove("in"));ps.forEach((p,i)=>setTimeout(()=>p.classList.add("in"),80+i*45));
+ const ring=document.getElementById("ring");ring.style.strokeDasharray="0 189";setTimeout(()=>ring.style.strokeDasharray="98 189",300)}
+
+// embers from hearth & braziers
+const emb=document.getElementById("embers");for(let i=0;i<22;i++){const e=document.createElement("div");e.className="ember";emb.appendChild(e)}
+const src=[[151,92],[809,92],[480,300],[480,300],[480,440]];
+setInterval(()=>[...emb.children].forEach((e,i)=>{if(e.dataset.t&&Date.now()<+e.dataset.t)return;const [sx,sy]=src[i%src.length];const x=sx-6+Math.random()*12;
+ e.style.background=sy==440?"#c090ff":"#ffb040";e.style.transition="none";e.style.left=x+"px";e.style.top=sy+"px";e.style.opacity=1;
+ requestAnimationFrame(()=>{e.style.transition="top 2.4s linear,opacity 2.4s linear,left 2.4s";e.style.top=(sy-60-Math.random()*60)+"px";e.style.left=(x+Math.random()*20-10)+"px";e.style.opacity=0});e.dataset.t=Date.now()+2400+Math.random()*1500}),200);
+
+// profile tabs
+document.querySelectorAll("[data-prof]").forEach(t=>t.onclick=()=>{document.querySelectorAll("[data-prof]").forEach(x=>x.classList.toggle("on",x==t));
+ const f=t.dataset.prof=="frozen";document.getElementById("frozen").style.display=f?"block":"none";document.getElementById("frozenBar").style.display=f?"flex":"none"});
+
+// minimal
+const mini=[["Saga",[["ᛏ","25","skills"],["ᛟ","72%","collections"],["ᚱ","56%","recipes"],["ᛩ","","quests"],["ᛚ","52","level"]]],
+ ["Vault",[["ᛞ","","storage"],["ᚹ","27%","pets"],["ᛜ","","bags"],["ᛉ","","loadouts"],["ᚷ","","craft"],["ᚠ","🔒","bank"]]],
+ ["World",[["ᚨ","","travel"],["ᛃ","4d","calendar"],["ᛈ","2/4","profile"],["ᛋ","","settings"],["ᛡ","18","advent"]]],
+ ["Forge of Loki",[["ᛗ","","codex"],["ᛇ","62%","crafts"],["ᛊ","","chronicle"],["ᛝ","","hud"],["ᛥ","","config"]]]];
+document.getElementById("minigrid").innerHTML=mini.map(([n,bs])=>{const l=n.includes("Loki");return `<div class="hall-label" style="margin-top:6px;${l?"color:var(--purple)":""}">${n}</div><div style="display:flex;gap:4px;margin-top:3px">${bs.map(([i,v,t])=>`<div class="btn frame ${l?"purple":""}" data-tip="${t}" style="width:32px;height:32px;position:relative;display:flex;align-items:center;justify-content:center;font-size:16px;color:${l?"#d8b0ff":"var(--gold-hi)"};${t=="bank"?"filter:grayscale(1) brightness(.6)":""}"><span class="rune">${i}</span>${v?`<span style="position:absolute;right:1px;bottom:0;font-size:8px;color:#fff;text-shadow:1px 1px 0 #000">${v}</span>`:""}</div>`).join("")}</div>`}).join("")+
+ `<div style="display:flex;justify-content:space-between;margin-top:10px"><div class="btn frame" data-tip="cookie" style="padding:3px 6px;font-size:10px"><span class="gem red"></span>Cookie</div><div class="btn frame" data-tip="close" style="padding:3px 10px;color:#ff5555">✖</div></div>`;
+
+// off
+const filled={13:"☺",19:"⚔",20:"▦",21:"▤",22:"☺",23:"✎",24:"◷",25:"▣",29:"☺",30:"☠",31:"▥",32:"▩",33:"▪",45:"☺",47:"☺",48:"✐",49:"✖",50:"✷",51:"●"};
+document.getElementById("vgrid").innerHTML=Array.from({length:54},(_,i)=>filled[i]?`<div>${filled[i]}</div>`:`<div class="pane"></div>`).join("");
+
+// profile cards
+const profs=[
+ {n:"Strawberry",nick:"main",mode:"",age:"1 year, 2 months",cur:1,crest:"ᛟ",col:"#8a2020",armor:"linear-gradient(#c89a70 0 22%,#3a6ad0 22% 60%,#2a3a7a 60%)",purse:"1.2M",bank:"45.4M",avg:"25.0",top:[["Combat",50],["Mining",41],["Farming",38]],coll:"72.2%",rec:"56.3%",coop:"solo",seen:"now"},
+ {n:"Peach",nick:"the iron one",mode:"♲ Ironman",age:"3 years, 5 months",crest:"ᚹ",col:"#3a3a46",armor:"linear-gradient(#7a8a2a 0 25%,#6a7a1a 25% 62%,#5a6a10 62%)",purse:"1.36M",bank:"—",avg:"49.3",top:[["Combat",60],["Mining",60],["Enchanting",60]],coll:"98.9%",rec:"95%",coop:"+2 ex-members",seen:"3 days ago"},
+ {empty:1},{locked:1}];
+document.getElementById("cards").innerHTML=profs.map((p,i)=>{const x=36+i*226;
+ if(p.empty)return `<div class="card frame" style="left:${x}px;opacity:.75;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center"><div style="font-size:40px;color:var(--gold)">+</div><div class="title">New profile</div><div class="dim" style="font-size:9px;margin-top:6px">Empty slot · click to create<br>a solo profile</div></div>`;
+ if(p.locked)return `<div class="card frame" style="left:${x}px;filter:grayscale(.8) brightness(.6);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center"><div style="font-size:30px">🔒</div><div class="title">Slot #5</div><div class="a" style="font-size:10px;margin-top:6px">2,750 Gems</div><div class="dim" style="font-size:9px">you have 80</div></div>`;
+ return `<div class="card frame ${p.cur?"current":""}" style="left:${x}px" onclick="show('detail')" data-tip="${p.cur?"":"switch"}">
+  <div class="emblem" style="background:${p.col};color:#fff;border:2px solid var(--gold)">${p.crest}</div>
+  <div class="title" style="text-align:center;font-size:14px;margin-top:4px">${p.n}</div>
+  <div class="dim" style="text-align:center;font-size:9px">"${p.nick}" ${p.mode?"· "+p.mode:""}</div>
+  <div class="well mann"><div class="body" style="background:${p.armor}"></div><div class="slots"><div class="frame"></div><div class="frame"></div><div class="frame"></div><div class="frame"></div></div><div class="slots" style="left:auto;right:4px"><div class="frame purple"></div><div class="frame purple"></div><div class="frame purple"></div><div class="frame purple"></div></div></div>
+  <div class="stat"><span class="dim">Skill avg</span><span class="y">${p.avg}</span></div>
+  ${p.top.map(([s,l])=>`<div class="stat"><span>${s}</span><span>${l}</span></div><div class="bar"><i style="width:${l/60*100}%"></i></div>`).join("")}
+  <div class="stat" style="margin-top:4px"><span class="dim">Collections</span><span>${p.coll}</span></div>
+  <div class="stat"><span class="dim">Recipes</span><span>${p.rec}</span></div>
+  <div class="stat"><span class="dim">Purse / Bank</span><span class="o">${p.purse} / ${p.bank}</span></div>
+  <div class="stat"><span class="dim">Co-op</span><span>${p.coop}</span></div>
+  <div class="stat"><span class="dim">Age</span><span>${p.age}</span></div>
+  <div style="text-align:center;margin-top:6px;font-size:10px">${p.cur?'<span class="g">● Playing</span>':'<span class="dim">seen '+p.seen+'</span>'}</div></div>`}).join("");
+
+// detail skills
+const sk=[["Combat",60,60],["Mining",60,60],["Enchanting",60,60],["Taming",56,60],["Farming",50,60],["Carpentry",48,50],["Foraging",41,50],["Alchemy",40,50],["Fishing",36,50],["Hunting",26,50],["Runecrafting",25,25]];
+document.getElementById("skillsBox").innerHTML=`<div class="hall-label">Skills <span class="y" style="letter-spacing:0">avg 49.3</span></div>`+sk.map(([s,l,m])=>`<div class="stat" style="margin-top:6px;font-size:10px"><span>${s}</span><span class="${l==m?"o":"y"}">${l}${l==m?" ★":" / "+m}</span></div><div class="bar ${l==m?"":"blue"}"><i style="width:${l/m*100}%"></i></div>`).join("");
+
+// hold to delete
+const hb=document.getElementById("holdBtn"),hf=hb.querySelector("i");let ht;
+hb.onmousedown=()=>{hf.style.transition="width 2s linear";hf.style.width="100%";ht=setTimeout(()=>{hb.querySelector("span").textContent="Deleted (mock)"},2000)};
+const rel=()=>{clearTimeout(ht);hf.style.transition="width .2s";hf.style.width="0"};hb.onmouseup=rel;hb.onmouseleave=rel;
+
+function show(v){document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x.dataset.v==v));
+ document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==v));if(v=="full")enter()}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>show(b.dataset.v));
+enter();
+</script>
+</body>
+</html>

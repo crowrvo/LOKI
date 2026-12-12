@@ -1,0 +1,631 @@
+{
+  "title": "Enchanted Mining Sack",
+  "type": "ContainerScreen",
+  "size": 54,
+  "slots": [
+    {
+      "slot": 0,
+      "item": "paper",
+      "name": "§9Concentrated Stone",
+      "lore": [
+        "§8Enchanted Mining Sack",
+        "",
+        "§7Stored: §r§e4§r§7/20.2k",
+        "",
+        "§bRight-Click for stack!",
+        "§eClick to pickup!"
+      ],
+      "id": "CONCENTRATED_STONE"
+    },
+    {
+      "slot": 1,
+      "item": "coal",
+      "name": "§aEnchanted Coal",
+      "lore": [
+        "§8Enchanted Mining Sack",
+        "",
+        "§7Stored: §r§e1,551§r§7/20.2k",
+        "",
+        "§bRight-Click for stack!",
+        "§eClick to pickup!"
+      ],
+      "id": "ENCHANTED_COAL"
+    },
+    {
+      "slot": 2,
+      "item": "coal_block",
+      "name": "§9Enchanted Coal Block",
+      "lore": [
+        "§8Enchanted Mining Sack",
+        "",
+        "§7Stored: §r§80§r§7/20.2k",
+        "",
+        "§8Empty sack!"
+      ],
+      "id": "ENCHANTED_COAL_BLOCK"
+    },
+    {
+      "slot": 3,
+      "item": "cobblestone",
+      "name": "§aEnchanted Cobblestone",
+      "lore": [
+        "§8Enchanted Mining Sack",
+        "",
+        "§7Stored: §r§e45§r§7/20.2k",
+        "",
+        "§bRight-Click for stack!",
+        "§eClick to pickup!"
+      ],
+      "id": "ENCHANTED_COBBLESTONE"
+    },
+    {
+      "slot": 4,
+      "item": "diamond",
+      "name": "§aEnchanted Diamond",
+      "lore": [
+        "§8Enchanted Mining Sack",
+        "",
+        "§7Stored: §r§e29§r§7/20.2k",
+        "",
+        "§bRight-Click for stack!",
+        "§eClick to pickup!"
+      ],
+      "id": "ENCHANTED_DIAMOND"
+    },
+    {
+      "slot": 5,
+      "item": "diamond_block",
+      "name": "§9Enchanted Diamond Block",
+      "lore": [
+        "§8Enchanted Mining Sack",
+        "",
+        "§7Stored: §r§80§r§7/20.2k",
+        "",
+        "§8Empty sack!"
+      ],
+      "id": "ENCHANTED_DIAMOND_BLOCK"
+    },
+    {
+      "slot": 6,
+      "item": "emerald",
+      "name": "§aEnchanted Emerald",
+      "lore": [
+        "§8Enchanted Mining Sack",
+        "",
+        "§7Stored: §r§e175§r§7/20.2k",
+        "",
+        "§bRight-Click for stack!",
+        "§eClick to pickup!"
+      ],
+      "id": "ENCHANTED_EMERALD"
+    },
+    {
+      "slot": 7,
+      "item": "emerald_block",
+      "name": "§9Enchanted Emerald Block",
+      "lore": [
+        "§8Enchanted Mining Sack",
+        "",
+        "§7Stored: §r§e2§r§7/20.2k",
+        "",
+        "§bRight-Click for stack!",
+        "§eClick to pickup!"
+      ],
+      "id": "ENCHANTED_EMERALD_BLOCK"
+    },
+    {
+      "slot": 8,
+      "item": "end_stone",
+      "name": "§aEnchanted End Stone",
+      "lore": [
+        "§8Enchanted Mining Sack",
+        "",
+        "§7Stored: §r§e316§r§7/20.2k",
+        "",
+        "§bRight-Click for stack!",
+        "§eClick to pickup!"
+      ],
+      "id": "ENCHANTED_ENDSTONE"
+    },
+    {
+      "slot": 9,
+      "item": "flint",
+      "name": "§aEnchanted Flint",
+      "lore": [
+        "§8Enchanted Mining Sack",
+        "",
+        "§7Stored: §r§e5,632§r§7/20.2k",
+        "",
+        "§bRight-Click for stack!",
+        "§eClick to pickup!"
+      ],
+      "id": "ENCHANTED_FLINT"
+    },
+    {
+      "slot": 10,
+      "item": "packed_ice",
+      "name": "§9Enchanted Glacite",
+      "lore": [
+        "§8Enchanted Mining Sack",
+        "",
+        "§7Stored: §r§e214§r§7/20.2k",
+        "",
+        "§bRight-Click for stack!",
+        "§eClick to pickup!"
+      ],
+      "id": "ENCHANTED_GLACITE"
+    },
+    {
+      "slot": 11,
+      "item": "glowstone",
+      "name": "§aEnchanted Glowstone",
+      "lore": [
+        "§8Enchanted Mining Sack",
+        "",
+        "§7Stored: §r§e56§r§7/20.2k",
+        "",
+        "§bRight-Click for stack!",
+        "§eClick to pickup!"
+      ],
+      "id": "ENCHANTED_GLOWSTONE"
+    },
+    {
+      "slot": 12,
+      "item": "glowstone_dust",
+      "name": "§aEnchanted Glowstone Dust",
+      "lore": [
+        "§8Enchanted Mining Sack",
+        "",
+        "§7Stored: §r§e1,410§r§7/20.2k",
+        "",
+        "§bRight-Click for stack!",
+        "§eClick to pickup!"
+      ],
+      "id": "ENCHANTED_GLOWSTONE_DUST"
+    },
+    {
+      "slot": 13,
+      "item": "gold_block",
+      "name": "§9Enchanted Gold Block",
+      "lore": [
+        "§8Enchanted Mining Sack",
+        "",
+        "§7Stored: §r§e3§r§7/20.2k",
+        "",
+        "§bRight-Click for stack!",
+        "§eClick to pickup!"
+      ],
+      "id": "ENCHANTED_GOLD_BLOCK"
+    },
+    {
+      "slot": 14,
+      "item": "gold_ingot",
+      "name": "§aEnchanted Gold Ingot",
+      "lore": [
+        "§8Enchanted Mining Sack",
+        "",
+        "§7Stored: §r§e704§r§7/20.2k",
+        "",
+        "§bRight-Click for stack!",
+        "§eClick to pickup!"
+      ],
+      "id": "ENCHANTED_GOLD"
+    },
+    {
+      "slot": 15,
+      "item": "stone",
+      "name": "§aEnchanted Hard Stone",
+      "lore": [
+        "§8Enchanted Mining Sack",
+        "",
+        "§7Stored: §r§e3,217§r§7/20.2k",
+        "",
+        "§bRight-Click for stack!",
+        "§eClick to pickup!"
+      ],
+      "id": "ENCHANTED_HARD_STONE"
+    },
+    {
+      "slot": 16,
+      "item": "ice",
+      "name": "§aEnchanted Ice",
+      "lore": [
+        "§8Enchanted Mining Sack",
+        "",
+        "§7Stored: §r§e15,472§r§7/20.2k",
+        "",
+        "§bRight-Click for stack!",
+        "§eClick to pickup!"
+      ],
+      "id": "ENCHANTED_ICE"
+    },
+    {
+      "slot": 17,
+      "item": "iron_block",
+      "name": "§9Enchanted Iron Block",
+      "lore": [
+        "§8Enchanted Mining Sack",
+        "",
+        "§7Stored: §r§80§r§7/20.2k",
+        "",
+        "§8Empty sack!"
+      ],
+      "id": "ENCHANTED_IRON_BLOCK"
+    },
+    {
+      "slot": 18,
+      "item": "iron_ingot",
+      "name": "§aEnchanted Iron Ingot",
+      "lore": [
+        "§8Enchanted Mining Sack",
+        "",
+        "§7Stored: §r§e283§r§7/20.2k",
+        "",
+        "§bRight-Click for stack!",
+        "§eClick to pickup!"
+      ],
+      "id": "ENCHANTED_IRON"
+    },
+    {
+      "slot": 19,
+      "item": "lapis_lazuli",
+      "name": "§aEnchanted Lapis Lazuli",
+      "lore": [
+        "§8Enchanted Mining Sack",
+        "",
+        "§7Stored: §r§e3,967§r§7/20.2k",
+        "",
+        "§bRight-Click for stack!",
+        "§eClick to pickup!"
+      ],
+      "id": "ENCHANTED_LAPIS_LAZULI"
+    },
+    {
+      "slot": 20,
+      "item": "lapis_block",
+      "name": "§9Enchanted Lapis Lazuli Block",
+      "lore": [
+        "§8Enchanted Mining Sack",
+        "",
+        "§7Stored: §r§80§r§7/20.2k",
+        "",
+        "§8Empty sack!"
+      ],
+      "id": "ENCHANTED_LAPIS_LAZULI_BLOCK"
+    },
+    {
+      "slot": 21,
+      "item": "prismarine_crystals",
+      "name": "§9Enchanted Mithril",
+      "lore": [
+        "§8Enchanted Mining Sack",
+        "",
+        "§7Stored: §r§e309§r§7/20.2k",
+        "",
+        "§bRight-Click for stack!",
+        "§eClick to pickup!"
+      ],
+      "id": "ENCHANTED_MITHRIL"
+    },
+    {
+      "slot": 22,
+      "item": "mycelium",
+      "name": "§aEnchanted Mycelium",
+      "lore": [
+        "§8Enchanted Mining Sack",
+        "",
+        "§7Stored: §r§e157§r§7/20.2k",
+        "",
+        "§bRight-Click for stack!",
+        "§eClick to pickup!"
+      ],
+      "id": "ENCHANTED_MYCELIUM"
+    },
+    {
+      "slot": 23,
+      "item": "paper",
+      "name": "§9Enchanted Mycelium Cube",
+      "lore": [
+        "§8Enchanted Mining Sack",
+        "",
+        "§7Stored: §r§80§r§7/20.2k",
+        "",
+        "§8Empty sack!"
+      ],
+      "id": "ENCHANTED_MYCELIUM_CUBE"
+    },
+    {
+      "slot": 24,
+      "item": "quartz",
+      "name": "§aEnchanted Nether Quartz",
+      "lore": [
+        "§8Enchanted Mining Sack",
+        "",
+        "§7Stored: §r§e2,598§r§7/20.2k",
+        "",
+        "§bRight-Click for stack!",
+        "§eClick to pickup!"
+      ],
+      "id": "ENCHANTED_QUARTZ"
+    },
+    {
+      "slot": 25,
+      "item": "netherrack",
+      "name": "§aEnchanted Netherrack",
+      "lore": [
+        "§8Enchanted Mining Sack",
+        "",
+        "§7Stored: §r§e26§r§7/20.2k",
+        "",
+        "§bRight-Click for stack!",
+        "§eClick to pickup!"
+      ],
+      "id": "ENCHANTED_NETHERRACK"
+    },
+    {
+      "slot": 26,
+      "item": "obsidian",
+      "name": "§aEnchanted Obsidian",
+      "lore": [
+        "§8Enchanted Mining Sack",
+        "",
+        "§7Stored: §r§e3,709§r§7/20.2k",
+        "",
+        "§bRight-Click for stack!",
+        "§eClick to pickup!"
+      ],
+      "id": "ENCHANTED_OBSIDIAN"
+    },
+    {
+      "slot": 27,
+      "item": "packed_ice",
+      "name": "§9Enchanted Packed Ice",
+      "lore": [
+        "§8Enchanted Mining Sack",
+        "",
+        "§7Stored: §r§e619§r§7/20.2k",
+        "",
+        "§bRight-Click for stack!",
+        "§eClick to pickup!"
+      ],
+      "id": "ENCHANTED_PACKED_ICE"
+    },
+    {
+      "slot": 28,
+      "item": "quartz_block",
+      "name": "§9Enchanted Quartz Block",
+      "lore": [
+        "§8Enchanted Mining Sack",
+        "",
+        "§7Stored: §r§e177§r§7/20.2k",
+        "",
+        "§bRight-Click for stack!",
+        "§eClick to pickup!"
+      ],
+      "id": "ENCHANTED_QUARTZ_BLOCK"
+    },
+    {
+      "slot": 29,
+      "item": "red_sand",
+      "name": "§aEnchanted Red Sand",
+      "lore": [
+        "§8Enchanted Mining Sack",
+        "",
+        "§7Stored: §r§e106§r§7/20.2k",
+        "",
+        "§bRight-Click for stack!",
+        "§eClick to pickup!"
+      ],
+      "id": "ENCHANTED_RED_SAND"
+    },
+    {
+      "slot": 30,
+      "item": "paper",
+      "name": "§9Enchanted Red Sand Cube",
+      "lore": [
+        "§8Enchanted Mining Sack",
+        "",
+        "§7Stored: §r§80§r§7/20.2k",
+        "",
+        "§8Empty sack!"
+      ],
+      "id": "ENCHANTED_RED_SAND_CUBE"
+    },
+    {
+      "slot": 31,
+      "item": "redstone_block",
+      "name": "§9Enchanted Redstone Block",
+      "lore": [
+        "§8Enchanted Mining Sack",
+        "",
+        "§7Stored: §r§80§r§7/20.2k",
+        "",
+        "§8Empty sack!"
+      ],
+      "id": "ENCHANTED_REDSTONE_BLOCK"
+    },
+    {
+      "slot": 32,
+      "item": "redstone",
+      "name": "§aEnchanted Redstone Dust",
+      "lore": [
+        "§8Enchanted Mining Sack",
+        "",
+        "§7Stored: §r§e103§r§7/20.2k",
+        "",
+        "§bRight-Click for stack!",
+        "§eClick to pickup!"
+      ],
+      "id": "ENCHANTED_REDSTONE"
+    },
+    {
+      "slot": 33,
+      "item": "sand",
+      "name": "§aEnchanted Sand",
+      "lore": [
+        "§8Enchanted Mining Sack",
+        "",
+        "§7Stored: §r§80§r§7/20.2k",
+        "",
+        "§8Empty sack!"
+      ],
+      "id": "ENCHANTED_SAND"
+    },
+    {
+      "slot": 34,
+      "item": "snow_block",
+      "name": "§aEnchanted Snow Block",
+      "lore": [
+        "§8Enchanted Mining Sack",
+        "",
+        "§7Stored: §r§e1§r§7/20.2k",
+        "",
+        "§bRight-Click for stack!",
+        "§eClick to pickup!"
+      ],
+      "id": "ENCHANTED_SNOW_BLOCK"
+    },
+    {
+      "slot": 35,
+      "item": "glowstone_dust",
+      "name": "§9Enchanted Sulphur",
+      "lore": [
+        "§8Enchanted Mining Sack",
+        "",
+        "§7Stored: §r§e23§r§7/20.2k",
+        "",
+        "§bRight-Click for stack!",
+        "§eClick to pickup!"
+      ],
+      "id": "ENCHANTED_SULPHUR"
+    },
+    {
+      "slot": 36,
+      "item": "paper",
+      "name": "§9Enchanted Sulphur Cube",
+      "lore": [
+        "§8Enchanted Mining Sack",
+        "",
+        "§7Stored: §r§80§r§7/20.2k",
+        "",
+        "§8Empty sack!"
+      ],
+      "id": "ENCHANTED_SULPHUR_CUBE"
+    },
+    {
+      "slot": 37,
+      "item": "paper",
+      "name": "§5Enchanted Titanium",
+      "lore": [
+        "§8Enchanted Mining Sack",
+        "",
+        "§7Stored: §r§e4§r§7/20.2k",
+        "",
+        "§bRight-Click for stack!",
+        "§eClick to pickup!"
+      ],
+      "id": "ENCHANTED_TITANIUM"
+    },
+    {
+      "slot": 38,
+      "item": "paper",
+      "name": "§9Enchanted Tungsten",
+      "lore": [
+        "§8Enchanted Mining Sack",
+        "",
+        "§7Stored: §r§e57§r§7/20.2k",
+        "",
+        "§bRight-Click for stack!",
+        "§eClick to pickup!"
+      ],
+      "id": "ENCHANTED_TUNGSTEN"
+    },
+    {
+      "slot": 39,
+      "item": "paper",
+      "name": "§9Enchanted Umber",
+      "lore": [
+        "§8Enchanted Mining Sack",
+        "",
+        "§7Stored: §r§e171§r§7/20.2k",
+        "",
+        "§bRight-Click for stack!",
+        "§eClick to pickup!"
+      ],
+      "id": "ENCHANTED_UMBER"
+    },
+    {
+      "slot": 40,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 41,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 42,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 43,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 44,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 45,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 46,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 47,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 49,
+      "item": "barrier",
+      "name": "§cClose"
+    },
+    {
+      "slot": 50,
+      "item": "cauldron",
+      "name": "§aPickup All",
+      "lore": [
+        "§7Attempts to pickup all items in this",
+        "§7sack.",
+        "",
+        "§7Total items: §r§e41,140",
+        "",
+        "§eClick to pickup!"
+      ]
+    },
+    {
+      "slot": 51,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 52,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 53,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    }
+  ]
+}

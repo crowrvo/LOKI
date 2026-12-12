@@ -1,0 +1,878 @@
+{
+  "title": "Heart of the Mountain",
+  "type": "ContainerScreen",
+  "size": 54,
+  "slots": [
+    {
+      "slot": 0,
+      "item": "lime_stained_glass_pane",
+      "count": 9,
+      "name": "§aTier 9",
+      "lore": [
+        "§7You have unlocked this tier. All",
+        "§7perks and abilities on this tier are",
+        "§7available for unlocking with §r§5Token of",
+        "§5the Mountain§r§7.",
+        "",
+        "§7Rewards",
+        "§8+§r§52 §r§5Token of the Mountain",
+        "§8+§r§6New Forgeable Items",
+        "§8+§r§b210 SkyBlock XP",
+        "",
+        "§a§lUNLOCKED"
+      ]
+    },
+    {
+      "slot": 1,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 2,
+      "item": "coal",
+      "name": "§cMetal Head",
+      "lore": [
+        "§7Level 1§r§8/20",
+        "",
+        "§7Grants §r§6+5 Dwarven Metal Fortune§r§7.",
+        "",
+        "§7Cost",
+        "§51 §r§5Token of the Mountain",
+        "",
+        "§cYou don't have enough §r§5Token of the",
+        "§5Mountain§r§c!"
+      ]
+    },
+    {
+      "slot": 3,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 4,
+      "item": "emerald",
+      "name": "§eRags to Riches",
+      "lore": [
+        "§7Level 4§r§8/50",
+        "",
+        "§7Grants §r§6+16 Mining Fortune §r§7while in",
+        "§7a §r§bGlacite Mineshaft§r§7.",
+        "",
+        "§a=====[ §r§a§lUPGRADE §r§a]=====",
+        "§7Level 5§r§8/50",
+        "",
+        "§7Grants §r§6+20 Mining Fortune §r§7while in",
+        "§7a §r§bGlacite Mineshaft§r§7.",
+        "",
+        "§7Cost",
+        "§b236 Glacite Powder",
+        "",
+        "§a§lENABLED",
+        "",
+        "§eRight-click to §r§cdisable§r§e!",
+        "§eLeft-click to upgrade!",
+        "§eShift Left-click to upgrade 10 levels!"
+      ]
+    },
+    {
+      "slot": 5,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 6,
+      "item": "emerald",
+      "name": "§eEager Adventurer",
+      "lore": [
+        "§7Level 12§r§8/100",
+        "",
+        "§7Grants §r§6+48 Mining Speed §r§7while in a",
+        "§bGlacite Mineshaft§r§7.",
+        "",
+        "§a=====[ §r§a§lUPGRADE §r§a]=====",
+        "§7Level 13§r§8/100",
+        "",
+        "§7Grants §r§6+52 Mining Speed §r§7while in a",
+        "§bGlacite Mineshaft§r§7.",
+        "",
+        "§7Cost",
+        "§b432 Glacite Powder",
+        "",
+        "§a§lENABLED",
+        "",
+        "§eRight-click to §r§cdisable§r§e!",
+        "§eLeft-click to upgrade!",
+        "§eShift Left-click to upgrade 10 levels!"
+      ]
+    },
+    {
+      "slot": 7,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 8,
+      "item": "arrow",
+      "name": "§aScroll Up",
+      "lore": [
+        "§eLeft-click §r§7to scroll up!",
+        "",
+        "§eRight-click §r§7to go to the top tier!"
+      ]
+    },
+    {
+      "slot": 9,
+      "item": "lime_stained_glass_pane",
+      "count": 8,
+      "name": "§aTier 8",
+      "lore": [
+        "§7You have unlocked this tier. All",
+        "§7perks and abilities on this tier are",
+        "§7available for unlocking with §r§5Token of",
+        "§5the Mountain§r§7.",
+        "",
+        "§7Rewards",
+        "§8+§r§52 §r§5Token of the Mountain",
+        "§8+§r§6New Forgeable Items",
+        "§8+§r§b180 SkyBlock XP",
+        "",
+        "§a§lUNLOCKED"
+      ]
+    },
+    {
+      "slot": 10,
+      "item": "diamond",
+      "name": "§aMiner's Blessing",
+      "lore": [
+        "§7Grants §r§a+1 §r§7drop when completing the",
+        "§5Crystal Nucleus§r§7.",
+        "",
+        "§a§lENABLED",
+        "",
+        "§eRight-click to §r§cdisable§r§e!"
+      ]
+    },
+    {
+      "slot": 11,
+      "item": "emerald",
+      "name": "§cNo Stone Unturned",
+      "lore": [
+        "§7Level 27§r§8/50",
+        "",
+        "§7Increases your chances of finding a",
+        "§9Suspicious Scrap §r§7when mining in a",
+        "§bGlacite Mineshaft §r§7by §r§a13.5%§r§7.",
+        "",
+        "§a=====[ §r§a§lUPGRADE §r§a]=====",
+        "§7Level 28§r§8/50",
+        "",
+        "§7Increases your chances of finding a",
+        "§9Suspicious Scrap §r§7when mining in a",
+        "§bGlacite Mineshaft §r§7by §r§a14%§r§7.",
+        "",
+        "§7Cost",
+        "§b28,861 Glacite Powder",
+        "",
+        "§a§lENABLED",
+        "",
+        "§eRight-click to §r§cdisable§r§e!",
+        "§cYou don't have enough Glacite",
+        "§cPowder!"
+      ]
+    },
+    {
+      "slot": 12,
+      "item": "emerald",
+      "name": "§eStrong Arm",
+      "lore": [
+        "§7Level 1§r§8/100",
+        "",
+        "§7Gain §r§6+5 Mining Speed§r§7 when mining",
+        "§6Dwarven Metals§r§7.",
+        "",
+        "§a=====[ §r§a§lUPGRADE §r§a]=====",
+        "§7Level 2§r§8/100",
+        "",
+        "§7Gain §r§6+10 Mining Speed§r§7 when mining",
+        "§6Dwarven Metals§r§7.",
+        "",
+        "§7Cost",
+        "§b12 Glacite Powder",
+        "",
+        "§a§lENABLED",
+        "",
+        "§eRight-click to §r§cdisable§r§e!",
+        "§eLeft-click to upgrade!",
+        "§eShift Left-click to upgrade 10 levels!"
+      ]
+    },
+    {
+      "slot": 13,
+      "item": "emerald",
+      "name": "§cSteady Hand",
+      "lore": [
+        "§7Level 62§r§8/100",
+        "",
+        "§7Grants §r§e+6.2 Gemstone Spread§r§7 while",
+        "§7in the §r§bGlacite Mineshafts§r§7.",
+        "",
+        "§a=====[ §r§a§lUPGRADE §r§a]=====",
+        "§7Level 63§r§8/100",
+        "",
+        "§7Grants §r§e+6.3 Gemstone Spread§r§7 while",
+        "§7in the §r§bGlacite Mineshafts§r§7.",
+        "",
+        "§7Cost",
+        "§b49,667 Glacite Powder",
+        "",
+        "§a§lENABLED",
+        "",
+        "§eRight-click to §r§cdisable§r§e!",
+        "§cYou don't have enough Glacite",
+        "§cPowder!"
+      ]
+    },
+    {
+      "slot": 14,
+      "item": "emerald",
+      "name": "§eWarm Heart",
+      "lore": [
+        "§7Level 12§r§8/50",
+        "",
+        "§7Grants §r§b+4.8 Cold Resistance§r§7.",
+        "",
+        "§a=====[ §r§a§lUPGRADE §r§a]=====",
+        "§7Level 13§r§8/50",
+        "",
+        "§7Grants §r§b+5.2 Cold Resistance§r§7.",
+        "",
+        "§7Cost",
+        "§b3,572 Glacite Powder",
+        "",
+        "§a§lENABLED",
+        "",
+        "§eRight-click to §r§cdisable§r§e!",
+        "§eLeft-click to upgrade!",
+        "§eShift Left-click to upgrade 10 levels!"
+      ]
+    },
+    {
+      "slot": 15,
+      "item": "emerald",
+      "name": "§eSurveyor",
+      "lore": [
+        "§7Level 1§r§8/20",
+        "",
+        "§7Increases your chances of finding a",
+        "§bGlacite Mineshaft §r§7when mining in the",
+        "§bGlacite Tunnels §r§7by §r§a0.75%§r§7.",
+        "",
+        "§a=====[ §r§a§lUPGRADE §r§a]=====",
+        "§7Level 2§r§8/20",
+        "",
+        "§7Increases your chances of finding a",
+        "§bGlacite Mineshaft §r§7when mining in the",
+        "§bGlacite Tunnels §r§7by §r§a1.5%§r§7.",
+        "",
+        "§7Cost",
+        "§b81 Glacite Powder",
+        "",
+        "§a§lENABLED",
+        "",
+        "§eRight-click to §r§cdisable§r§e!",
+        "§eLeft-click to upgrade!",
+        "§eShift Left-click to upgrade 10 levels!"
+      ]
+    },
+    {
+      "slot": 16,
+      "item": "diamond",
+      "name": "§aMineshaft Mayhem",
+      "lore": [
+        "§7Every time you enter a §r§bGlacite",
+        "§bMineshaft§r§7, you receive a random buff.",
+        "",
+        "§7Possible Buffs",
+        "§8 ■ §r§a+5% §r§7chance to find a §r§9Suspicious Scrap§r§7.",
+        "§8 ■ §r§7Gain §r§6+§r§6100 Mining Fortune",
+        "§8 ■ §r§7Gain §r§6+§r§6200 Mining Speed",
+        "§8 ■ §r§7Gain §r§b+§r§b10 Cold Resistance",
+        "§8 ■ §r§7Reduce Pickaxe Ability cooldowns by §r§a-25%§r§7.",
+        "",
+        "§a§lENABLED",
+        "",
+        "§eRight-click to §r§cdisable§r§e!"
+      ]
+    },
+    {
+      "slot": 17,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 18,
+      "item": "lime_stained_glass_pane",
+      "count": 7,
+      "name": "§aTier 7",
+      "lore": [
+        "§7You have unlocked this tier. All",
+        "§7perks and abilities on this tier are",
+        "§7available for unlocking with §r§5Token of",
+        "§5the Mountain§r§7.",
+        "",
+        "§7Rewards",
+        "§8+§r§53 §r§5Token of the Mountain",
+        "§8+§r§a1 Forge Slot",
+        "§8+§r§6New Forgeable Items",
+        "§8+§r§aGolden Mining Helix Emblem §r§6§lᛝ",
+        "§8+§r§b130 SkyBlock XP",
+        "",
+        "§a§lUNLOCKED"
+      ]
+    },
+    {
+      "slot": 19,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 20,
+      "item": "diamond",
+      "name": "§aSpeedy Mineman",
+      "lore": [
+        "§7Level 50",
+        "",
+        "§7Grants §r§6+2,000 Mining Speed§r§7.",
+        "",
+        "§a§lENABLED",
+        "",
+        "§eRight-click to §r§cdisable§r§e!"
+      ]
+    },
+    {
+      "slot": 21,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 22,
+      "item": "emerald",
+      "name": "§cPowder Buff",
+      "lore": [
+        "§7Level 17§r§8/50",
+        "",
+        "§7Gain §r§a+§r§a17% §r§7more Powder from any",
+        "§7source.",
+        "",
+        "§a=====[ §r§a§lUPGRADE §r§a]=====",
+        "§7Level 18§r§8/50",
+        "",
+        "§7Gain §r§a+§r§a18% §r§7more Powder from any",
+        "§7source.",
+        "",
+        "§7Cost",
+        "§d12,359 Gemstone Powder",
+        "",
+        "§a§lENABLED",
+        "",
+        "§eRight-click to §r§cdisable§r§e!",
+        "§cYou don't have enough Gemstone",
+        "§cPowder!"
+      ]
+    },
+    {
+      "slot": 23,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 24,
+      "item": "emerald",
+      "name": "§cFortunate Mineman",
+      "lore": [
+        "§7Level 47§r§8/50",
+        "",
+        "§7Grants §r§6+141 Mining Fortune§r§7.",
+        "",
+        "§a=====[ §r§a§lUPGRADE §r§a]=====",
+        "§7Level 48§r§8/50",
+        "",
+        "§7Grants §r§6+144 Mining Fortune§r§7.",
+        "",
+        "§7Cost",
+        "§d256,228 Gemstone Powder",
+        "",
+        "§a§lENABLED",
+        "",
+        "§eRight-click to §r§cdisable§r§e!",
+        "§cYou don't have enough Gemstone",
+        "§cPowder!"
+      ]
+    },
+    {
+      "slot": 25,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 26,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 27,
+      "item": "lime_stained_glass_pane",
+      "count": 6,
+      "name": "§aTier 6",
+      "lore": [
+        "§7You have unlocked this tier. All",
+        "§7perks and abilities on this tier are",
+        "§7available for unlocking with §r§5Token of",
+        "§5the Mountain§r§7.",
+        "",
+        "§7Rewards",
+        "§8+§r§52 §r§5Token of the Mountain",
+        "§8+§r§a1 Forge Slot",
+        "§8+§r§6New Forgeable Items",
+        "§8+§r§b110 SkyBlock XP",
+        "",
+        "§a§lUNLOCKED"
+      ]
+    },
+    {
+      "slot": 28,
+      "item": "coal_block",
+      "name": "§cTunnel Vision",
+      "lore": [
+        "§6Pickaxe Ability: Tunnel Vision",
+        "§7Increases the chances of triggering",
+        "§7rare occurrences by §r§a40%§r§7 for §r§a30s§r§7.",
+        "",
+        "§7Rare occurrences include:",
+        "§8 ■ §r§6Golden Goblins",
+        "§8 ■ §r§5Fallen Stars",
+        "§8 ■ §r§6Powder Ghasts",
+        "§8 ■ §r§6Worms",
+        "§8 ■ §r§bGlacite Mineshafts",
+        "§8Cooldown: §r§a120s",
+        "",
+        "§8Pickaxe Abilities apply to all of your",
+        "§8Pickaxes. You can select a Pickaxe",
+        "§8Ability from your Heart of the",
+        "§8Mountain.",
+        "",
+        "§8Upgrade your Pickaxe Abilities by",
+        "§8unlocking §r§cCore of the Mountain §r§8in",
+        "§8this menu!",
+        "",
+        "§7Cost",
+        "§51 §r§5Token of the Mountain",
+        "",
+        "§cRequires Blockhead"
+      ]
+    },
+    {
+      "slot": 29,
+      "item": "coal",
+      "name": "§cBlockhead",
+      "lore": [
+        "§7Level 1§r§8/20",
+        "",
+        "§7Grants §r§6+5 Block Fortune§r§7.",
+        "",
+        "§7Cost",
+        "§51 §r§5Token of the Mountain",
+        "",
+        "§cYou don't have enough §r§5Token of the",
+        "§5Mountain§r§c!"
+      ]
+    },
+    {
+      "slot": 30,
+      "item": "coal",
+      "name": "§cSubterranean Fisher",
+      "lore": [
+        "§7Level 1§r§8/40",
+        "",
+        "§7Grants §r§b+5.5 Fishing Speed§r§7 and",
+        "§3+1.1 Sea Creature Chance§r§7 while on",
+        "§6Mining Islands§r§7.",
+        "",
+        "§7Cost",
+        "§51 §r§5Token of the Mountain",
+        "",
+        "§cYou don't have enough §r§5Token of the",
+        "§5Mountain§r§c!"
+      ]
+    },
+    {
+      "slot": 31,
+      "item": "emerald",
+      "name": "§eKeep It Cool",
+      "lore": [
+        "§7Level 1§r§8/50",
+        "",
+        "§7Grants §r§c+0.4 Heat Resistance§r§7.",
+        "",
+        "§a=====[ §r§a§lUPGRADE §r§a]=====",
+        "§7Level 2§r§8/50",
+        "",
+        "§7Grants §r§c+0.8 Heat Resistance§r§7.",
+        "",
+        "§7Cost",
+        "§d29 Gemstone Powder",
+        "",
+        "§a§lENABLED",
+        "",
+        "§eRight-click to §r§cdisable§r§e!",
+        "§eLeft-click to upgrade!",
+        "§eShift Left-click to upgrade 10 levels!"
+      ]
+    },
+    {
+      "slot": 32,
+      "item": "coal",
+      "name": "§cLonesome Miner",
+      "lore": [
+        "§7Level 1§r§8/45",
+        "",
+        "§7Increases §r§c Strength§r§7, §r§9 Crit",
+        "§9Chance§r§7, §r§9 Crit Damage§r§7, §r§a Defense§r§7,",
+        "§7and §r§c Health §r§7statistics gain by §r§a5%",
+        "§7while on §r§6Mining Islands§r§7.",
+        "",
+        "§7Cost",
+        "§51 §r§5Token of the Mountain",
+        "",
+        "§cYou don't have enough §r§5Token of the",
+        "§5Mountain§r§c!"
+      ]
+    },
+    {
+      "slot": 33,
+      "item": "coal",
+      "name": "§cGreat Explorer",
+      "lore": [
+        "§7Level 1§r§8/20",
+        "",
+        "§7Boosts the chance to find treasure",
+        "§7chests while mining in the §r§5Crystal",
+        "§5Hollows §r§7by §r§a+§r§a20% §r§7and reduces the",
+        "§7amount of locks on the chests by §r§a1§r§7.",
+        "",
+        "§7Cost",
+        "§51 §r§5Token of the Mountain",
+        "",
+        "§cYou don't have enough §r§5Token of the",
+        "§5Mountain§r§c!"
+      ]
+    },
+    {
+      "slot": 34,
+      "item": "coal_block",
+      "name": "§cManiac Miner",
+      "lore": [
+        "§6Pickaxe Ability: Maniac Miner",
+        "§7Grants §r§2+1 Breaking Power§r§7 and a",
+        "§7stack of §r§6+10 Mining Fortune §r§8(caps",
+        "§8at 500) §r§7per block broken for §r§a30s§r§7.",
+        "§7Each block broken consumes §r§b20 Mana§r§7.",
+        "§8Cooldown: §r§a120s",
+        "",
+        "§8Pickaxe Abilities apply to all of your",
+        "§8Pickaxes. You can select a Pickaxe",
+        "§8Ability from your Heart of the",
+        "§8Mountain.",
+        "",
+        "§8Upgrade your Pickaxe Abilities by",
+        "§8unlocking §r§cCore of the Mountain §r§8in",
+        "§8this menu!",
+        "",
+        "§7Cost",
+        "§51 §r§5Token of the Mountain",
+        "",
+        "§cRequires Great Explorer"
+      ]
+    },
+    {
+      "slot": 35,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 36,
+      "item": "lime_stained_glass_pane",
+      "count": 5,
+      "name": "§aTier 5",
+      "lore": [
+        "§7You have unlocked this tier. All",
+        "§7perks and abilities on this tier are",
+        "§7available for unlocking with §r§5Token of",
+        "§5the Mountain§r§7.",
+        "",
+        "§7Rewards",
+        "§8+§r§52 §r§5Token of the Mountain",
+        "§8+§r§a1 Forge Slot",
+        "§8+§r§6New Forgeable Items",
+        "§8+§r§aMining Helix Emblem §r§7§lᛝ",
+        "§8+§r§b90 SkyBlock XP",
+        "",
+        "§a§lUNLOCKED"
+      ]
+    },
+    {
+      "slot": 37,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 38,
+      "item": "coal",
+      "name": "§cDaily Grind",
+      "lore": [
+        "§7Your first daily commission on each",
+        "§6Mining Island§r§7 grants §r§9+500 Powder§r§7,",
+        "§7multiplied by your §r§5HOTM§r§7 level.",
+        "",
+        "§2Dwarven Mines§r§7: §r§a+4,500 §r§2Mithril Powder",
+        "§5Crystal Hollows§r§7: §r§a+4,500 §r§dGemstone Powder",
+        "§bGlacite Tunnels§r§7: §r§a+4,500 §r§bGlacite Powder",
+        "",
+        "§cResets in: 6h 44m",
+        "",
+        "§7Cost",
+        "§51 §r§5Token of the Mountain",
+        "",
+        "§cRequires Old-School"
+      ]
+    },
+    {
+      "slot": 39,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 40,
+      "item": "redstone_block",
+      "name": "§cCore of the Mountain",
+      "lore": [
+        "§7Level 7§r§8/10",
+        "",
+        "§8+§r§c1 Pickaxe Ability Level",
+        "§8+§r§a1 Commission Slot",
+        "§8+§r§21 Base Mithril Powder §r§7when mining",
+        "§2Mithril",
+        "§8+§r§d2 Base Gemstone Powder §r§7when",
+        "§7mining §r§dGemstones",
+        "§8+§r§53 §r§5Token of the Mountain",
+        "§8+§r§b475 SkyBlock XP",
+        "",
+        "§a=====[ §r§a§lUPGRADE §r§a]=====",
+        "§7Level 8§r§8/10",
+        "",
+        "§8+§r§b3 Base Glacite Powder §r§7when mining",
+        "§bGlacite",
+        "§8+§r§b150 SkyBlock XP",
+        "",
+        "§7Cost",
+        "§b750,000 Glacite Powder",
+        "",
+        "§cYou don't have enough Glacite",
+        "§cPowder!"
+      ]
+    },
+    {
+      "slot": 41,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 42,
+      "item": "coal",
+      "name": "§cDaily Powder",
+      "lore": [
+        "§7The first ore you mine each day",
+        "§7grants §r§9+500 Powder§r§7, multiplied by",
+        "§7your §r§5HOTM §r§7level.",
+        "",
+        "§2Mithril§r§7: §r§a+4,500 §r§2Mithril Powder",
+        "§dGemstone§r§7: §r§a+4,500 §r§dGemstone Powder",
+        "§bGlacite§r§7: §r§a+4,500 §r§bGlacite Powder",
+        "",
+        "§cResets in: 6h 44m",
+        "",
+        "§7Cost",
+        "§51 §r§5Token of the Mountain",
+        "",
+        "§cRequires Seasoned Mineman"
+      ]
+    },
+    {
+      "slot": 43,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 44,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 45,
+      "item": "barrier",
+      "name": "§cClose"
+    },
+    {
+      "slot": 46,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 47,
+      "item": "chest",
+      "name": "§aHeart of the Mountain Slot",
+      "lore": [
+        "§7Quickly swap between saved trees.",
+        "",
+        "§7Current: §r§aOre Mining",
+        "",
+        "§cSwapping trees has a 10m cooldown!",
+        "",
+        "§eClick to view!"
+      ]
+    },
+    {
+      "slot": 48,
+      "item": "arrow",
+      "name": "§aGo Back",
+      "lore": [
+        "§7To Mining Skill"
+      ]
+    },
+    {
+      "slot": 49,
+      "item": "player_head",
+      "name": "§5Heart of the Mountain",
+      "lore": [
+        "§7Token of the Mountain: §r§50",
+        "",
+        "§8Unlock more §r§5Token of the Mountain",
+        "§8by leveling up your Heart of the",
+        "§8Mountain tiers.",
+        "",
+        "§7Mithril Powder: §r§2153,393",
+        "  §r§8(§r§2+1 §r§7extra base powder§r§8)",
+        "  §r§8(§r§2+27% §r§7more powder§r§8)",
+        "§7Gemstone Powder: §r§d7,596",
+        "  §r§8(§r§d+2 §r§7extra base powder§r§8)",
+        "  §r§8(§r§d+23% §r§7more powder§r§8)",
+        "§7Glacite Powder: §r§b5,869",
+        "  §r§8(§r§b+17% §r§7more powder§r§8)",
+        "",
+        "§7Obtain §r§2Mithril Powder §r§7by mining and",
+        "§7taking part in events in the §r§2Dwarven",
+        "§2Mines§r§7.",
+        "§7Obtain §r§dGemstone Powder §r§7by mining",
+        "§dGemstones §r§7and opening §r§6Treasure",
+        "§6Chests §r§7in the §r§5Crystal Hollows§r§7.",
+        "§7Obtain §r§bGlacite Powder §r§7by mining",
+        "§bGlacite §r§7and looting §r§bFrozen Corpses",
+        "§7in the §r§bGlacite Tunnels§r§7.",
+        "",
+        "§8Increase your chance to gain extra",
+        "§8Powder by unlocking perks, equipping",
+        "§8the §r§2Mithril Golem Pet§r§8, and more!"
+      ]
+    },
+    {
+      "slot": 50,
+      "item": "paper",
+      "name": "§5Crystal Hollows Crystals",
+      "lore": [
+        "§8Crystals are used to forge Gems",
+        "§8into §r§dPerfect §r§8Gems. They can be",
+        "§8found hidden within the §r§5Crystal",
+        "§5Hollows§r§8.",
+        "",
+        "§8Find and place the full set of §r§55",
+        "§8Crystals in the §r§5Crystal Nucleus §r§8to",
+        "§8unlock §r§6rare loot chests§r§8!",
+        "",
+        "§dYour §r§5Crystal Nucleus",
+        "  §r§aJade §r§c✖ Not Found",
+        "  §r§6Amber §r§c✖ Not Found",
+        "  §r§5Amethyst §r§c✖ Not Found",
+        "  §r§bSapphire §r§c✖ Not Found",
+        "  §r§eTopaz §r§c✖ Not Found",
+        "",
+        "§dYour Other Crystals",
+        "  §r§dJasper §r§a✔ Found",
+        "  §r§cRuby §r§a✔ Found",
+        "  §r§fOpal §r§c✖ Not Found",
+        "  §r§9Aquamarine §r§c✖ Not Found",
+        "  §r§2Peridot §r§c✖ Not Found",
+        "  §r§8Onyx §r§c✖ Not Found",
+        "  §r§4Citrine §r§a✔ Found"
+      ],
+      "id": "AMBER_CRYSTAL"
+    },
+    {
+      "slot": 51,
+      "item": "paper",
+      "name": "§dCrystal Nucleus RNG Meter",
+      "lore": [
+        "§7Your §r§dCrystal Nucleus RNG Meter §r§7fills",
+        "§7with §r§91,000 Nucleus XP §r§7every time you",
+        "§7complete the §r§dCrystal Nucleus§r§7!",
+        "",
+        "§7Your selected §r§dRNG Drop §r§7will be",
+        "§7guaranteed to appear in a Crystal",
+        "§7Nucleus Bundle once your RNG Meter",
+        "§7is full!",
+        "",
+        "§7Selected Drop",
+        "§6Divan's Alloy",
+        "",
+        "§7Progress: §r§d8.2§r§5%",
+        "§d§l§m   §r§f§l§m                      §r §r§d82,000§r§5/§r§d1M",
+        "",
+        "§eClick to view!"
+      ],
+      "id": "RUBY_CRYSTAL"
+    },
+    {
+      "slot": 52,
+      "item": "player_head",
+      "name": "§cReset Heart of the Mountain",
+      "lore": [
+        "§7Resets the Perks and Abilities of",
+        "§7your §r§5Heart of the Mountain§r§7, locking",
+        "§7them and resetting their levels.",
+        "",
+        "§7You will be reimbursed with:",
+        "  §r§8- §r§521 §r§5Token of the Mountain",
+        "  §r§8- §r§28,517,747 Mithril Powder",
+        "  §r§8- §r§d11,305,832 Gemstone Powder",
+        "  §r§8- §r§b1,063,037 Glacite Powder",
+        "",
+        "§7You will §r§akeep §r§7any Tiers and §r§cCore of",
+        "§cthe Mountain §r§7that you have unlocked.",
+        "",
+        "§c§lWARNING: This is permanent.",
+        "§c§lYou can not go back after",
+        "§c§lresetting your Heart of the",
+        "§c§lMountain!"
+      ]
+    },
+    {
+      "slot": 53,
+      "item": "arrow",
+      "name": "§aScroll Down",
+      "lore": [
+        "§eLeft-click §r§7to scroll down!",
+        "",
+        "§eRight-click §r§7to go to the bottom tier!"
+      ]
+    }
+  ]
+}

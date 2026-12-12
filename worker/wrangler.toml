@@ -1,0 +1,17 @@
+name = "loki"
+main = "src/index.ts"
+compatibility_date = "2025-12-01"
+workers_dev = false
+send_metrics = false
+
+routes = [{ pattern = "loki.crowrvo.com.br", custom_domain = true }]
+
+[[kv_namespaces]]
+binding = "IMAGES"
+id = "9249c0d76cd447d593548bf7d2020fd8"
+
+[vars]
+PUBLIC_URL = "https://loki.crowrvo.com.br"
+IMAGE_TTL_MINUTES = "10"
+PROFILE_FRESH_MINUTES = "30"
+PROFILE_STALE_HOURS = "24"

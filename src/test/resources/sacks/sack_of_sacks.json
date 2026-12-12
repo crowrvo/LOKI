@@ -1,0 +1,651 @@
+{
+  "title": "Sack of Sacks",
+  "type": "ContainerScreen",
+  "size": 54,
+  "slots": [
+    {
+      "slot": 0,
+      "item": "player_head",
+      "name": "§5Large Combat Sack",
+      "lore": [
+        "§7Holds various items obtained from",
+        "§cCombat§r§7! Items you pickup go directly",
+        "§7into your sacks.",
+        "",
+        "§7Capacity: §r§e20,160 of each item",
+        "§8Multiple sacks sum their capacity!",
+        "",
+        "§eRight Click to open!",
+        "",
+        "§5§lEPIC SACK"
+      ],
+      "id": "LARGE_COMBAT_SACK"
+    },
+    {
+      "slot": 1,
+      "item": "player_head",
+      "name": "§5Large Enchanted Combat Sack",
+      "lore": [
+        "§7Holds various enchanted items",
+        "§7obtained from §r§cCombat§r§7! Items you",
+        "§7pickup go directly into your sacks.",
+        "",
+        "§7Capacity: §r§e20,160 of each item",
+        "§8Multiple sacks sum their capacity!",
+        "",
+        "§eRight Click to open!",
+        "",
+        "§5§lEPIC SACK"
+      ],
+      "id": "LARGE_ENCHANTED_COMBAT_SACK"
+    },
+    {
+      "slot": 2,
+      "item": "player_head",
+      "name": "§aSmall Dragon Sack",
+      "lore": [
+        "§7Holds items commonly found on §r§dThe",
+        "§dEnd§r§7! Items you pickup go directly into",
+        "§7your sacks.",
+        "",
+        "§7Capacity: §r§e2,240 of each item",
+        "§8Multiple sacks sum their capacity!",
+        "",
+        "§eRight Click to open!",
+        "",
+        "§a§lUNCOMMON SACK"
+      ],
+      "id": "SMALL_DRAGON_SACK"
+    },
+    {
+      "slot": 3,
+      "item": "player_head",
+      "name": "§5Large Slayer Sack",
+      "lore": [
+        "§7Holds items commonly dropped by",
+        "§cSlayers§r§7! Items you pickup go directly",
+        "§7into your sacks.",
+        "",
+        "§7Capacity: §r§e20,160 of each item",
+        "§8Multiple sacks sum their capacity!",
+        "",
+        "§eRight Click to open!",
+        "",
+        "§5§lEPIC SACK"
+      ],
+      "id": "LARGE_SLAYER_SACK"
+    },
+    {
+      "slot": 4,
+      "item": "player_head",
+      "name": "§5Large Slayer Sack",
+      "lore": [
+        "§7Holds items commonly dropped by",
+        "§cSlayers§r§7! Items you pickup go directly",
+        "§7into your sacks.",
+        "",
+        "§7Capacity: §r§e20,160 of each item",
+        "§8Multiple sacks sum their capacity!",
+        "",
+        "§eRight Click to open!",
+        "",
+        "§5§lEPIC SACK"
+      ],
+      "id": "LARGE_SLAYER_SACK"
+    },
+    {
+      "slot": 5,
+      "item": "player_head",
+      "name": "§aSmall Nether Sack",
+      "lore": [
+        "§7Holds items commonly found on the",
+        "§cCrimson Isle§r§7! Items you pickup go",
+        "§7directly into your sacks.",
+        "",
+        "§7Capacity: §r§e2,240 of each item",
+        "§8Multiple sacks sum their capacity!",
+        "",
+        "§eRight Click to open!",
+        "",
+        "§a§lUNCOMMON SACK"
+      ],
+      "id": "SMALL_NETHER_SACK"
+    },
+    {
+      "slot": 6,
+      "item": "player_head",
+      "name": "§5Rune Sack",
+      "lore": [
+        "§7Holds most commonly dropped §r§5Runes",
+        "§7and their tiers! Items you pickup go",
+        "§7directly into your sacks",
+        "",
+        "§7Capacity: §r§e64 of each rune tier",
+        "§8Sacks sum their capacity.",
+        "",
+        "§eRight Click to open!",
+        "",
+        "§5§lEPIC SACK"
+      ],
+      "id": "RUNE_SACK"
+    },
+    {
+      "slot": 7,
+      "item": "player_head",
+      "name": "§5Events Sack",
+      "lore": [
+        "§7Holds items commonly found in",
+        "§7various §r§eEvents§r§7! Items you pickup go",
+        "§7directly into your sacks.",
+        "",
+        "§7Capacity: §r§e20,160 of each item",
+        "§8Multiple sacks sum their capacity!",
+        "",
+        "§eRight Click to open!",
+        "",
+        "§5§lEPIC SACK"
+      ],
+      "id": "LARGE_EVENTS_SACK"
+    },
+    {
+      "slot": 8,
+      "item": "player_head",
+      "name": "§9Winter Sack",
+      "lore": [
+        "§7Holds items commonly found on",
+        "§cJerry's Workshop§r§7! Items you pickup",
+        "§7go directly into your sacks.",
+        "",
+        "§7Capacity: §r§e20,160 of each item",
+        "§8Multiple sacks sum their capacity!",
+        "",
+        "§eRight Click to open!",
+        "",
+        "§9§lRARE SACK"
+      ],
+      "id": "LARGE_WINTER_SACK"
+    },
+    {
+      "slot": 9,
+      "item": "player_head",
+      "name": "§5Large Agronomy Sack",
+      "lore": [
+        "§7Holds various items obtained from",
+        "§aFarming§r§7! Items you pickup go directly",
+        "§7into your sacks.",
+        "",
+        "§7Capacity: §r§e20,160 of each item",
+        "§8Multiple sacks sum their capacity!",
+        "",
+        "§eRight Click to open!",
+        "",
+        "§5§lEPIC SACK"
+      ],
+      "id": "LARGE_AGRONOMY_SACK"
+    },
+    {
+      "slot": 10,
+      "item": "player_head",
+      "name": "§5Large Enchanted Agronomy Sack",
+      "lore": [
+        "§7Holds various enchanted items",
+        "§7obtained from §r§aFarming§r§7! Items you",
+        "§7pickup go directly into your sacks.",
+        "",
+        "§7Capacity: §r§e20,160 of each item",
+        "§8Multiple sacks sum their capacity!",
+        "",
+        "§eRight Click to open!",
+        "",
+        "§5§lEPIC SACK"
+      ],
+      "id": "LARGE_ENCHANTED_AGRONOMY_SACK"
+    },
+    {
+      "slot": 11,
+      "item": "player_head",
+      "name": "§5Garden Sack",
+      "lore": [
+        "§7Holds items commonly found in the",
+        "§aGarden§r§7! Items you pickup go directly",
+        "§7into your sacks.",
+        "",
+        "§7Capacity: §r§e20,160 of each item",
+        "§8Multiple sacks sum their capacity!",
+        "",
+        "§eRight Click to open!",
+        "",
+        "§5§lEPIC SACK"
+      ],
+      "id": "GARDEN_SACK"
+    },
+    {
+      "slot": 12,
+      "item": "player_head",
+      "name": "§aSmall Mutations Sack",
+      "lore": [
+        "§7Holds §r§cMutations §r§7found in the",
+        "§aGreenhouse§r§7! Items you pickup go",
+        "§7directly into your sacks.",
+        "",
+        "§7Capacity: §r§e64 of each item",
+        "§8Multiple sacks sum their capacity!",
+        "",
+        "§eRight Click to open!",
+        "",
+        "§a§lUNCOMMON SACK"
+      ],
+      "id": "SMALL_MUTATIONS_SACK"
+    },
+    {
+      "slot": 13,
+      "item": "player_head",
+      "name": "§5Vinyl Sack",
+      "lore": [
+        "§7Holds §r§bVinyls §r§7dropped by §r§2 Pests§r§7!",
+        "§7Items you pickup go directly into",
+        "§7your sacks.",
+        "",
+        "§7Capacity: §r§e20,160 of each item",
+        "§8Multiple sacks sum their capacity!",
+        "",
+        "§eRight Click to open!",
+        "",
+        "§5§lEPIC SACK"
+      ],
+      "id": "VINYL_SACK"
+    },
+    {
+      "slot": 14,
+      "item": "player_head",
+      "name": "§5Large Husbandry Sack",
+      "lore": [
+        "§7Holds various items obtained from",
+        "§aHusbandry§r§7! Items you pickup go",
+        "§7directly into your sacks.",
+        "",
+        "§7Capacity: §r§e20,160 of each item",
+        "§8Multiple sacks sum their capacity!",
+        "",
+        "§eRight Click to open!",
+        "",
+        "§5§lEPIC SACK"
+      ],
+      "id": "LARGE_HUSBANDRY_SACK"
+    },
+    {
+      "slot": 15,
+      "item": "player_head",
+      "name": "§5Large Enchanted Husbandry Sack",
+      "lore": [
+        "§7Holds various enchanted items",
+        "§7obtained from §r§aHusbandry§r§7! Items you",
+        "§7pickup go directly into your sacks.",
+        "",
+        "§7Capacity: §r§e20,160 of each item",
+        "§8Multiple sacks sum their capacity!",
+        "",
+        "§eRight Click to open!",
+        "",
+        "§5§lEPIC SACK"
+      ],
+      "id": "LARGE_ENCHANTED_HUSBANDRY_SACK"
+    },
+    {
+      "slot": 16,
+      "item": "player_head",
+      "name": "§5Large Foraging Sack",
+      "lore": [
+        "§7Holds various items obtained from",
+        "§2Foraging§r§7! Items you pickup go",
+        "§7directly into your sacks.",
+        "",
+        "§7Capacity: §r§e20,160 of each item",
+        "§8Multiple sacks sum their capacity!",
+        "",
+        "§eRight Click to open!",
+        "",
+        "§5§lEPIC SACK"
+      ],
+      "id": "LARGE_FORAGING_SACK"
+    },
+    {
+      "slot": 17,
+      "item": "player_head",
+      "name": "§5Large Enchanted Foraging Sack",
+      "lore": [
+        "§7Holds various enchanted items",
+        "§7obtained from §r§2Foraging§r§7! Items you",
+        "§7pickup go directly into your sacks.",
+        "",
+        "§7Capacity: §r§e20,160 of each item",
+        "§8Multiple sacks sum their capacity!",
+        "",
+        "§eRight Click to open!",
+        "",
+        "§5§lEPIC SACK"
+      ],
+      "id": "LARGE_ENCHANTED_FORAGING_SACK"
+    },
+    {
+      "slot": 18,
+      "item": "player_head",
+      "name": "§5Large Mining Sack",
+      "lore": [
+        "§7Holds various items obtained from",
+        "§6Mining§r§7! Items you pickup go directly",
+        "§7into your sacks.",
+        "",
+        "§7Capacity: §r§e20,160 of each item",
+        "§8Multiple sacks sum their capacity!",
+        "",
+        "§eRight Click to open!",
+        "",
+        "§5§lEPIC SACK"
+      ],
+      "id": "LARGE_MINING_SACK"
+    },
+    {
+      "slot": 19,
+      "item": "player_head",
+      "name": "§5Large Enchanted Mining Sack",
+      "lore": [
+        "§7Holds various enchanted items",
+        "§7obtained from §r§6Mining§r§7! Items you",
+        "§7pickup go directly into your sacks.",
+        "",
+        "§7Capacity: §r§e20,160 of each item",
+        "§8Multiple sacks sum their capacity!",
+        "",
+        "§eRight Click to open!",
+        "",
+        "§5§lEPIC SACK"
+      ],
+      "id": "LARGE_ENCHANTED_MINING_SACK"
+    },
+    {
+      "slot": 20,
+      "item": "player_head",
+      "name": "§5Large Gemstone Sack",
+      "lore": [
+        "§7Holds §r§dGemstones §r§7of all types and",
+        "§7tiers! Items you pickup go directly",
+        "§7into your sacks.",
+        "",
+        "§7Capacity: §r§e2,560,000 of each gemstone type",
+        "§8Multiple sacks sum their capacity!",
+        "",
+        "§eRight Click to open!",
+        "",
+        "§5§lEPIC SACK"
+      ],
+      "id": "LARGE_GEMSTONE_SACK"
+    },
+    {
+      "slot": 21,
+      "item": "player_head",
+      "name": "§5Dwarven Sack",
+      "lore": [
+        "§7Holds items commonly found in the",
+        "§2Dwarven Mines§r§7! Items you pickup go",
+        "§7directly into your sacks.",
+        "",
+        "§7Capacity: §r§e20,160 of each item",
+        "§8Multiple sacks sum their capacity!",
+        "",
+        "§eRight Click to open!",
+        "",
+        "§5§lEPIC SACK"
+      ],
+      "id": "DWARVEN_MINES_SACK"
+    },
+    {
+      "slot": 22,
+      "item": "player_head",
+      "name": "§5Crystal Hollows Sack",
+      "lore": [
+        "§7Holds items commonly found in the",
+        "§5Crystal Hollows§r§7! Items you pickup go",
+        "§7directly into your sacks.",
+        "",
+        "§7Capacity: §r§e20,160 of each item",
+        "§8Multiple sacks sum their capacity!",
+        "",
+        "§eRight Click to open!",
+        "",
+        "§5§lEPIC SACK"
+      ],
+      "id": "CRYSTAL_HOLLOWS_SACK"
+    },
+    {
+      "slot": 26,
+      "item": "player_head",
+      "name": "§5Witch's Sack",
+      "lore": [
+        "§7Holds items found during the §r§5Year of",
+        "§5the Witch§r§7! Items you pickup go",
+        "§7directly into your sacks.",
+        "",
+        "§7Capacity: §r§e20,160 of each item",
+        "§8Multiple sacks sum their capacity!",
+        "",
+        "§eRight Click to open!",
+        "",
+        "§5§lEPIC SACK"
+      ],
+      "id": "WITCH_SACK"
+    },
+    {
+      "slot": 27,
+      "item": "player_head",
+      "name": "§5Large Fishing Sack",
+      "lore": [
+        "§7Holds various items obtained from",
+        "§bFishing§r§7! Items you pickup go directly",
+        "§7into your sacks.",
+        "",
+        "§7Capacity: §r§e20,160 of each item",
+        "§8Multiple sacks sum their capacity!",
+        "",
+        "§eRight Click to open!",
+        "",
+        "§5§lEPIC SACK"
+      ],
+      "id": "LARGE_FISHING_SACK"
+    },
+    {
+      "slot": 28,
+      "item": "player_head",
+      "name": "§5Large Enchanted Fishing Sack",
+      "lore": [
+        "§7Holds various enchanted items",
+        "§7obtained from §r§bFishing§r§7! Items you",
+        "§7pickup go directly into your sacks.",
+        "",
+        "§7Capacity: §r§e20,160 of each item",
+        "§8Multiple sacks sum their capacity!",
+        "",
+        "§eRight Click to open!",
+        "",
+        "§5§lEPIC SACK"
+      ],
+      "id": "LARGE_ENCHANTED_FISHING_SACK"
+    },
+    {
+      "slot": 29,
+      "item": "player_head",
+      "name": "§aSmall Lava Fishing Sack",
+      "lore": [
+        "§7Holds Lava Fishing items commonly",
+        "§7found in the §r§cCrimson Isle§r§7! Items you",
+        "§7pickup go directly into your sacks.",
+        "",
+        "§7Capacity: §r§e2,240 of each item",
+        "§8Multiple sacks sum their capacity!",
+        "",
+        "§eRight Click to open!",
+        "",
+        "§a§lUNCOMMON SACK"
+      ],
+      "id": "SMALL_LAVA_FISHING_SACK"
+    },
+    {
+      "slot": 30,
+      "item": "player_head",
+      "name": "§aBronze Trophy Frog Sack",
+      "lore": [
+        "§7Holds §r§8§lBRONZE §r§2Trophy Frogs §r§7found",
+        "§7on the §r§3Lotus Atoll§r§7! Items you pickup",
+        "§7go directly into your sacks.",
+        "",
+        "§7Capacity: §r§e512 of each trophy",
+        "§8Multiple sacks sum their capacity!",
+        "",
+        "§eRight Click to open!",
+        "",
+        "§8§l* §r§8Soulbound §r§8§l*",
+        "§a§lUNCOMMON SACK"
+      ],
+      "id": "BRONZE_TROPHY_FROG_SACK"
+    },
+    {
+      "slot": 31,
+      "item": "player_head",
+      "name": "§9Silver Trophy Frog Sack",
+      "lore": [
+        "§7Holds §r§7§lSILVER §r§2Trophy Frogs §r§7found",
+        "§7on the §r§3Lotus Atoll§r§7! Items you pickup",
+        "§7go directly into your sacks.",
+        "",
+        "§7Capacity: §r§e512 of each trophy",
+        "§8Multiple sacks sum their capacity!",
+        "",
+        "§eRight Click to open!",
+        "",
+        "§8§l* §r§8Soulbound §r§8§l*",
+        "§9§lRARE SACK"
+      ],
+      "id": "SILVER_TROPHY_FROG_SACK"
+    },
+    {
+      "slot": 32,
+      "item": "player_head",
+      "name": "§aBronze Trophy Fishing Sack",
+      "lore": [
+        "§7Holds §r§8§lBRONZE §r§6Trophy Fish §r§7found on",
+        "§7the §r§cCrimson Isle§r§7! Items you pickup go",
+        "§7directly into your sacks.",
+        "",
+        "§7Capacity: §r§e512 of each trophy",
+        "§8Multiple sacks sum their capacity!",
+        "",
+        "§eRight Click to open!",
+        "",
+        "§8§l* §r§8Soulbound §r§8§l*",
+        "§a§lUNCOMMON SACK"
+      ],
+      "id": "BRONZE_TROPHY_FISHING_SACK"
+    },
+    {
+      "slot": 33,
+      "item": "player_head",
+      "name": "§9Silver Trophy Fishing Sack",
+      "lore": [
+        "§7Holds §r§7§lSILVER §r§6Trophy Fish §r§7found on",
+        "§7the §r§cCrimson Isle§r§7! Items you pickup go",
+        "§7directly into your sacks.",
+        "",
+        "§7Capacity: §r§e512 of each trophy",
+        "§8Multiple sacks sum their capacity!",
+        "",
+        "§eRight Click to open!",
+        "",
+        "§8§l* §r§8Soulbound §r§8§l*",
+        "§9§lRARE SACK"
+      ],
+      "id": "SILVER_TROPHY_FISHING_SACK"
+    },
+    {
+      "slot": 35,
+      "item": "player_head",
+      "name": "§5Large Bait Sack",
+      "lore": [
+        "§7Holds various §r§6Baits §r§7for §r§bFishing§r§7! Items",
+        "§7you pickup go directly into your",
+        "§7sacks.",
+        "",
+        "§7Capacity: §r§e20,160 of each item",
+        "§8Multiple sacks sum their capacity!",
+        "",
+        "§eRight Click to open!",
+        "",
+        "§5§lEPIC SACK"
+      ],
+      "id": "LARGE_BAIT_SACK"
+    },
+    {
+      "slot": 43,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 44,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 45,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 46,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 47,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 48,
+      "item": "arrow",
+      "name": "§aGo Back",
+      "lore": [
+        "§7To Your Bags"
+      ]
+    },
+    {
+      "slot": 49,
+      "item": "barrier",
+      "name": "§cClose"
+    },
+    {
+      "slot": 50,
+      "item": "chest",
+      "name": "§aInsert inventory",
+      "lore": [
+        "§7Inserts your inventory items into",
+        "§7your sacks.",
+        "",
+        "§eClick to put items in!"
+      ]
+    },
+    {
+      "slot": 51,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 52,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 53,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    }
+  ]
+}

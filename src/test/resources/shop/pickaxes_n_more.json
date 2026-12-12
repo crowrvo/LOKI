@@ -1,0 +1,394 @@
+{
+  "title": "Pickaxes 'N More",
+  "type": "ContainerScreen",
+  "size": 54,
+  "slots": [
+    {
+      "slot": 0,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 1,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 2,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 3,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 4,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 5,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 6,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 7,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 8,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 9,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 10,
+      "item": "wooden_pickaxe",
+      "name": "§fSpare Wooden Pickaxe",
+      "lore": [
+        "§8Breaking Power 1",
+        "",
+        "§7Damage: §r§c+15",
+        "§7Mining Speed: §r§6+25",
+        "",
+        "§8This item can be reforged!",
+        "§f§lCOMMON PICKAXE",
+        "",
+        "§7Cost",
+        "§60 Coins",
+        "",
+        "§eClick to trade!"
+      ],
+      "id": "SPARE_WOOD_PICKAXE"
+    },
+    {
+      "slot": 11,
+      "item": "stone_pickaxe",
+      "name": "§fStone Pickaxe",
+      "lore": [
+        "§8Breaking Power 2",
+        "",
+        "§7Damage: §r§c+20",
+        "§7Mining Speed: §r§6+50",
+        "",
+        "§8This item can be reforged!",
+        "§f§lCOMMON PICKAXE",
+        "",
+        "§7Cost",
+        "§615 Coins",
+        "",
+        "§eClick to trade!"
+      ],
+      "id": "STONE_PICKAXE"
+    },
+    {
+      "slot": 12,
+      "item": "copper_pickaxe",
+      "name": "§fCopper Pickaxe",
+      "lore": [
+        "§8Breaking Power 2",
+        "",
+        "§7Damage: §r§c+20",
+        "§7Mining Speed: §r§6+65",
+        "",
+        "§8This item can be reforged!",
+        "§f§lCOMMON PICKAXE",
+        "",
+        "§7Cost",
+        "§620 Coins",
+        "",
+        "§eClick to trade!"
+      ],
+      "id": "COPPER_PICKAXE"
+    },
+    {
+      "slot": 13,
+      "item": "iron_pickaxe",
+      "name": "§fIron Pickaxe",
+      "lore": [
+        "§8Breaking Power 3",
+        "",
+        "§7Damage: §r§c+25",
+        "§7Mining Speed: §r§6+80",
+        "",
+        "§8This item can be reforged!",
+        "§f§lCOMMON PICKAXE",
+        "",
+        "§7Cost",
+        "§625 Coins",
+        "",
+        "§eClick to trade!"
+      ],
+      "id": "IRON_PICKAXE"
+    },
+    {
+      "slot": 14,
+      "item": "player_head",
+      "name": "§fBeginner Mining Sack",
+      "lore": [
+        "§7Holds various items obtained from",
+        "§6Mining§r§7! Items you pickup go directly",
+        "§7into your sacks.",
+        "",
+        "§7Capacity: §r§e640 of each item",
+        "§8Multiple sacks sum their capacity!",
+        "",
+        "§eRight Click to open!",
+        "",
+        "§f§lCOMMON SACK",
+        "",
+        "§7Cost",
+        "§6250 Coins",
+        "",
+        "§eClick to trade!"
+      ],
+      "id": "BEGINNER_MINING_SACK"
+    },
+    {
+      "slot": 15,
+      "item": "paper",
+      "name": "§fBlack Diamond",
+      "lore": [
+        "§8Reforge Stone",
+        "§8Combinable in Anvil",
+        "",
+        "§7Applies the §r§9Fruitful §r§7reforge when",
+        "§7combined with a §r§6Mining Tool§r§7.",
+        "",
+        "§7Grants the following stats that scale",
+        "§7with the item's rarity:",
+        " §r§a Defense",
+        " §r§6 Mining Speed",
+        " §r§6 Mining Fortune",
+        "",
+        "§9Fruitful Bonus",
+        "§7Grants §r§a+75 Defense §r§7while on §r§7",
+        "§6Mining Islands§r§7.",
+        "",
+        "§eRight-click to view rarity scaling!",
+        "",
+        "§f§lCOMMON REFORGE STONE",
+        "",
+        "§7Cost",
+        "§6100 Coins",
+        "",
+        "§eClick to trade!"
+      ],
+      "id": "ONYX"
+    },
+    {
+      "slot": 16,
+      "item": "iron_pickaxe",
+      "name": "§aUncommon Mining Growth Boost",
+      "lore": [
+        "§8Consumed on use",
+        "",
+        "§aPet Items §r§7can boost pets in many",
+        "§7powerful ways! A pet can only hold",
+        "§7one §r§aPet Item§r§7, but you can §r§eswap §r§7it at",
+        "§7any time!",
+        "§8The pet must be visible to apply the item!",
+        "",
+        "§7Grants §r§d+30 Pet Growth§r§7 from §r§6Mining§r§7.",
+        "",
+        "§eRight-click on your summoned pet to",
+        "§egive it this item!",
+        "",
+        "§a§lUNCOMMON PET ITEM",
+        "",
+        "§7Cost",
+        "§610,000 Coins",
+        "",
+        "§eClick to trade!"
+      ],
+      "id": "PET_ITEM_MINING_SKILL_BOOST_UNCOMMON"
+    },
+    {
+      "slot": 17,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 18,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 19,
+      "item": "paper",
+      "name": "§fCopper Ingot",
+      "lore": [
+        "§8Collection Item",
+        "",
+        "§f§lCOMMON ORE",
+        "",
+        "§7Cost",
+        "§61 Coin",
+        "",
+        "§7Stock",
+        "§6640 §r§7remaining",
+        "",
+        "§eClick to trade!",
+        "§eRight-click for more trading options!"
+      ],
+      "id": "COPPER_INGOT"
+    },
+    {
+      "slot": 20,
+      "item": "iron_ingot",
+      "name": "§fIron Ingot",
+      "lore": [
+        "§8Collection Item",
+        "",
+        "§f§lCOMMON ORE",
+        "",
+        "§7Cost",
+        "§65 Coins",
+        "",
+        "§7Stock",
+        "§6640 §r§7remaining",
+        "",
+        "§eClick to trade!",
+        "§eRight-click for more trading options!"
+      ],
+      "id": "IRON_INGOT"
+    },
+    {
+      "slot": 21,
+      "item": "gold_ingot",
+      "name": "§fGold Ingot",
+      "lore": [
+        "§8Brewing Ingredient",
+        "§8Collection Item",
+        "",
+        "§f§lCOMMON ORE",
+        "",
+        "§7Cost",
+        "§66 Coins",
+        "",
+        "§7Stock",
+        "§6640 §r§7remaining",
+        "",
+        "§eClick to trade!",
+        "§eRight-click for more trading options!"
+      ],
+      "id": "GOLD_INGOT"
+    },
+    {
+      "slot": 22,
+      "item": "stick",
+      "name": "§fStick",
+      "lore": [
+        "§f§lCOMMON",
+        "",
+        "§7Cost",
+        "§61 Coin",
+        "",
+        "§eClick to trade!",
+        "§eRight-click for more trading options!"
+      ],
+      "id": "STICK"
+    },
+    {
+      "slot": 23,
+      "item": "golden_apple",
+      "name": "§fGolden Apple",
+      "lore": [
+        "§f§lCOMMON",
+        "",
+        "§7Cost",
+        "§650 Coins",
+        "",
+        "§eClick to trade!",
+        "§eRight-click for more trading options!"
+      ],
+      "id": "GOLDEN_APPLE"
+    },
+    {
+      "slot": 26,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 27,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 35,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 36,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 44,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 45,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 46,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 47,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 48,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 49,
+      "item": "hopper",
+      "name": "§aSell Item",
+      "lore": [
+        "§7Click items in your inventory to sell",
+        "§7them to this Shop!"
+      ]
+    },
+    {
+      "slot": 50,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 51,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 52,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 53,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    }
+  ]
+}

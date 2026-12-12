@@ -1,0 +1,4 @@
+{"success":true,"collections":{"FARMING":{"name":"Farming","items":{
+"INK_SACK:3":{"name":"Cocoa Beans","maxTiers":3,"tiers":[{"tier":1,"amountRequired":75},{"tier":2,"amountRequired":200},{"tier":3,"amountRequired":500}]},
+"WHEAT":{"name":"Wheat","maxTiers":2,"tiers":[{"tier":1,"amountRequired":50},{"tier":2,"amountRequired":100}]}}},
+"MINING":{"name":"Mining","items":{"GRAVEL":{"name":"Gravel","maxTiers":2,"tiers":[{"tier":1,"amountRequired":50},{"tier":2,"amountRequired":100}]}}}}}

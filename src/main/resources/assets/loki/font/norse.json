@@ -1,0 +1,20 @@
+{
+	"providers": [
+		{
+			"type": "bitmap",
+			"file": "loki:font/norse.png",
+			"ascent": 7,
+			"height": 8,
+			"chars": [
+				"ABCDEFGHIJKLMNOP",
+				"QRSTUVWXYZabcdef",
+				"ghijklmnopqrstuv",
+				"wxyz0123456789\u0000\u0000"
+			]
+		},
+		{
+			"type": "reference",
+			"id": "minecraft:default"
+		}
+	]
+}

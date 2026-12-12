@@ -1,0 +1,196 @@
+{
+  "title": "Profile: Tomato",
+  "type": "ContainerScreen",
+  "size": 36,
+  "slots": [
+    {
+      "slot": 0,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 1,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 2,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 3,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 4,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 5,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 6,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 7,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 8,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 9,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 10,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 11,
+      "item": "grass_block",
+      "name": "§aSwitch to Profile",
+      "lore": [
+        "§7Teleports you to your island on",
+        "§7another profile and loads your",
+        "§7inventory, skills, collections and",
+        "§7more...",
+        "",
+        "§7Current: §r§ePeach",
+        "§7Switching to: §r§aTomato",
+        "",
+        "§eClick to select profile!"
+      ]
+    },
+    {
+      "slot": 12,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 13,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 14,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 16,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 17,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 18,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 19,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 20,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 21,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 22,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 23,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 24,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 25,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 26,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 27,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 28,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 29,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 30,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 31,
+      "item": "arrow",
+      "name": "§aGo Back",
+      "lore": [
+        "§7To Profile Management"
+      ]
+    },
+    {
+      "slot": 32,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 33,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 34,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 35,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    }
+  ]
+}

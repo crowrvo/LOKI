@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "br.com.crowrvo.loki.chat.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["ChatComponentMixin", "ChatComponentAccessor", "ChatScreenMixin", "ChatScreenAccessor", "CommandSuggestionsAccessor", "SuggestionsListAccessor"],
+  "injectors": { "defaultRequire": 1 }
+}

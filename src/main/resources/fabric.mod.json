@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "loki",
+  "version": "${version}",
+  "name": "LOKI",
+  "description": "Lots Of Kinda-Irrelevant Improvements. Mod client-side para Hypixel SkyBlock: abas de chat, bridge Discord, HUD nórdica, menus redesenhados e Codex de receitas. Não é afiliado nem endossado pela Hypixel.",
+  "authors": ["crowr"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["br.com.crowrvo.loki.LokiClient"],
+    "modmenu": ["br.com.crowrvo.loki.shared.config.ModMenuIntegration"]
+  },
+  "mixins": [
+    "loki.ui.mixins.json",
+    "loki.chat.mixins.json",
+    "loki.hud.mixins.json",
+    "loki.skyblock.mixins.json",
+    "loki.inventory.mixins.json",
+    "loki.dev.mixins.json",
+    "loki.nameplates.mixins.json",
+    "loki.combat.mixins.json",
+    "loki.title.mixins.json",
+    "loki.lock.mixins.json",
+    "loki.packs.mixins.json",
+    "loki.discovery.mixins.json",
+    "loki.hall.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.4",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "modmenu": "*"
+  }
+}

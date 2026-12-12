@@ -1,0 +1,288 @@
+{
+  "title": "Dragons Sack",
+  "type": "ContainerScreen",
+  "size": 36,
+  "slots": [
+    {
+      "slot": 0,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 1,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 2,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 3,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 4,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 5,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 6,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 7,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 8,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 9,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 10,
+      "item": "quartz",
+      "name": "§5Crystal Fragment",
+      "lore": [
+        "§8Dragons Sack",
+        "",
+        "§7Stored: §r§e89§r§7/2.2k",
+        "",
+        "§bRight-Click for stack!",
+        "§eClick to pickup!"
+      ],
+      "id": "CRYSTAL_FRAGMENT"
+    },
+    {
+      "slot": 11,
+      "item": "paper",
+      "name": "§5Holy Dragon Fragment",
+      "lore": [
+        "§8Dragons Sack",
+        "",
+        "§7Stored: §r§e72§r§7/2.2k",
+        "",
+        "§bRight-Click for stack!",
+        "§eClick to pickup!"
+      ],
+      "id": "HOLY_FRAGMENT"
+    },
+    {
+      "slot": 12,
+      "item": "purple_dye",
+      "name": "§5Mite Gel",
+      "lore": [
+        "§8Dragons Sack",
+        "",
+        "§7Stored: §r§e2§r§7/2.2k",
+        "",
+        "§bRight-Click for stack!",
+        "§eClick to pickup!"
+      ],
+      "id": "MITE_GEL"
+    },
+    {
+      "slot": 13,
+      "item": "paper",
+      "name": "§5Old Dragon Fragment",
+      "lore": [
+        "§8Dragons Sack",
+        "",
+        "§7Stored: §r§e29§r§7/2.2k",
+        "",
+        "§bRight-Click for stack!",
+        "§eClick to pickup!"
+      ],
+      "id": "OLD_FRAGMENT"
+    },
+    {
+      "slot": 14,
+      "item": "paper",
+      "name": "§5Protector Dragon Fragment",
+      "lore": [
+        "§8Dragons Sack",
+        "",
+        "§7Stored: §r§e19§r§7/2.2k",
+        "",
+        "§bRight-Click for stack!",
+        "§eClick to pickup!"
+      ],
+      "id": "PROTECTOR_FRAGMENT"
+    },
+    {
+      "slot": 15,
+      "item": "paper",
+      "name": "§5Ritual Residue",
+      "lore": [
+        "§8Dragons Sack",
+        "",
+        "§7Stored: §r§80§r§7/2.2k",
+        "",
+        "§8Empty sack!"
+      ],
+      "id": "RITUAL_RESIDUE"
+    },
+    {
+      "slot": 16,
+      "item": "paper",
+      "name": "§5Strong Dragon Fragment",
+      "lore": [
+        "§8Dragons Sack",
+        "",
+        "§7Stored: §r§e15§r§7/2.2k",
+        "",
+        "§bRight-Click for stack!",
+        "§eClick to pickup!"
+      ],
+      "id": "STRONG_FRAGMENT"
+    },
+    {
+      "slot": 17,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 18,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 19,
+      "item": "paper",
+      "name": "§5Superior Dragon Fragment",
+      "lore": [
+        "§8Dragons Sack",
+        "",
+        "§7Stored: §r§e42§r§7/2.2k",
+        "",
+        "§bRight-Click for stack!",
+        "§eClick to pickup!"
+      ],
+      "id": "SUPERIOR_FRAGMENT"
+    },
+    {
+      "slot": 20,
+      "item": "paper",
+      "name": "§5Unstable Dragon Fragment",
+      "lore": [
+        "§8Dragons Sack",
+        "",
+        "§7Stored: §r§e38§r§7/2.2k",
+        "",
+        "§bRight-Click for stack!",
+        "§eClick to pickup!"
+      ],
+      "id": "UNSTABLE_FRAGMENT"
+    },
+    {
+      "slot": 21,
+      "item": "paper",
+      "name": "§5Wise Dragon Fragment",
+      "lore": [
+        "§8Dragons Sack",
+        "",
+        "§7Stored: §r§e56§r§7/2.2k",
+        "",
+        "§bRight-Click for stack!",
+        "§eClick to pickup!"
+      ],
+      "id": "WISE_FRAGMENT"
+    },
+    {
+      "slot": 22,
+      "item": "paper",
+      "name": "§5Young Dragon Fragment",
+      "lore": [
+        "§8Dragons Sack",
+        "",
+        "§7Stored: §r§e134§r§7/2.2k",
+        "",
+        "§bRight-Click for stack!",
+        "§eClick to pickup!"
+      ],
+      "id": "YOUNG_FRAGMENT"
+    },
+    {
+      "slot": 23,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 24,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 25,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 26,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 27,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 28,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 29,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 31,
+      "item": "barrier",
+      "name": "§cClose"
+    },
+    {
+      "slot": 32,
+      "item": "cauldron",
+      "name": "§aPickup All",
+      "lore": [
+        "§7Attempts to pickup all items in this",
+        "§7sack.",
+        "",
+        "§7Total items: §r§e496",
+        "",
+        "§eClick to pickup!"
+      ]
+    },
+    {
+      "slot": 33,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 34,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 35,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "HEALTH": {"anchor": "BOTTOM", "x": -184, "y": 38},
+  "MANA": {"anchor": "BOTTOM", "x": 162, "y": 38},
+  "GAUGES": {"anchor": "BOTTOM", "x": 235, "y": 63},
+  "RIFT_TIME": {"anchor": "BOTTOM", "x": 0, "y": 87},
+  "TEMPERATURE": {"anchor": "BOTTOM", "x": -364, "y": 38},
+  "EXPERIENCE": {"anchor": "BOTTOM", "x": 0, "y": 63},
+  "CHARACTER": {"anchor": "TOP_LEFT", "x": 4, "y": 4},
+  "QUESTS": {"anchor": "RIGHT", "x": 4, "y": 0},
+  "PINS": {"anchor": "TOP_RIGHT", "x": 4, "y": 14},
+  "PARTY": {"anchor": "LEFT", "x": 4, "y": -20},
+  "SLAYER": {"anchor": "RIGHT", "x": 4, "y": 70},
+  "GARDEN": {"anchor": "RIGHT", "x": 4, "y": -70},
+  "MINING": {"anchor": "RIGHT", "x": 4, "y": -70},
+  "RIFT": {"anchor": "RIGHT", "x": 4, "y": -70},
+  "DIALOGUE": {"anchor": "BOTTOM", "x": 0, "y": 105},
+  "SKILL_XP": {"anchor": "TOP", "x": 0, "y": 60}
+}

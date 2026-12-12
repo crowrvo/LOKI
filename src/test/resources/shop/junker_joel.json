@@ -1,0 +1,652 @@
+{
+  "title": "Junker Joel",
+  "type": "ContainerScreen",
+  "size": 54,
+  "slots": [
+    {
+      "slot": 0,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 1,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 2,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 3,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 4,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 5,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 6,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 7,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 8,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 9,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 10,
+      "item": "paper",
+      "name": "§aJunk Sinker",
+      "lore": [
+        "§7Grants §r§6+10 Treasure Chance §r§7while",
+        "§7in the §r§2Backwater Bayou §r§7but replaces",
+        "§7all §r§6Treasure §r§7catches with §r§2Junk§r§7!",
+        "",
+        "§7Talk to §r§2Roddy §r§7in the §r§2Backwater",
+        "§2Bayou §r§7to apply this §r§9Sinker §r§7to a",
+        "§7Fishing Rod.",
+        "",
+        "§a§lUNCOMMON ROD PART",
+        "",
+        "§7Cost",
+        "§610,000 Coins",
+        "",
+        "§eClick to trade!"
+      ],
+      "id": "JUNK_SINKER"
+    },
+    {
+      "slot": 11,
+      "item": "paper",
+      "count": 16,
+      "name": "§9Treasure Bait §r§8x16",
+      "lore": [
+        "§8Fishing Bait",
+        "§8Consumes on Catch",
+        "",
+        "§7Grants §r§b+10 Fishing Speed§r§7 and §r§6+2",
+        "§6Treasure Chance§r§7.",
+        "",
+        "§9§lRARE BAIT",
+        "",
+        "§7Cost",
+        "§aRusty Coin",
+        "",
+        "§eClick to trade!",
+        "§eRight-click for more trading options!"
+      ],
+      "id": "TREASURE_BAIT"
+    },
+    {
+      "slot": 12,
+      "item": "fishing_rod",
+      "name": "§aChallenging Rod",
+      "lore": [
+        "§7Damage: §r§c+75",
+        "§7Strength: §r§c+75",
+        "§7Fishing Speed: §r§b+35",
+        "§7Sea Creature Chance: §r§3+4%",
+        "§7Treasure Chance: §r§6+0.5%",
+        "",
+        "§9ථ Hook §r§8§lNONE",
+        "§9ꨃ Line §r§8§lNONE",
+        "§9࿉ Sinker §r§8§lNONE",
+        "",
+        "§7Talk to §r§2Roddy §r§7in the §r§2Backwater",
+        "§2Bayou §r§7to apply parts to this rod.",
+        "",
+        "§8This item can be reforged!",
+        "§a§lUNCOMMON FISHING ROD",
+        "",
+        "§7Cost",
+        "§fFishing Rod",
+        "§aRusty Coin §r§8x8",
+        "",
+        "§eClick to trade!"
+      ],
+      "id": "CHALLENGE_ROD"
+    },
+    {
+      "slot": 13,
+      "item": "player_head",
+      "name": "§aBackwater Helmet",
+      "lore": [
+        "§7Health: §r§c+30",
+        "§7Defense: §r§a+15",
+        "§7Sea Creature Chance: §r§3+2%",
+        "§7Treasure Chance: §r§6+0.1%",
+        "",
+        "§8Tiered Bonus: Swamp Soldier (0/8)",
+        "§7Increases damage dealt to §r§3Sea",
+        "§3Creatures §r§7by §r§a5%§r§7.",
+        "",
+        "§8This item can be reforged!",
+        "§a§lUNCOMMON HELMET",
+        "",
+        "§7Cost",
+        "§fAngler Helmet",
+        "§aRusty Coin §r§8x4",
+        "",
+        "§eClick to trade!"
+      ],
+      "id": "BACKWATER_HELMET"
+    },
+    {
+      "slot": 14,
+      "item": "leather_chestplate",
+      "name": "§aBackwater Chestplate",
+      "lore": [
+        "§7Health: §r§c+50",
+        "§7Defense: §r§a+25",
+        "§7Sea Creature Chance: §r§3+2%",
+        "§7Treasure Chance: §r§6+0.1%",
+        "",
+        "§8Tiered Bonus: Swamp Soldier (0/8)",
+        "§7Increases damage dealt to §r§3Sea",
+        "§3Creatures §r§7by §r§a5%§r§7.",
+        "",
+        "§8This item can be reforged!",
+        "§a§lUNCOMMON CHESTPLATE",
+        "",
+        "§7Cost",
+        "§fAngler Chestplate",
+        "§aRusty Coin §r§8x4",
+        "",
+        "§eClick to trade!"
+      ],
+      "id": "BACKWATER_CHESTPLATE"
+    },
+    {
+      "slot": 15,
+      "item": "leather_leggings",
+      "name": "§aBackwater Leggings",
+      "lore": [
+        "§7Health: §r§c+40",
+        "§7Defense: §r§a+20",
+        "§7Sea Creature Chance: §r§3+2%",
+        "§7Treasure Chance: §r§6+0.1%",
+        "",
+        "§8Tiered Bonus: Swamp Soldier (0/8)",
+        "§7Increases damage dealt to §r§3Sea",
+        "§3Creatures §r§7by §r§a5%§r§7.",
+        "",
+        "§8This item can be reforged!",
+        "§a§lUNCOMMON LEGGINGS",
+        "",
+        "§7Cost",
+        "§fAngler Leggings",
+        "§aRusty Coin §r§8x4",
+        "",
+        "§eClick to trade!"
+      ],
+      "id": "BACKWATER_LEGGINGS"
+    },
+    {
+      "slot": 16,
+      "item": "leather_boots",
+      "name": "§aBackwater Boots",
+      "lore": [
+        "§7Health: §r§c+20",
+        "§7Defense: §r§a+10",
+        "§7Sea Creature Chance: §r§3+2%",
+        "§7Treasure Chance: §r§6+0.1%",
+        "",
+        "§8Tiered Bonus: Swamp Soldier (0/8)",
+        "§7Increases damage dealt to §r§3Sea",
+        "§3Creatures §r§7by §r§a5%§r§7.",
+        "",
+        "§8This item can be reforged!",
+        "§a§lUNCOMMON BOOTS",
+        "",
+        "§7Cost",
+        "§fAngler Boots",
+        "§aRusty Coin §r§8x4",
+        "",
+        "§eClick to trade!"
+      ],
+      "id": "BACKWATER_BOOTS"
+    },
+    {
+      "slot": 17,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 18,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 19,
+      "item": "player_head",
+      "name": "§fJunk Talisman",
+      "lore": [
+        "§7Accessory Power: §r§6+3",
+        "",
+        "§7Grants §r§6+2.5 Treasure Chance §r§7while",
+        "§7on the §r§2Backwater Bayou§r§7.",
+        "",
+        "§8§oOne man's trash is another man's",
+        "§8§otreasure.",
+        "",
+        "§8Works while in Accessory Bag!",
+        "§f§lCOMMON ACCESSORY",
+        "",
+        "§7Cost",
+        "§aRusty Coin §r§8x32",
+        "",
+        "§eClick to trade!"
+      ],
+      "id": "JUNK_TALISMAN"
+    },
+    {
+      "slot": 20,
+      "item": "player_head",
+      "name": "§aJunk Ring",
+      "lore": [
+        "§7Accessory Power: §r§6+5",
+        "",
+        "§7Grants §r§6+5 Treasure Chance §r§7while",
+        "§7on the §r§2Backwater Bayou§r§7.",
+        "",
+        "§8§oOne man's trash is another man's",
+        "§8§otreasure.",
+        "",
+        "§8Works while in Accessory Bag!",
+        "§a§lUNCOMMON ACCESSORY",
+        "",
+        "§7Cost",
+        "§fJunk Talisman",
+        "§9Busted Belt Buckle §r§8x4",
+        "",
+        "§eClick to trade!"
+      ],
+      "id": "JUNK_RING"
+    },
+    {
+      "slot": 21,
+      "item": "player_head",
+      "name": "§9Junk Artifact",
+      "lore": [
+        "§7Accessory Power: §r§6+8",
+        "",
+        "§7Grants §r§6+7.5 Treasure Chance §r§7while",
+        "§7on the §r§2Backwater Bayou§r§7.",
+        "",
+        "§8§oOne man's trash is another man's",
+        "§8§otreasure.",
+        "",
+        "§8Works while in Accessory Bag!",
+        "§9§lRARE ACCESSORY",
+        "",
+        "§7Cost",
+        "§aJunk Ring",
+        "§5Old Leather Boot",
+        "",
+        "§eClick to trade!"
+      ],
+      "id": "JUNK_ARTIFACT"
+    },
+    {
+      "slot": 22,
+      "item": "paper",
+      "name": "§aBackwater Necklace",
+      "lore": [
+        "§7Fishing Speed: §r§b+2",
+        "§7Sea Creature Chance: §r§3+1%",
+        "§7Treasure Chance: §r§6+0.1%",
+        "",
+        "§8Tiered Bonus: Swamp Soldier (0/8)",
+        "§7Increases damage dealt to §r§3Sea",
+        "§3Creatures §r§7by §r§a5%§r§7.",
+        "",
+        "§eRight-click to equip!",
+        "",
+        "§8This item can be reforged!",
+        "§a§lUNCOMMON NECKLACE",
+        "",
+        "§7Cost",
+        "§fAngler Necklace",
+        "§aRusty Coin §r§8x4",
+        "",
+        "§eClick to trade!"
+      ],
+      "id": "BACKWATER_NECKLACE"
+    },
+    {
+      "slot": 23,
+      "item": "paper",
+      "name": "§aBackwater Cloak",
+      "lore": [
+        "§7Fishing Speed: §r§b+2",
+        "§7Sea Creature Chance: §r§3+1%",
+        "§7Treasure Chance: §r§6+0.1%",
+        "",
+        "§8Tiered Bonus: Swamp Soldier (0/8)",
+        "§7Increases damage dealt to §r§3Sea",
+        "§3Creatures §r§7by §r§a5%§r§7.",
+        "",
+        "§eRight-click to equip!",
+        "",
+        "§8This item can be reforged!",
+        "§a§lUNCOMMON CLOAK",
+        "",
+        "§7Cost",
+        "§fAngler Cloak",
+        "§aRusty Coin §r§8x4",
+        "",
+        "§eClick to trade!"
+      ],
+      "id": "BACKWATER_CLOAK"
+    },
+    {
+      "slot": 24,
+      "item": "paper",
+      "name": "§aBackwater Belt",
+      "lore": [
+        "§7Fishing Speed: §r§b+2",
+        "§7Sea Creature Chance: §r§3+1%",
+        "§7Treasure Chance: §r§6+0.1%",
+        "",
+        "§8Tiered Bonus: Swamp Soldier (0/8)",
+        "§7Increases damage dealt to §r§3Sea",
+        "§3Creatures §r§7by §r§a5%§r§7.",
+        "",
+        "§eRight-click to equip!",
+        "",
+        "§8This item can be reforged!",
+        "§a§lUNCOMMON BELT",
+        "",
+        "§7Cost",
+        "§fAngler Belt",
+        "§aRusty Coin §r§8x4",
+        "",
+        "§eClick to trade!"
+      ],
+      "id": "BACKWATER_BELT"
+    },
+    {
+      "slot": 25,
+      "item": "paper",
+      "name": "§aBackwater Gloves",
+      "lore": [
+        "§7Fishing Speed: §r§b+2",
+        "§7Sea Creature Chance: §r§3+1%",
+        "§7Treasure Chance: §r§6+0.1%",
+        "",
+        "§8Tiered Bonus: Swamp Soldier (0/8)",
+        "§7Increases damage dealt to §r§3Sea",
+        "§3Creatures §r§7by §r§a5%§r§7.",
+        "",
+        "§eRight-click to equip!",
+        "",
+        "§8This item can be reforged!",
+        "§a§lUNCOMMON GLOVES",
+        "",
+        "§7Cost",
+        "§fAngler Bracelet",
+        "§aRusty Coin §r§8x4",
+        "",
+        "§eClick to trade!"
+      ],
+      "id": "BACKWATER_GLOVES"
+    },
+    {
+      "slot": 26,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 27,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 28,
+      "item": "enchanted_book",
+      "name": "§9Enchanted Book",
+      "lore": [
+        "§8Combinable in Anvil",
+        "",
+        "§9Luck of the Sea VI",
+        "§7Grants §r§6+3 Treasure Chance§r§7, which",
+        "§7increases the chance of fishing",
+        "§7treasure.",
+        "",
+        "§7Applicable on: §r§9Fishing Rod",
+        "§7Apply Cost: §r§350 Exp Levels",
+        "",
+        "§9§lRARE",
+        "",
+        "§7Cost",
+        "§aRusty Coin §r§8x16",
+        "",
+        "§eClick to trade!"
+      ],
+      "id": "ENCHANTED_BOOK"
+    },
+    {
+      "slot": 29,
+      "item": "player_head",
+      "name": "§7[Lvl 100] §r§fHermit Crab",
+      "lore": [
+        "§8Fishing Pet",
+        "",
+        "§7Defense: §r§a+20",
+        "§7Fishing Speed: §r§b+20",
+        "§7Sea Creature Chance: §r§3+2%",
+        "",
+        "§6Comfort Zone",
+        "§7Grants §r§b+20 Fishing Speed §r§7for §r§a30s",
+        "§7upon catching §r§6Treasure§r§7.",
+        "",
+        "§cThis is a preview of Lvl 100.",
+        "§cNew pets are lowest level!",
+        "",
+        "§7Cost",
+        "§aRusty Coin §r§8x32",
+        "",
+        "§eClick to trade!"
+      ]
+    },
+    {
+      "slot": 30,
+      "item": "paper",
+      "name": "§aStingy Sinker",
+      "lore": [
+        "§7Grants a §r§a10% §r§7chance to not consume",
+        "§7Bait.",
+        "",
+        "§7Talk to §r§2Roddy §r§7in the §r§2Backwater",
+        "§2Bayou §r§7to apply this §r§9Sinker §r§7to a",
+        "§7Fishing Rod.",
+        "",
+        "§a§lUNCOMMON ROD PART",
+        "",
+        "§7Cost",
+        "§aRusty Coin §r§8x64",
+        "",
+        "§eClick to trade!"
+      ],
+      "id": "STINGY_SINKER"
+    },
+    {
+      "slot": 31,
+      "item": "paper",
+      "name": "§aSpeedy Line",
+      "lore": [
+        "§7Grants §r§b+10 Fishing Speed§r§7.",
+        "",
+        "§7Talk to §r§2Roddy §r§7in the §r§2Backwater",
+        "§2Bayou §r§7to apply this §r§9Line §r§7to a Fishing",
+        "§7Rod.",
+        "",
+        "§a§lUNCOMMON ROD PART",
+        "",
+        "§7Cost",
+        "§9Busted Belt Buckle §r§8x8",
+        "",
+        "§eClick to trade!"
+      ],
+      "id": "SPEEDY_LINE"
+    },
+    {
+      "slot": 32,
+      "item": "paper",
+      "name": "§aBronze Ship Engine",
+      "lore": [
+        "§8Ship Part",
+        "",
+        "§7Bring this item to §r§6Captain Baha§r§7.",
+        "",
+        "§7Grants §r§3+0.5☯ Fishing Wisdom §r§7when",
+        "§7attached to your §r§6Ship§r§7.",
+        "",
+        "§8§l* §r§8Soulbound §r§8§l*",
+        "§a§lUNCOMMON",
+        "",
+        "§7Cost",
+        "§aRusty Coin §r§8x64",
+        "§9Busted Belt Buckle §r§8x8",
+        "",
+        "§eClick to trade!"
+      ],
+      "id": "BRONZE_SHIP_ENGINE"
+    },
+    {
+      "slot": 33,
+      "item": "player_head",
+      "name": "§6Gold Bottle Cap",
+      "lore": [
+        "§8Combinable in Anvil",
+        "",
+        "§7When applied to a fishing rod,",
+        "§7increases its §r§9Luck of the Sea §r§7level",
+        "§7by §r§a1§r§7!",
+        "§8Can be applied once.",
+        "§8Requires Luck of the Sea VI!",
+        "",
+        "§8§oOne man's trash is, indeed, another",
+        "§8§oman's treasure.",
+        "",
+        "§6§lLEGENDARY",
+        "",
+        "§7Cost",
+        "§aRusty Coin §r§8x512",
+        "§9Busted Belt Buckle §r§8x64",
+        "§5Old Leather Boot §r§8x8",
+        "",
+        "§eClick to trade!"
+      ],
+      "id": "GOLD_BOTTLE_CAP"
+    },
+    {
+      "slot": 34,
+      "item": "paper",
+      "name": "§6Treasure Hook",
+      "lore": [
+        "§7Only allows you to catch items and",
+        "§6Treasure§r§7.",
+        "",
+        "§7Talk to §r§2Roddy §r§7in the §r§2Backwater",
+        "§2Bayou §r§7to apply this §r§9Hook §r§7to a Fishing",
+        "§7Rod.",
+        "",
+        "§6§lLEGENDARY ROD PART",
+        "",
+        "§7Cost",
+        "§6Bayou Water Orb",
+        "§5Old Leather Boot §r§8x4",
+        "§9Busted Belt Buckle §r§8x32",
+        "§aRusty Coin §r§8x256",
+        "",
+        "§eClick to trade!"
+      ],
+      "id": "TREASURE_HOOK"
+    },
+    {
+      "slot": 35,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 36,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 44,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 45,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 46,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 47,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 48,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 49,
+      "item": "hopper",
+      "name": "§aSell Item",
+      "lore": [
+        "§7Click items in your inventory to sell",
+        "§7them to this Shop!"
+      ]
+    },
+    {
+      "slot": 50,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 51,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 52,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 53,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    }
+  ]
+}
