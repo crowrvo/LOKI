@@ -2,6 +2,7 @@ package br.com.crowrvo.loki.hud.domain;
 
 public enum HudElement {
 	HEALTH("Vitality, Defense & Health", 360, 24),
+	DEFENSE("Defense & Speed", 90, 9),
 	MANA("Mana, Fuel & Water", 316, 24),
 	GAUGES("Air & Pressure", 154, 19),
 	RIFT_TIME("Rift Time", 180, 9),
@@ -13,12 +14,11 @@ public enum HudElement {
 	PARTY("Party", 128, 80),
 	SLAYER("Slayer", 150, 70),
 	GARDEN("Garden", 160, 90),
-	MINING("Mining", 150, 90),
 	RIFT("Rift", 150, 70),
 	TARGET("Target", 180, 31),
 	DIALOGUE("NPC Dialogue", 280, 66),
 	SKILL_XP("Skill XP", 180, 41),
-	DUNGEON_MAP("Dungeon Map", 100, 100);
+	DUNGEON_MAP("Dungeon Map", 120, 128);
 
 	public final String label;
 	public final int width, height;

@@ -1,0 +1,20 @@
+{
+  "HEALTH": {"anchor": "BOTTOM", "x": -64, "y": 62},
+  "MANA": {"anchor": "BOTTOM", "x": 64, "y": 62},
+  "DEFENSE": {"anchor": "BOTTOM_LEFT", "x": 4, "y": 16},
+  "EXPERIENCE": {"anchor": "BOTTOM", "x": 0, "y": 34},
+  "TEMPERATURE": {"anchor": "BOTTOM", "x": 142, "y": 34},
+  "RIFT_TIME": {"anchor": "BOTTOM", "x": 0, "y": 106},
+  "GAUGES": {"anchor": "BOTTOM", "x": 0, "y": 120},
+  "DIALOGUE": {"anchor": "BOTTOM", "x": 0, "y": 144},
+  "CHARACTER": {"anchor": "TOP_LEFT", "x": 4, "y": 4},
+  "GARDEN": {"anchor": "TOP_LEFT", "x": 4, "y": 44},
+  "RIFT": {"anchor": "TOP_LEFT", "x": 4, "y": 44},
+  "SLAYER": {"anchor": "TOP_LEFT", "x": 4, "y": 140},
+  "TARGET": {"anchor": "TOP", "x": 0, "y": 4},
+  "SKILL_XP": {"anchor": "TOP", "x": 0, "y": 40},
+  "PINS": {"anchor": "TOP_RIGHT", "x": 4, "y": 4},
+  "PARTY": {"anchor": "TOP_RIGHT", "x": 4, "y": 80},
+  "QUESTS": {"anchor": "TOP_RIGHT", "x": 4, "y": 166},
+  "DUNGEON_MAP": {"anchor": "TOP_LEFT", "x": 4, "y": 4}
+}

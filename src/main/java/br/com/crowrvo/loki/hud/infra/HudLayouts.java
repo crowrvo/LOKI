@@ -4,6 +4,7 @@ import br.com.crowrvo.loki.LokiClient;
 import br.com.crowrvo.loki.hud.domain.HudElement;
 import br.com.crowrvo.loki.hud.domain.HudLayout;
 import br.com.crowrvo.loki.hud.domain.HudLayout.Pos;
+import br.com.crowrvo.loki.shared.skyblock.MenusConfig;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
@@ -32,8 +33,8 @@ public final class HudLayouts {
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 	private static final Type POSITIONS = new TypeToken<LinkedHashMap<String, Pos>>() {}.getType();
 	private static final List<String> BUILT_IN = List.of("default", "compact", "classic");
-	private static final int COMPACT_BELOW = 760;
-	private static final int LAYOUT_VERSION = 6;
+	private static final int COMPACT_BELOW = 930;
+	private static final int LAYOUT_VERSION = 15;
 	private static final Map<String, Map<String, Pos>> builtIn = new LinkedHashMap<>();
 	private static final Map<HudElement, int[]> drawn = new EnumMap<>(HudElement.class);
 
@@ -98,7 +99,7 @@ public final class HudLayouts {
 	}
 
 	public static Map<String, Pos> preset(String name) {
-		if (isBuiltIn(name)) return builtIn.computeIfAbsent(name, HudLayouts::readBuiltIn);
+		if (isBuiltIn(name)) return builtIn.computeIfAbsent(LokiClient.CONFIG.menus.skin == MenusConfig.Skin.SAGA ? "saga/" + name : name, HudLayouts::readBuiltIn);
 		Path file = userDir().resolve(name + ".json");
 		try (Reader r = Files.newBufferedReader(file)) {
 			Map<String, Pos> map = GSON.fromJson(r, POSITIONS);
@@ -110,8 +111,10 @@ public final class HudLayouts {
 	}
 
 	private static Map<String, Pos> readBuiltIn(String name) {
-		try (InputStream in = HudLayouts.class.getResourceAsStream("/assets/loki/hud_presets/" + name + ".json")) {
-			if (in == null) return Map.of();
+		var resource = net.minecraft.client.Minecraft.getInstance().getResourceManager()
+				.getResource(net.minecraft.resources.Identifier.fromNamespaceAndPath("loki", "hud_presets/" + name + ".json"));
+		try (InputStream in = resource.isPresent() ? resource.get().open() : HudLayouts.class.getResourceAsStream("/assets/loki/hud_presets/" + name + ".json")) {
+			if (in == null) return name.startsWith("saga/") ? readBuiltIn(name.substring(5)) : Map.of();
 			Map<String, Pos> map = GSON.fromJson(new InputStreamReader(in, StandardCharsets.UTF_8), POSITIONS);
 			return map != null ? map : Map.of();
 		} catch (IOException e) {
@@ -134,7 +137,9 @@ public final class HudLayouts {
 		boolean outdated = hud.layoutVersion < LAYOUT_VERSION;
 		boolean adaptive = hud.preset.equals("default") || hud.preset.equals("compact");
 		String want = fitting(screenWidth);
-		if (!outdated && (!adaptive || hud.preset.equals(want) || !preset(hud.preset).entrySet().containsAll(hud.layout.positions.entrySet()))) return;
+		boolean saga = LokiClient.CONFIG.menus.skin == MenusConfig.Skin.SAGA, current = preset(hud.preset).entrySet().containsAll(hud.layout.positions.entrySet());
+		boolean otherSkin = !current && isBuiltIn(hud.preset) && builtIn.computeIfAbsent(saga ? hud.preset : "saga/" + hud.preset, HudLayouts::readBuiltIn).entrySet().containsAll(hud.layout.positions.entrySet());
+		if (!outdated && !otherSkin && (!adaptive || hud.preset.equals(want) || !current)) return;
 		apply(adaptive || !isBuiltIn(hud.preset) ? want : hud.preset);
 		hud.layoutVersion = LAYOUT_VERSION;
 		LokiClient.CONFIG.save();
@@ -142,6 +147,8 @@ public final class HudLayouts {
 
 	public static void apply(String name) {
 		var hud = LokiClient.CONFIG.hud;
+		builtIn.remove(name);
+		builtIn.remove("saga/" + name);
 		hud.layout.positions.clear();
 		hud.layout.positions.putAll(preset(name));
 		hud.preset = name;

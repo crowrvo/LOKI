@@ -11,7 +11,6 @@
   "PARTY": {"anchor": "LEFT", "x": 4, "y": -20},
   "SLAYER": {"anchor": "RIGHT", "x": 4, "y": 70},
   "GARDEN": {"anchor": "RIGHT", "x": 4, "y": -70},
-  "MINING": {"anchor": "RIGHT", "x": 4, "y": -70},
   "RIFT": {"anchor": "RIGHT", "x": 4, "y": -70},
   "DIALOGUE": {"anchor": "BOTTOM", "x": 0, "y": 105},
   "SKILL_XP": {"anchor": "TOP", "x": 0, "y": 60},

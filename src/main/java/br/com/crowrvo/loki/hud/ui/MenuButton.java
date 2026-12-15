@@ -10,7 +10,7 @@ public enum MenuButton {
 	CHARACTER(InputConstants.KEY_C, InfoHud.Panel.CHARACTER),
 	JOURNAL(InputConstants.KEY_J, InfoHud.Panel.JOURNAL),
 	SOCIAL(InputConstants.KEY_O, InfoHud.Panel.SOCIAL),
-	SKYBLOCK_MENU(InputConstants.KEY_N, "sbmenu"),
+	SKYBLOCK_MENU(InputConstants.UNKNOWN.getValue(), "sbmenu"),
 	HEART(InputConstants.KEY_K,
 			new Variant("heart_of_the_mountain", "hotm", Islands.MINING),
 			new Variant("heart_of_the_forest", "hotf", Islands.FORAGING)),

@@ -1,9 +1,11 @@
 package br.com.crowrvo.loki.hud.ui;
 
 import br.com.crowrvo.loki.LokiClient;
+import br.com.crowrvo.loki.chat.tabs.infra.TabManager;
 import br.com.crowrvo.loki.dev.infra.DataLog;
 import br.com.crowrvo.loki.hud.HudConfig;
 import br.com.crowrvo.loki.hud.domain.AbilityCost;
+import br.com.crowrvo.loki.hud.domain.AbilityNotices;
 import br.com.crowrvo.loki.hud.domain.ActionBarStats;
 import br.com.crowrvo.loki.hud.domain.RiftClock;
 import br.com.crowrvo.loki.hud.domain.ActionBarStats.Stat;
@@ -12,10 +14,12 @@ import br.com.crowrvo.loki.hud.domain.StatusEstimate;
 import br.com.crowrvo.loki.hud.infra.HudLayouts;
 import br.com.crowrvo.loki.hud.mixin.HudAccessor;
 import br.com.crowrvo.loki.shared.skyblock.domain.Sidebar;
+import br.com.crowrvo.loki.shared.skyblock.domain.TabWidgets;
 import br.com.crowrvo.loki.shared.skyblock.domain.Islands;
 import br.com.crowrvo.loki.shared.skyblock.infra.WorldInfo;
 import br.com.crowrvo.loki.shared.text.RawText;
 import br.com.crowrvo.loki.shared.ui.Theme;
+import br.com.crowrvo.loki.shared.ui.Toasts;
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
 import net.fabricmc.fabric.api.event.Event;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
@@ -32,6 +36,7 @@ import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.InteractionHand;
@@ -61,8 +66,10 @@ public final class StatusHud {
 		ClientReceiveMessageEvents.MODIFY_GAME.addPhaseOrdering(early, Event.DEFAULT_PHASE);
 		ClientReceiveMessageEvents.MODIFY_GAME.register(early, (message, overlay) -> {
 			DataLog.game(message, overlay);
+			abilityFailed(message, overlay);
 			return overlay ? onActionBar(message) : message;
 		});
+		TabManager.quietInAll(text -> alerts() && AbilityNotices.failed(text));
 		HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, Identifier.fromNamespaceAndPath("loki", "status"),
 				g -> render(g));
 		UseItemCallback.EVENT.register((player, level, hand) -> {
@@ -76,6 +83,7 @@ public final class StatusHud {
 		hideWhen(VanillaHudElements.FOOD_BAR, c -> c.mana);
 		hideWhen(VanillaHudElements.ARMOR_BAR, c -> c.defense);
 		hideWhen(VanillaHudElements.AIR_BAR, c -> c.air);
+		hideWhen(VanillaHudElements.MOUNT_HEALTH, c -> c.health);
 		hideWhen(VanillaHudElements.EXPERIENCE_LEVEL, c -> c.experience);
 		hideWhen(VanillaHudElements.INFO_BAR, c -> c.experience && !Minecraft.getInstance().player.isPassenger());
 		hideWhen(VanillaHudElements.HELD_ITEM_TOOLTIP, c -> c.heldItem);
@@ -103,6 +111,7 @@ public final class StatusHud {
 	private static Component onActionBar(Component message) {
 		String legacy = RawText.toLegacy(message);
 		RIFT.read(legacy, System.currentTimeMillis());
+		announcePlace(ChatFormatting.stripFormatting(legacy));
 		ActionBarStats parsed = ActionBarStats.parse(ChatFormatting.stripFormatting(legacy));
 		if (parsed == null) return message;
 		statsAt = System.currentTimeMillis();
@@ -118,7 +127,25 @@ public final class StatusHud {
 		if (c.drillFuel) shown.add(Stat.FUEL);
 		if (c.water) shown.add(Stat.WATER);
 		if (c.riftTime && rift()) shown.add(Stat.RIFT_TIME);
+		if (c.areaToast) shown.add(Stat.PLACE);
 		return RawText.fromLegacy(ActionBarStats.clean(legacy, shown), '§');
+	}
+
+	private static String lastPlace;
+	private static long placeAt;
+
+	private static void announcePlace(String plain) {
+		String place = ActionBarStats.place(plain);
+		HudConfig c = LokiClient.CONFIG.hud;
+		if (place == null || !c.enabled || !c.areaToast) return;
+		long now = System.currentTimeMillis();
+		if (!place.equals(lastPlace) || now - placeAt > PLACE_REPEAT_MS) {
+			String area = WorldInfo.area();
+			String island = area == null || area.isEmpty() || area.equalsIgnoreCase(place) ? "" : "  \u00a78-  \u00a76" + area;
+			Toasts.show("\u00a77Entering \u00a7e" + place + island, new ItemStack(Items.FILLED_MAP), Toasts.Sound.NONE);
+		}
+		lastPlace = place;
+		placeAt = now;
 	}
 
 	private static boolean onSkyBlock() {
@@ -133,7 +160,7 @@ public final class StatusHud {
 			DEFENSE_W = 44, HEALTH_W = 2 * DRAWER_W + 2 * CHAIN_W + DEFENSE_W, MANA_W = 2 * DRAWER_W + 2 * CHAIN_W,
 			BAR_FROM_KNOT = 26, MANA_X = 12, DRAWER_BAR_W = DRAWER_W - BAR_FROM_KNOT - 13,
 			GAUGE_ROW = 10, GAUGE_TEXT_W = 34, GAUGES_W = 11 + BAR_W + 3 + GAUGE_TEXT_W,
-			GAUGES_H = 2 * GAUGE_ROW - 1, TEMP_H = Theme.THERMO_H + 10;
+			GAUGES_H = 2 * GAUGE_ROW - 1, TEMP_H = Theme.THERMO_H + 10, SAGA_W = 120, SAGA_ROW = 24, SAGA_H = SAGA_ROW + 15, BADGE_W = 90, BADGE_H = 9;
 
 	private record Gauge(String glyph, float fraction, int fill, String text, int color) {}
 
@@ -201,27 +228,49 @@ public final class StatusHud {
 		int sw = g.guiWidth(), sh = g.guiHeight();
 		stats = ESTIMATE.current(System.currentTimeMillis());
 		boolean sky = stats != null && onSkyBlock();
-		if (c.health || c.defense) {
+		if (Theme.saga()) {
+			if (c.health) {
+				int[] box = HudPiece.begin(g, HudElement.HEALTH, SAGA_W, SAGA_H);
+				drawHealth(g, font, c, p, sky, box[0], box[1] + SAGA_ROW, SAGA_W + 12);
+				if (c.vitality && sky && stats.hasVitality()) drawVitality(g, font, c, box[0], box[1] + 4, SAGA_W + 12);
+				HudPiece.end(g);
+			} else HudLayouts.forget(HudElement.HEALTH);
+			if (c.defense) {
+				int[] box = HudPiece.begin(g, HudElement.DEFENSE, BADGE_W, BADGE_H);
+				drawDefenseBadge(g, font, c, p, sky, box[0], box[1]);
+				HudPiece.end(g);
+			} else HudLayouts.forget(HudElement.DEFENSE);
+		} else if (c.health || c.defense) {
+			HudLayouts.forget(HudElement.DEFENSE);
 			int[] box = HudPiece.begin(g, HudElement.HEALTH, HEALTH_W, DRAWER_H);
 			int vitality = box[0], link = vitality + DRAWER_W, health = link + 2 * CHAIN_W + DEFENSE_W, y = box[1];
 			Theme.chain(g, link, y + (DRAWER_H - Theme.CHAIN_H) / 2, 2 * CHAIN_W + DEFENSE_W);
 			Theme.barWing(g, vitality, y, DRAWER_W, true);
 			Theme.barWing(g, health, y, DRAWER_W, true);
 			if (c.defense) drawDefense(g, font, c, p, sky, link, y, 2 * CHAIN_W + DEFENSE_W);
-			if (c.health) drawHealth(g, font, c, p, sky, health + BAR_FROM_KNOT, y + DRAWER_BAR_Y);
-			if (c.health && c.vitality && sky && stats.hasVitality()) drawVitality(g, font, c, vitality + BAR_FROM_KNOT, y + DRAWER_BAR_Y);			HudPiece.end(g);
+			if (c.health) drawHealth(g, font, c, p, sky, health + BAR_FROM_KNOT, y + DRAWER_BAR_Y, DRAWER_BAR_W);
+			if (c.health && c.vitality && sky && stats.hasVitality()) drawVitality(g, font, c, vitality + BAR_FROM_KNOT, y + DRAWER_BAR_Y, DRAWER_BAR_W);
+			HudPiece.end(g);
 		} else HudLayouts.forget(HudElement.HEALTH);
-		if (c.mana) {
+		if (c.mana && Theme.saga()) {
+			int[] box = HudPiece.begin(g, HudElement.MANA, SAGA_W, SAGA_H);
+			boolean drill = c.drillFuel && sky && stats.hasFuel(), water = c.water && sky && stats.hasWater();
+			drawMana(g, font, c, p, sky, box[0] - 12, box[1] + SAGA_ROW, SAGA_W + 12);
+			if (drill) drawTank(g, font, c, p, box[0] - 12, box[1] + 4, stats.fuel(), stats.maxFuel(), Theme.FUEL_FILL, "fuel_small", SAGA_W + 12);
+			else if (water) drawTank(g, font, c, p, box[0] - 12, box[1] + 4, stats.water(), stats.maxWater(), Theme.WATER_FILL, "water_small", SAGA_W + 12);
+			else fuelAt = 0;
+			HudPiece.end(g);
+		} else if (c.mana) {
 			int[] box = HudPiece.begin(g, HudElement.MANA, MANA_W, DRAWER_H);
 			int link = box[0] + DRAWER_W, tank = link + 2 * CHAIN_W, y = box[1];
 			boolean drill = c.drillFuel && sky && stats.hasFuel(), water = c.water && sky && stats.hasWater();
 			if (drill || water) Theme.chain(g, link, y + (DRAWER_H - Theme.CHAIN_H) / 2, 2 * CHAIN_W);
 			Theme.barWing(g, box[0], y, DRAWER_W, false);
-			drawMana(g, font, c, p, sky, box[0] + MANA_X, y + DRAWER_BAR_Y);
+			drawMana(g, font, c, p, sky, box[0] + MANA_X, y + DRAWER_BAR_Y, DRAWER_BAR_W);
 			if (drill || water) {
 				Theme.barWing(g, tank, y, DRAWER_W, false);
-				if (drill) drawTank(g, font, c, p, tank + MANA_X, y + DRAWER_BAR_Y, stats.fuel(), stats.maxFuel(), Theme.FUEL_FILL, "fuel_small");
-				else drawTank(g, font, c, p, tank + MANA_X, y + DRAWER_BAR_Y, stats.water(), stats.maxWater(), Theme.WATER_FILL, "water_small");
+				if (drill) drawTank(g, font, c, p, tank + MANA_X, y + DRAWER_BAR_Y, stats.fuel(), stats.maxFuel(), Theme.FUEL_FILL, "fuel_small", DRAWER_BAR_W);
+				else drawTank(g, font, c, p, tank + MANA_X, y + DRAWER_BAR_Y, stats.water(), stats.maxWater(), Theme.WATER_FILL, "water_small", DRAWER_BAR_W);
 			} else fuelAt = 0;
 			HudPiece.end(g);
 		} else HudLayouts.forget(HudElement.MANA);
@@ -243,25 +292,69 @@ public final class StatusHud {
 		int[] xp = HudPiece.begin(g, HudElement.EXPERIENCE, 182, Theme.SOCKET);
 		if (c.experience && !p.isPassenger()) drawExperience(g, font, p, xp[0], xp[1]);
 		HudPiece.end(g);
-		if (c.heldItem) drawHeldItem(g, font, xp[0] + Math.round(91 * HudLayouts.scale(HudElement.EXPERIENCE)), xp[1] - 2);
+		int bottom = xp[1] - 2, mid = xp[0] + Math.round(91 * HudLayouts.scale(HudElement.EXPERIENCE));
+		if (Theme.saga()) {
+			mid = cx;
+			if (c.health) bottom = Math.min(bottom, HudLayouts.box(HudElement.HEALTH, sw, sh)[1] - 2);
+			if (c.mana) bottom = Math.min(bottom, HudLayouts.box(HudElement.MANA, sw, sh)[1] - 2);
+		}
+		if (c.heldItem) bottom = drawHeldItem(g, font, mid, bottom);
+		drawAlerts(g, font, mid, bottom);
 		if (c.hotbar) Theme.hotbarGem(g, cx - 91 + MenuBar.hotbarShift() + p.getInventory().getSelectedSlot() * 20, h - 22);
 	}
 
+	private static final long PLACE_REPEAT_MS = 60_000;
 	private static final int HELD_PAD_X = 16, HELD_H = 20;
 
-	private static void drawHeldItem(GuiGraphicsExtractor g, Font font, int cx, int bottom) {
+	private static int drawHeldItem(GuiGraphicsExtractor g, Font font, int cx, int bottom) {
 		HudAccessor hud = (HudAccessor) Minecraft.getInstance().gui.hud;
 		ItemStack stack = hud.loki$lastToolHighlight();
 		int timer = hud.loki$toolHighlightTimer();
-		if (timer <= 0 || stack.isEmpty()) return;
+		if (timer <= 0 || stack.isEmpty()) return bottom;
 		float alpha = Math.min(1f, timer / 10f);
 		Component name = Theme.title(Component.empty().append(stack.getHoverName()).withStyle(stack.getRarity().color()));
 		int w = font.width(name) + 2 * HELD_PAD_X, h = HELD_H, y = bottom - h;
 		Theme.nameplate(g, cx - w / 2, y, w, h, alpha);
 		g.text(font, name, cx - font.width(name) / 2, y + (h - 8) / 2, ARGB.white(alpha), true);
+		return y - 2;
 	}
 
-	private static void drawHealth(GuiGraphicsExtractor g, Font font, HudConfig c, Player p, boolean sky, int x, int y) {
+	private record Alert(String text, String key, long at) {}
+
+	private static final List<Alert> ALERTS = new ArrayList<>();
+	private static final long ALERT_MS = 2500, ALERT_FADE_MS = 400;
+	private static final int ALERT_COLOR = 0xFFFF5555, MAX_ALERTS = 3;
+
+	private static boolean alerts() {
+		HudConfig c = LokiClient.CONFIG.hud;
+		return c.enabled && c.abilityAlerts;
+	}
+
+	private static void abilityFailed(Component message, boolean overlay) {
+		String plain = ChatFormatting.stripFormatting(message.getString());
+		if (!(overlay ? AbilityNotices.failedIn(plain) : AbilityNotices.failed(plain))) return;
+		long now = System.currentTimeMillis();
+		ESTIMATE.reject(now);
+		if (overlay || !alerts()) return;
+		String key = AbilityNotices.key(plain);
+		ALERTS.removeIf(a -> a.key.equals(key));
+		ALERTS.add(new Alert(plain.strip(), key, now));
+		if (ALERTS.size() > MAX_ALERTS) ALERTS.removeFirst();
+	}
+
+	private static void drawAlerts(GuiGraphicsExtractor g, Font font, int cx, int bottom) {
+		long now = System.currentTimeMillis();
+		ALERTS.removeIf(a -> now - a.at > ALERT_MS);
+		int y = bottom;
+		for (int i = ALERTS.size() - 1; i >= 0; i--) {
+			Alert a = ALERTS.get(i);
+			float alpha = Math.clamp((ALERT_MS - (now - a.at)) / (float) ALERT_FADE_MS, 0.05f, 1f);
+			y -= font.lineHeight + 2;
+			Theme.outlined(g, font, a.text, cx - font.width(a.text) / 2, y, ARGB.color(Math.round(alpha * 255), ALERT_COLOR));
+		}
+	}
+
+	private static void drawHealth(GuiGraphicsExtractor g, Font font, HudConfig c, Player p, boolean sky, int x, int y, int w) {
 		float cur, max, extra;
 		if (sky && stats.hasHealth() && !rift()) {
 			max = stats.maxHealth();
@@ -273,38 +366,38 @@ public final class StatusHud {
 			extra = p.getAbsorptionAmount();
 		}
 		shownHealth = ease(shownHealth, max > 0 ? cur / max : 0);
-		Theme.hudBar(g, x, y, DRAWER_BAR_W, shownHealth, Theme.HEALTH_FILL, max > 0 ? Math.min(1, extra / max) : 0, Theme.GOLD_FILL, Theme.hudMotion());
+		Theme.hudBar(g, x, y, w, shownHealth, Theme.HEALTH_FILL, max > 0 ? Math.min(1, extra / max) : 0, Theme.GOLD_FILL, Theme.hudMotion());
 		medallion(g, c, "health", x - 6, y - 4, Theme.HEALTH_FILL);
-		if (c.numbers) label(g, font, x + 15, x + DRAWER_BAR_W - 12, y, num(cur + extra) + "/" + num(max), extra > 0 ? Theme.GOLD : Theme.WHITE);
+		if (c.numbers) label(g, font, x + 15, x + w - 12, y, num(cur + extra) + "/" + num(max), extra > 0 ? Theme.GOLD : Theme.WHITE);
 	}
 
-	private static void drawVitality(GuiGraphicsExtractor g, Font font, HudConfig c, int x, int y) {
+	private static void drawVitality(GuiGraphicsExtractor g, Font font, HudConfig c, int x, int y, int w) {
 		float max = stats.maxVitality();
 		shownVitality = ease(shownVitality, max > 0 ? stats.vitality() / max : 0);
-		Theme.hudBar(g, x, y, DRAWER_BAR_W, shownVitality, Theme.VITALITY_FILL, 0, 0, Theme.hudMotion());
+		Theme.hudBar(g, x, y, w, shownVitality, Theme.VITALITY_FILL, 0, 0, Theme.hudMotion());
 		medallion(g, c, "vitality", x - 6, y - 4, Theme.VITALITY_FILL);
-		if (c.numbers) label(g, font, x + 15, x + DRAWER_BAR_W - 12, y, num(stats.vitality()) + "/" + num(max), Theme.WHITE);
+		if (c.numbers) label(g, font, x + 15, x + w - 12, y, num(stats.vitality()) + "/" + num(max), Theme.WHITE);
 	}
 
-	private static void drawMana(GuiGraphicsExtractor g, Font font, HudConfig c, Player p, boolean sky, int x, int y) {
-		int iconX = x + DRAWER_BAR_W - Theme.ICON + 6;
+	private static void drawMana(GuiGraphicsExtractor g, Font font, HudConfig c, Player p, boolean sky, int x, int y, int w) {
+		int iconX = x + w - Theme.ICON + 6;
 		if (sky && stats.hasMana()) {
 			float max = stats.maxMana(), total = stats.mana() + stats.overflowMana(), scale = Math.max(max, total);
 			shownMana = ease(shownMana, scale > 0 ? total / scale : 0);
 			float manaPart = total > 0 ? shownMana * stats.mana() / total : 0;
-			Theme.hudBarSplit(g, x, y, DRAWER_BAR_W, manaPart, Theme.MANA_FILL, shownMana - manaPart, Theme.OVERFLOW_FILL, Theme.hudMotion());
+			Theme.hudBarSplit(g, x, y, w, manaPart, Theme.MANA_FILL, shownMana - manaPart, Theme.OVERFLOW_FILL, Theme.hudMotion());
 			medallion(g, c, "mana", iconX, y - 4, Theme.MANA_FILL);
 			if (c.numbers) {
 				label(g, font, x + 12, iconX, y, num(total) + "/" + num(max), stats.overflowMana() > 0 ? Theme.AQUA : Theme.WHITE);
 			}
 		} else if (sky) {
-			Theme.hudBar(g, x, y, DRAWER_BAR_W, 0, Theme.MANA_FILL, 0, 0, false);
+			Theme.hudBar(g, x, y, w, 0, Theme.MANA_FILL, 0, 0, false);
 			medallion(g, c, "mana", iconX, y - 4, Theme.MANA_FILL);
 			if (c.numbers) label(g, font, x + 12, iconX, y, "?", Theme.GRAY);
 		} else {
 			int food = p.getFoodData().getFoodLevel();
 			shownMana = ease(shownMana, food / 20f);
-			Theme.hudBar(g, x, y, DRAWER_BAR_W, shownMana, Theme.FOOD_FILL, 0, 0, false);
+			Theme.hudBar(g, x, y, w, shownMana, Theme.FOOD_FILL, 0, 0, false);
 			medallion(g, c, "food", iconX, y - 4, Theme.FOOD_FILL);
 			if (c.numbers) label(g, font, x + 12, iconX, y, food + "/20", Theme.WHITE);
 		}
@@ -314,13 +407,16 @@ public final class StatusHud {
 	private static double lastVx, lastVz;
 	private static long fuelAt;
 
-	private static void drawTank(GuiGraphicsExtractor g, Font font, HudConfig c, Player p, int x, int y, int amount, int max, int fill, String glyph) {
+	private static void drawTank(GuiGraphicsExtractor g, Font font, HudConfig c, Player p, int x, int y, int amount, int max, int fill, String glyph, int w) {
 		slosh(p, max > 0 ? Math.min(1, amount / (float) max) : 0);
-		Theme.fuelBar(g, x, y, DRAWER_BAR_W, fuelLevel, fuelTilt, fill, Theme.hudMotion());
-		int iconX = x + DRAWER_BAR_W - Theme.ICON + 6;
-		Theme.socket(g, iconX, y - 4);
-		Theme.glyph(g, glyph, iconX + 7, y + 2, 9);
-		if (c.runeGlow) Theme.runeGlow(g, iconX + Theme.ICON / 2, y - 4 + Theme.ICON / 2, fill);
+		Theme.fuelBar(g, x, y, w, fuelLevel, fuelTilt, fill, Theme.hudMotion());
+		int iconX = x + w - Theme.ICON + 6;
+		if (Theme.saga()) medallion(g, c, glyph.replace("_small", ""), iconX, y - 4, fill);
+		else {
+			Theme.socket(g, iconX, y - 4);
+			Theme.glyph(g, glyph, iconX + 7, y + 2, 9);
+			if (c.runeGlow) Theme.runeGlow(g, iconX + Theme.ICON / 2, y - 4 + Theme.ICON / 2, fill);
+		}
 		if (c.numbers) label(g, font, x + 12, iconX, y, num(amount) + "/" + num(max), Theme.WHITE);
 	}
 
@@ -361,7 +457,33 @@ public final class StatusHud {
 		medallion(g, c, "defense", mx, sy, Theme.GREEN);
 	}
 
+	private static void drawDefenseBadge(GuiGraphicsExtractor g, Font font, HudConfig c, Player p, boolean sky, int x, int y) {
+		int value = sky && rift() ? ActionBarStats.NONE : sky ? (stats.hasDefense() ? stats.defense() : ActionBarStats.NONE) : p.getArmorValue();
+		if (value > 0) {
+			String text = num(value);
+			Theme.glyph(g, "shield_small", x + 1, y, 7, 8);
+			Theme.outlined(g, font, text, x + 11, y + 1, Theme.GREEN);
+			x += 11 + font.width(text) + 8;
+		}
+		String speed = sky ? TabWidgets.field(WorldInfo.tab(), null, "Speed") : null;
+		if (speed == null || speed.isEmpty()) return;
+		Theme.glyph(g, "speed_small", x, y, 9);
+		Theme.outlined(g, font, speed, x + 11, y + 1, Theme.WHITE);
+	}
+
+	private static float shownXp = -1;
+	private static int shownLevel = -1;
+
 	private static void drawExperience(GuiGraphicsExtractor g, Font font, Player p, int x, int y) {
+		if (Theme.saga()) {
+			if (p.experienceLevel != shownLevel) shownXp = p.experienceProgress;
+			shownLevel = p.experienceLevel;
+			shownXp = Theme.hudMotion() ? ease(shownXp, p.experienceProgress) : p.experienceProgress;
+			Theme.hudBarThin(g, x, y + Theme.SOCKET - Theme.HUD_THIN_H - 1, 182, shownXp, Theme.XP_FILL, Theme.hudMotion());
+			String level = String.valueOf(p.experienceLevel);
+			Theme.outlined(g, font, level, x + 91 - font.width(level) / 2, y + 3, 0xFF80FF20);
+			return;
+		}
 		Theme.hudBarThin(g, x, y + (Theme.SOCKET - Theme.HUD_THIN_H) / 2, 182, p.experienceProgress, Theme.XP_FILL);
 		String level = String.valueOf(p.experienceLevel);
 		int textW = font.width(level) - 1, cx = x + 91;
@@ -374,13 +496,27 @@ public final class StatusHud {
 	}
 
 	private static void medallion(GuiGraphicsExtractor g, HudConfig c, String name, int x, int y, int glow) {
+		if (Theme.saga()) {
+			rune(g, name, x + Theme.ICON / 2, y + Theme.ICON / 2, glow);
+			return;
+		}
 		Theme.icon(g, name, x, y);
 		if (c.runeGlow) Theme.runeGlow(g, x + Theme.ICON / 2, y + Theme.ICON / 2, glow);
 	}
 
+	private static void rune(GuiGraphicsExtractor g, String name, int cx, int cy, int color) {
+		switch (name) {
+			case "health", "vitality", "mana", "fuel", "water" -> Theme.glyph(g, name + "_small", cx - 4, cy - 4, 9);
+			case "defense" -> Theme.glyph(g, "shield_small", cx - 3, cy - 4, 7, 8);
+			default -> Theme.outlined(g, Theme.font(), "\u25CF", cx - 3, cy - 4, color);
+		}
+	}
+
 	private static void label(GuiGraphicsExtractor g, Font font, int from, int to, int y, String text, int color) {
 		if (font.width(text) > to - from) text = text.replace(",", "");
-		g.text(font, text, from + (to - from - font.width(text)) / 2 + 1, y + 3, color, true);
+		int tx = from + (to - from - font.width(text)) / 2 + 1;
+		if (Theme.saga()) Theme.outlined(g, font, text, tx, y + 3, color);
+		else g.text(font, text, tx, y + 3, color, true);
 	}
 
 	private static float ease(float shown, float target) {

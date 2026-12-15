@@ -40,8 +40,10 @@ public final class InfoHud {
 
 	private static final Map<Panel, List<String>> WIDGETS = Map.of(
 			Panel.CHARACTER, List.of("Profile", "SB Level", "Bank", "Interest", "Stats", "Pet", "Skills", "Dungeons",
-					"Essence", "Fairy Souls", "Bestiary", "Collection", "Gems", "Slayer", "Museum"),
+					"Essence", "Fairy Souls", "Gems", "Slayer", "Museum"),
 			Panel.SOCIAL, List.of("Players", "Party", "Coop", "Guests", "Island", "Guild", "Friends"));
+
+	private static final List<String> HIDDEN = List.of("Bestiary", "Collection");
 
 	private static final int PAD = 7, LINE = 10, COLUMN_MAX = 170, COLUMN_GAP = 10, MARGIN = 4;
 	private static final Set<Panel> open = EnumSet.noneOf(Panel.class);
@@ -115,11 +117,11 @@ public final class InfoHud {
 	private static int characterFrame(GuiGraphicsExtractor g, Font font, Sidebar s) {
 		boolean bar = MenuBar.lift() > 0;
 		List<Component> lines = new ArrayList<>();
-		if (!bar && !s.location().isEmpty()) lines.add(Component.literal("⏣ " + s.location()).withStyle(ChatFormatting.AQUA));
+		if (!bar && !s.location().isEmpty()) lines.add(Component.literal(s.location()).withStyle(ChatFormatting.AQUA));
 		String when = bar ? "" : (s.date() + "  " + s.time()).strip();
 		if (!when.isEmpty()) lines.add(Component.literal(when).withStyle(ChatFormatting.GRAY));
 		s.currencies().forEach((label, value) -> {
-			if (bar && List.of("Purse", "Piggy", "Bits", "Gems", "Copper", "Sowdust", "Motes").contains(label)) return;
+			if (bar && List.of("Purse", "Piggy", "Bits", "Gems", "Brass", "Copper", "Sowdust", "Motes").contains(label)) return;
 			lines.add(Component.literal(label + " ").withStyle(ChatFormatting.GRAY).append(WorldInfo.text(value)));
 		});
 		if (lines.isEmpty()) return -1;
@@ -135,9 +137,12 @@ public final class InfoHud {
 		return at[1] + Math.round(h * HudLayouts.scale(HudElement.CHARACTER));
 	}
 
+	private static final String NO_QUESTS = "\u00a77No active quests \u00a78- \u00a7e/loki quest";
+
 	private static List<List<String>> questGroups() {
 		List<List<String>> out = new ArrayList<>(WorldInfo.sidebar().groups());
 		for (Supplier<List<List<String>>> s : quests) out.addAll(s.get());
+		if (out.isEmpty()) out.add(List.of(NO_QUESTS));
 		return out;
 	}
 
@@ -184,6 +189,7 @@ public final class InfoHud {
 			}
 		}
 		for (Section s : WorldInfo.tab()) {
+			if (HIDDEN.stream().anyMatch(h -> s.title().regionMatches(true, 0, h, 0, h.length()))) continue;
 			if (panelOf(s.title()) == panel) out.add(s);
 		}
 		if (panel == Panel.JOURNAL) out.addAll(WorldInfo.footer());

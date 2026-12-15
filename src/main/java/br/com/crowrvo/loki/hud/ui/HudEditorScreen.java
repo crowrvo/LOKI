@@ -129,6 +129,7 @@ public class HudEditorScreen extends Screen {
 		}
 		HudElement hover = dragging != null ? dragging : at(mouseX, mouseY);
 		for (HudElement e : HudElement.values()) {
+			if (e == HudElement.DEFENSE && !Theme.saga()) continue;
 			int[] b = HudLayouts.box(e, width, height);
 			g.fill(b[0], b[1], b[0] + b[2], b[1] + b[3], e == hover ? FILL_HOVER : FILL);
 			g.outline(b[0], b[1], b[2], b[3], OUTLINE);
@@ -160,6 +161,7 @@ public class HudEditorScreen extends Screen {
 	private HudElement at(double mx, double my) {
 		HudElement found = null;
 		for (HudElement e : HudElement.values()) {
+			if (e == HudElement.DEFENSE && !Theme.saga()) continue;
 			int[] b = HudLayouts.box(e, width, height);
 			if (inside(mx, my, b[0], b[1], b[2], b[3])) found = e;
 		}
