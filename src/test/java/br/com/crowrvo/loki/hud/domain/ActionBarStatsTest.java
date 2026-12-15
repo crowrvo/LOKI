@@ -100,4 +100,12 @@ class ActionBarStatsTest {
 	void notAStatLine() {
 		assertNull(ActionBarStats.parse("You are now in the Hub"));
 	}
+
+	@Test
+	void placeOnEnteringArea() {
+		String legacy = "\u00a763,296/2,921     \u00a7220,962/25k Drill Fuel     \u00a77\uE067 \u00a7eFarm";
+		assertEquals("Farm", ActionBarStats.place(legacy.replaceAll("\u00a7.", "")));
+		assertNull(ActionBarStats.place("3,296/2,921     20,962/25k Drill Fuel"));
+		assertEquals("\u00a763,296/2,921", ActionBarStats.clean(legacy, EnumSet.of(Stat.FUEL, Stat.PLACE)));
+	}
 }

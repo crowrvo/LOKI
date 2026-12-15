@@ -46,6 +46,9 @@ public class HudConfig {
 	@Option(name = "Held Item Name", desc = "Name of the item you switch to, on a Norse nameplate above the bars.")
 	public boolean heldItem = true;
 
+	@Option(name = "Ability Alerts", desc = "Ability cooldown and missing-mana messages leave the chat and show briefly above your resource bars. A failed ability also gives back the mana the bars took off ahead of time.")
+	public boolean abilityAlerts = true;
+
 	@Option(name = "Character Frame", desc = "Top-left plaque on SkyBlock: location, season date and time, purse and bits.")
 	public boolean infoFrame = true;
 
@@ -75,6 +78,9 @@ public class HudConfig {
 
 	@Option(name = "Clean Action Bar", desc = "Take health, defense and mana out of the action bar; anything else there still shows.")
 	public boolean cleanActionBar = true;
+
+	@Option(name = "Area Toast", desc = "When you walk into another place, its name leaves the action bar and shows as a toast at the top instead.")
+	public boolean areaToast = true;
 
 	@Option(name = "NPC Dialogue", desc = "When an NPC talks to you, the line also shows as an RPG dialogue box: the NPC's portrait (or face), name and words typed out. It never holds you: walking away from the NPC or opening a menu closes it. Move it with /loki hud.")
 	public boolean npcDialogue = true;

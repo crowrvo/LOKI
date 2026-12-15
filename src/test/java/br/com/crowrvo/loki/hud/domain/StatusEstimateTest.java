@@ -63,12 +63,32 @@ class StatusEstimateTest {
 	}
 
 	@Test
-	void unconfirmedPredictionIsGivenBack() {
+	void unconfirmedPredictionIsKept() {
 		var e = new StatusEstimate();
 		e.update(stats(500, 500, 0, 100), 0);
 		e.update(drill(N), 0);
 		e.spend(new AbilityCost(45, 0), 0);
-		assertEquals(500, e.current(2000).mana());
+		assertEquals(475, e.current(2000).mana());
+	}
+
+	@Test
+	void rejectedPredictionIsGivenBack() {
+		var e = new StatusEstimate();
+		e.update(stats(500, 500, 0, 100), 0);
+		e.update(drill(N), 0);
+		e.spend(new AbilityCost(45, 10), 0);
+		e.reject(400);
+		assertEquals(500, e.current(400).mana());
+		assertEquals(100, e.current(400).vitality());
+	}
+
+	@Test
+	void smallServerDifferenceKeepsTheGuess() {
+		var e = new StatusEstimate();
+		e.update(stats(500, 500, 0, 100), 0);
+		e.spend(new AbilityCost(45, 0), 0);
+		e.update(stats(462, 500, 0, 100), 0);
+		assertEquals(455, e.current(0).mana());
 	}
 
 	@Test
@@ -86,9 +106,9 @@ class StatusEstimateTest {
 		var e = new StatusEstimate();
 		e.update(stats(500, 500, 0, 100), 0);
 		e.spend(new AbilityCost(45, 20), 0);
-		e.update(stats(470, 500, 0, 90), 300);
+		e.update(stats(470, 500, 0, 60), 300);
 		assertEquals(470, e.current(300).mana());
-		assertEquals(90, e.current(300).vitality());
+		assertEquals(60, e.current(300).vitality());
 	}
 
 	@Test

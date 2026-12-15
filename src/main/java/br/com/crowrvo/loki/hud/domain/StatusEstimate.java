@@ -3,15 +3,18 @@ package br.com.crowrvo.loki.hud.domain;
 public final class StatusEstimate {
 	private static final double MANA_REGEN = 0.02, VITALITY_REGEN = 0.05;
 	private static final long CONFIRM_MS = 1500;
+	private static final int TOLERANCE = 10;
 
 	private ActionBarStats real;
 	private long manaAt, vitalityAt, predictedAt;
-	private int spentMana, spentVitality, predicted;
+	private int spentMana, spentVitality, predicted, predictedVitality;
 	private boolean costShown;
 
 	public void update(ActionBarStats bar, long now) {
-		ActionBarStats old = real;
+		ActionBarStats old = real, guess = current(now);
 		boolean mana = bar.hasMana() || old == null, vitality = bar.hasVitality() || old == null;
+		int manaValue = mana ? settle(bar.mana(), guess != null ? guess.mana() : ActionBarStats.NONE) : old.mana();
+		int vitalityValue = vitality ? settle(bar.vitality(), guess != null ? guess.vitality() : ActionBarStats.NONE) : old.vitality();
 		if (mana) {
 			manaAt = now;
 			spentMana = predicted = 0;
@@ -22,16 +25,20 @@ public final class StatusEstimate {
 		costShown = bar.manaCost() != ActionBarStats.NONE;
 		if (vitality) {
 			vitalityAt = now;
-			spentVitality = 0;
+			spentVitality = predictedVitality = 0;
 		}
 		real = new ActionBarStats(
 				pick(bar.health(), old != null ? old.health() : ActionBarStats.NONE),
 				pick(bar.maxHealth(), old != null ? old.maxHealth() : ActionBarStats.NONE),
 				pick(bar.defense(), old != null ? old.defense() : ActionBarStats.NONE),
-				mana ? bar.mana() : old.mana(), mana ? bar.maxMana() : old.maxMana(),
+				manaValue, mana ? bar.maxMana() : old.maxMana(),
 				mana ? bar.overflowMana() : old.overflowMana(),
-				vitality ? bar.vitality() : old.vitality(), vitality ? bar.maxVitality() : old.maxVitality(),
+				vitalityValue, vitality ? bar.maxVitality() : old.maxVitality(),
 				bar.pressure(), bar.fuel(), bar.maxFuel(), bar.water(), bar.maxWater(), bar.manaCost(), bar.rest());
+	}
+
+	private static int settle(int server, int guess) {
+		return server != ActionBarStats.NONE && guess != ActionBarStats.NONE && Math.abs(server - guess) <= TOLERANCE ? guess : server;
 	}
 
 	private static int pick(int now, int before) {
@@ -42,7 +49,15 @@ public final class StatusEstimate {
 		spentMana += cost.mana();
 		spentVitality += cost.vitality();
 		predicted += cost.mana();
+		predictedVitality += cost.vitality();
 		predictedAt = now;
+	}
+
+	public void reject(long now) {
+		if (now - predictedAt > CONFIRM_MS) return;
+		spentMana -= predicted;
+		spentVitality -= predictedVitality;
+		predicted = predictedVitality = 0;
 	}
 
 	public boolean known() {
@@ -55,10 +70,7 @@ public final class StatusEstimate {
 
 	public ActionBarStats current(long now) {
 		if (real == null) return null;
-		if (predicted > 0 && now - predictedAt > CONFIRM_MS) {
-			spentMana -= predicted;
-			predicted = 0;
-		}
+		if (now - predictedAt > CONFIRM_MS) predicted = predictedVitality = 0;
 		int mana = real.mana(), overflow = real.overflowMana(), vitality = real.vitality();
 		if (real.hasMana()) {
 			double secs = Math.max(0, (now - manaAt) / 1000.0);

@@ -17,7 +17,8 @@ public record ActionBarStats(int health, int maxHealth, int defense, int mana, i
 		PRESSURE("Pressure:?\\s*\\D?\\s*(\\d+)%"),
 		FUEL("([\\d,.]+[kKmM]?)/([\\d,.]+[kKmM]?) Drill Fuel"),
 		WATER("([\\d,.]+[kKmM]?)/([\\d,.]+[kKmM]?) Water"),
-		RIFT_TIME("(?:\\d+m)?\\d+s Left");
+		RIFT_TIME("(?:\\d+m)?\\d+s Left"),
+		PLACE("^[\\u23E3\\u0444\\uE000-\\uF8FF] \\S.*");
 
 		final Pattern pattern;
 
@@ -65,6 +66,13 @@ public record ActionBarStats(int health, int maxHealth, int defense, int mana, i
 
 	private static int second(int[] values) {
 		return values != null ? values[1] : NONE;
+	}
+
+	public static String place(String plain) {
+		for (String segment : SPACES.split(plain.trim())) {
+			if (Stat.PLACE.pattern.matcher(segment).matches()) return segment.substring(1).strip();
+		}
+		return null;
 	}
 
 	public static String clean(String legacy, Set<Stat> stats) {
