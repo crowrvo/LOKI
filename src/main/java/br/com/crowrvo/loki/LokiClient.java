@@ -43,7 +43,7 @@ import br.com.crowrvo.loki.slayer.infra.SlayerTracker;
 import br.com.crowrvo.loki.slayer.ui.SlayerHud;
 import br.com.crowrvo.loki.garden.ui.GardenHud;
 import br.com.crowrvo.loki.fishing.ui.SeaCreatureAlert;
-import br.com.crowrvo.loki.mining.ui.MiningHud;
+import br.com.crowrvo.loki.mining.ui.CommissionQuests;
 import br.com.crowrvo.loki.rift.ui.RiftHud;
 import br.com.crowrvo.loki.quests.ui.ChapterQuests;
 import br.com.crowrvo.loki.discovery.ui.AreaCinematic;
@@ -120,7 +120,7 @@ public class LokiClient implements ClientModInitializer {
 		SlayerHud.register();
 		GardenHud.register();
 		SeaCreatureAlert.register();
-		MiningHud.register();
+		CommissionQuests.register();
 		RiftHud.register();
 		ChapterQuests.register();
 		GoalQuests.register();
