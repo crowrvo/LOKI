@@ -41,7 +41,7 @@ class ArchitectureTest {
 
 	@Test
 	void spritesGoThroughTheme() throws IOException {
-		List<String> allowed = List.of("Theme.java", "HallArt.java", "HeartScreen.java", "HudHotbarMixin.java");
+		List<String> allowed = List.of("Theme.java", "VanillaSkin.java", "HallArt.java", "HeartScreen.java", "HudHotbarMixin.java");
 		List<String> out = new ArrayList<>();
 		try (Stream<Path> files = Files.walk(SRC)) {
 			for (Path file : files.filter(f -> f.toString().endsWith(".java")).toList()) {

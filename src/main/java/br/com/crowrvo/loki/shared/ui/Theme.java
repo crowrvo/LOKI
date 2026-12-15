@@ -120,18 +120,24 @@ public final class Theme {
 	public static final int VITALITY_FILL = 0xFFB0305A;
 
 	public static void hudBar(GuiGraphicsExtractor g, int x, int y, int w, float fraction, int fill, float overlay, int overlayFill, boolean liquid) {
-		blit(g, CLOTH, x + 12, y + 2, w - 23, 9);
-		blit(g, HUD_BAR, x, y, w, HUD_BAR_H);
+		if (!saga()) {
+			blit(g, CLOTH, x + 12, y + 2, w - 23, 9);
+			blit(g, HUD_BAR, x, y, w, HUD_BAR_H);
+		}
 		int ix = x + 12, iw = w - 24, fw = Math.round(iw * Math.clamp(fraction, 0, 1));
+		if (saga()) track(g, ix, y + 2, iw, 9);
 		if (liquid) liquidSegment(g, ix, y + 2, fw, iw, 9, fill);
 		else fillSegment(g, ix, y + 2, fw, 9, fill);
 		if (overlay > 0) fillSegment(g, ix, y + 2, Math.round(iw * Math.clamp(overlay, 0, 1)), 9, overlayFill);
 	}
 
 	public static void hudBarSplit(GuiGraphicsExtractor g, int x, int y, int w, float first, int firstFill, float second, int secondFill, boolean liquid) {
-		blit(g, CLOTH, x + 12, y + 2, w - 23, 9);
-		blit(g, HUD_BAR, x, y, w, HUD_BAR_H);
+		if (!saga()) {
+			blit(g, CLOTH, x + 12, y + 2, w - 23, 9);
+			blit(g, HUD_BAR, x, y, w, HUD_BAR_H);
+		}
 		int ix = x + 12, iw = w - 24;
+		if (saga()) track(g, ix, y + 2, iw, 9);
 		int w1 = Math.round(iw * Math.clamp(first, 0, 1));
 		int w2 = Math.round(iw * Math.clamp(second, 0, 1 - Math.clamp(first, 0, 1)));
 		if (liquid) {
@@ -144,9 +150,12 @@ public final class Theme {
 	}
 
 	public static void fuelBar(GuiGraphicsExtractor g, int x, int y, int w, float fraction, float tilt, int fill, boolean liquid) {
-		blit(g, CLOTH, x + 12, y + 2, w - 23, 9);
-		blit(g, HUD_BAR, x, y, w, HUD_BAR_H);
+		if (!saga()) {
+			blit(g, CLOTH, x + 12, y + 2, w - 23, 9);
+			blit(g, HUD_BAR, x, y, w, HUD_BAR_H);
+		}
 		int ix = x + 12, iw = w - 24, h = 9, top = y + 2;
+		if (saga()) track(g, ix, top, iw, h);
 		float level = iw * Math.clamp(fraction, 0, 1);
 		if (!liquid) {
 			fillSegment(g, ix, top, Math.round(level), h, fill);
@@ -179,11 +188,38 @@ public final class Theme {
 	}
 
 	public static void hudBarThin(GuiGraphicsExtractor g, int x, int y, int w, float fraction, int fill) {
-		blit(g, CLOTH, x + 7, y + 1, w - 15, 4);
-		blit(g, HUD_BAR_THIN, x, y, w, HUD_THIN_H);
-		fillSegment(g, x + 8, y + 1, Math.round((w - 17) * Math.clamp(fraction, 0, 1)), 4, fill);
+		hudBarThin(g, x, y, w, fraction, fill, false);
 	}
 
+	public static void hudBarThin(GuiGraphicsExtractor g, int x, int y, int w, float fraction, int fill, boolean liquid) {
+		if (!saga()) {
+			blit(g, CLOTH, x + 7, y + 1, w - 15, 4);
+			blit(g, HUD_BAR_THIN, x, y, w, HUD_THIN_H);
+		}
+		if (saga()) track(g, x + 8, y + 1, w - 17, 4);
+		int fw = Math.round((w - 17) * Math.clamp(fraction, 0, 1));
+		if (liquid) liquidSegment(g, x + 8, y + 1, fw, w - 17, 4, fill);
+		else fillSegment(g, x + 8, y + 1, fw, 4, fill);
+	}
+
+
+	private static void track(GuiGraphicsExtractor g, int x, int y, int w, int h) {
+		g.fill(x - 1, y - 1, x + w + 1, y + h + 1, 0xA0000000);
+		g.fill(x - 2, y - 2, x - 1, y + h + 2, 0xFF000000 | SagaSkin.GOLD);
+		g.fill(x + w + 1, y - 2, x + w + 2, y + h + 2, 0xFF000000 | SagaSkin.GOLD);
+	}
+
+	public static void outlined(GuiGraphicsExtractor g, Font font, String text, int x, int y, int color) {
+		int shadow = color & 0xFF000000;
+		for (int[] d : new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) g.text(font, text, x + d[0], y + d[1], shadow, false);
+		g.text(font, text, x, y, color, false);
+	}
+
+	public static final int STRIP_H = 12;
+
+	public static void strip(GuiGraphicsExtractor g, int x, int y, int w, int h) {
+		SagaSkin.band(g, x, y, w, h, 1f);
+	}
 
 	public static final int THERMO_W = 11, THERMO_H = 54;
 	private static final int THERMO_OUTLINE = 0xFF1A1008, THERMO_GOLD = 0xFFE0A82E;
@@ -204,18 +240,8 @@ public final class Theme {
 	public static final int BAR_HOUSING_W = 238, BAR_HOUSING_H = 51, BAR_WELL_X = 20, BAR_LIFT = 8, BAR_WING_H = 24;
 	public static final int BAR_TRAY_INNER = 15, BAR_TRAY_OUTER = 30;
 
-	public enum BarButton {
-		LARGE(38, 38), MEDIUM(25, 25), SMALL(20, 22);
-
-		public final int w, h;
-
-		BarButton(int w, int h) {
-			this.w = w;
-			this.h = h;
-		}
-	}
-
 	public static void barHousing(GuiGraphicsExtractor g, int x, int y, int w) {
+		if (saga()) return;
 		int cap = 50, mid = w - 2 * cap, full = BAR_HOUSING_W, h = BAR_HOUSING_H;
 		Identifier s = sprite("bar_housing");
 		if (plain()) {
@@ -228,6 +254,7 @@ public final class Theme {
 	}
 
 	public static void barWing(GuiGraphicsExtractor g, int x, int y, int w, boolean left) {
+		if (saga()) return;
 		blit(g, PLANKS, x + (left ? 29 : 15), y + 6, w - 44, 10);
 		blit(g, sprite(left ? "bar_wing_left" : "bar_wing_right"), x, y, w, BAR_WING_H);
 	}
@@ -236,10 +263,6 @@ public final class Theme {
 
 	public static void chain(GuiGraphicsExtractor g, int x, int y, int w) {
 		for (int i = 0; i < w; i += CHAIN_LINK) blit(g, sprite("chain_small"), x + i, y, CHAIN_LINK, CHAIN_H);
-	}
-
-	public static void barButton(GuiGraphicsExtractor g, BarButton size, int x, int y, boolean on) {
-		blit(g, sprite("bar_button_" + size.name().toLowerCase() + (on ? "_on" : "")), x, y, size.w, size.h);
 	}
 
 	private static final java.util.Map<String, Boolean> SPRITES = new java.util.HashMap<>();
@@ -265,6 +288,11 @@ public final class Theme {
 	}
 
 	public static void markedSlot(GuiGraphicsExtractor g, String marker, int x, int y) {
+		if (vanilla()) {
+			VanillaSkin.slot(g, x - 1, y - 1, SLOT, SLOT);
+			VanillaSkin.blit(g, VanillaSkin.mc("container/slot/" + marker), x, y, 16, 16, 1);
+			return;
+		}
 		blit(g, CLOTH, x + 2, y + 2, 12, 12);
 		blit(g, sprite("inv_" + marker), x - 1, y - 1, SLOT, SLOT);
 	}
@@ -304,12 +332,22 @@ public final class Theme {
 	}
 
 	public static void hotbar(GuiGraphicsExtractor g, int x, int y, int slots) {
+		if (vanilla() || saga()) {
+			int w = VanillaSkin.HOTBAR_W, h = VanillaSkin.HOTBAR_H, body = Math.min(slots, 9) * 20 + 1;
+			g.blitSprite(GuiPipeline.TEXTURED, VanillaSkin.HOTBAR, w, h, 0, 0, x, y, body, h);
+			g.blitSprite(GuiPipeline.TEXTURED, VanillaSkin.HOTBAR, w, h, w - 1, 0, x + body, y, 1, h);
+			return;
+		}
 		for (int i = 0; i < slots; i++) blit(g, sprite("hotbar_slot"), x - 1 + i * 20, y, 23, 22);
 		blit(g, sprite("hotbar_cap_left"), x - 8, y, 7, 22);
 		blit(g, sprite("hotbar_cap_right"), x + slots * 20 + 2, y, 7, 22);
 	}
 
 	public static void hotbarSelection(GuiGraphicsExtractor g, int x, int y) {
+		if (vanilla() || saga()) {
+			g.blitSprite(GuiPipeline.TEXTURED, VanillaSkin.HOTBAR_SELECTION, x, y, 24, 23);
+			return;
+		}
 		blit(g, sprite("hotbar_selected"), x + 1, y - 3, 22, 24);
 		g.fill(x + 4, y + 2, x + 20, y + 18, 0x38FFD24A);
 	}
@@ -338,11 +376,19 @@ public final class Theme {
 	}
 
 	public static boolean plain() {
-		return LokiClient.CONFIG.menus.skin == MenusConfig.Skin.PLAIN;
+		return LokiClient.CONFIG.menus.skin != MenusConfig.Skin.NORSE;
+	}
+
+	public static boolean saga() {
+		return LokiClient.CONFIG.menus.skin == MenusConfig.Skin.SAGA;
+	}
+
+	public static boolean vanilla() {
+		return LokiClient.CONFIG.menus.skin == MenusConfig.Skin.VANILLA;
 	}
 
 	private static boolean norse() {
-		return LokiClient.CONFIG.menus.norseFont && !plain();
+		return LokiClient.CONFIG.menus.norseFont && (saga() || !plain());
 	}
 
 	public static void box(GuiGraphicsExtractor g, int x, int y, int w, int h) {
@@ -350,7 +396,9 @@ public final class Theme {
 	}
 
 	public static void box(GuiGraphicsExtractor g, int x, int y, int w, int h, int edge) {
-		PlainSkin.box(g, x, y, w, h, PlainSkin.PANEL, edge != 0 ? edge : PlainSkin.PANEL_EDGE);
+		if (vanilla() && edge == 0) VanillaSkin.tooltip(g, x, y, w, h, 1);
+		else if (saga() && edge == 0) SagaSkin.band(g, x, y, w, h, 1);
+		else PlainSkin.box(g, x, y, w, h, PlainSkin.PANEL, edge != 0 ? edge : PlainSkin.PANEL_EDGE);
 	}
 
 	public static Font font() {
@@ -383,11 +431,13 @@ public final class Theme {
 	}
 
 	public static void socketWide(GuiGraphicsExtractor g, int x, int y, int w) {
+		if (saga()) return;
 		blit(g, CLOTH, x + 4, y + 4, w - 8, 14);
 		blit(g, HUD_SOCKET_WIDE, x, y, w, SOCKET);
 	}
 
 	public static void hotbarGem(GuiGraphicsExtractor g, int x, int y) {
+		if (saga()) return;
 		blit(g, sprite("hotbar_gem"), x, y - 3, 22, 7);
 	}
 
@@ -408,6 +458,7 @@ public final class Theme {
 	}
 
 	public static void socket(GuiGraphicsExtractor g, int x, int y) {
+		if (saga()) return;
 		blit(g, CLOTH, x + 4, y + 4, 14, 14);
 		blit(g, HUD_SOCKET, x, y, SOCKET, SOCKET);
 	}
@@ -512,7 +563,8 @@ public final class Theme {
 	}
 
 	private static void blit(GuiGraphicsExtractor g, Identifier sprite, int x, int y, int w, int h, float alpha) {
-		if (plain() && PlainSkin.draw(g, sprite.getPath(), x, y, w, h, alpha)) return;
+		String path = sprite.getPath();
+		if (vanilla() ? VanillaSkin.draw(g, path, x, y, w, h, alpha) : saga() ? SagaSkin.draw(g, path, x, y, w, h, alpha) : plain() && PlainSkin.draw(g, path, x, y, w, h, alpha)) return;
 		if (alpha >= 1) g.blitSprite(GuiPipeline.TEXTURED, sprite, x, y, w, h);
 		else g.blitSprite(GuiPipeline.TEXTURED, sprite, x, y, w, h, alpha);
 	}

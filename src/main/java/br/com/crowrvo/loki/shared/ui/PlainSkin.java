@@ -15,7 +15,6 @@ final class PlainSkin {
 	static Style style(String path) {
 		if (path.startsWith("hall/profile_card")) return path.endsWith("_icon") ? Style.SPRITE : Style.FILL;
 		if (path.startsWith("hall/banner")) return Style.FILL;
-		if (path.startsWith("bar_button_")) return path.endsWith("_on") ? Style.ON : Style.BUTTON;
 		return switch (path) {
 			case "planks" -> Style.BACKDROP;
 			case "panel", "hall/card", "notice_note", "bar_housing", "bar_wing_left", "bar_wing_right" -> Style.PANEL;

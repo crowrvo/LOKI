@@ -1,6 +1,7 @@
 package br.com.crowrvo.loki.shared.skyblock;
 
 import br.com.crowrvo.loki.shared.config.Option;
+import br.com.crowrvo.loki.shared.config.Retired;
 
 public class MenusConfig {
 	public enum SkyBlockMenu {FULL, MINIMAL, OFF}
@@ -34,14 +35,17 @@ public class MenusConfig {
 	@Option(name = "Sacks", desc = "The Sack of Sacks and every sack as a storeroom: sacks grouped by skill with what each holds, its worth and its most valuable items (learned when you open it); inside a sack, a tile per item with amount, capacity bar and worth, sorted by amount, value or name, empty ones hidden on demand. Click picks up, right-click a stack; Tab switches to the Hypixel menu.")
 	public boolean sacks = true;
 
-	public enum Skin {NORSE, PLAIN}
+	public enum Skin {
+		SAGA, PLAIN, VANILLA,
+		@Retired NORSE
+	}
 
-	@Option(name = "Skin", desc = "Norse: LOKI's art (wood, old gold, runes, painted scenes). Plain: every feature stays, drawn as flat boxes with the Minecraft font; icons stay, the Great Hall uses the Minimal board and the Heart tree drops its painted backdrop.")
-	public Skin skin = Skin.NORSE;
+	@Option(name = "Skin", desc = "Saga: drawn like LOKI's announcements: dark bands with old-gold lines, gems at the corners and rune-carved titles, no artwork needed. Plain: every feature stays, drawn as flat boxes with the Minecraft font; icons stay, the Great Hall uses the Minimal board and the Heart tree drops its painted backdrop. Vanilla: like Plain, but with Minecraft's own buttons, text fields, slots, hotbar and tooltip boxes.")
+	public Skin skin = Skin.SAGA;
 
 	@Option(name = "Norse Font", desc = "Rune-carved letters in everything LOKI draws: HUD, bottom bar, panels, menus, the Codex and this screen. Off: the Minecraft font. Item tooltips and the chat messages keep the Minecraft font.")
 	public boolean norseFont = true;
 
-	@Option(name = "Title Screen", desc = "The title screen becomes the Great Hall at night: fires burning, stars in the window, the LOKI emblem and carved buttons. Norse skin only.")
+	@Option(name = "Title Screen", desc = "The title screen becomes the Great Hall at night: fires burning, stars in the window, the LOKI emblem and carved buttons. Needs the Norse artwork, retired until the new art is ready.")
 	public boolean titleScreen = true;
 }

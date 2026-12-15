@@ -147,6 +147,8 @@ public class LokiConfig {
 			chat.remove("profileCommand");
 			chat.add("menu", menu);
 		}
+		JsonObject menus = json.has("menus") ? json.getAsJsonObject("menus") : null;
+		if (menus != null && menus.has("skin") && menus.get("skin").getAsString().equals("NORSE")) menus.remove("skin");
 		JsonObject images = json.has("bridge") && json.getAsJsonObject("bridge").has("images") ? json.getAsJsonObject("bridge").getAsJsonObject("images") : null;
 		if (images != null && images.has("urlTemplate") && images.get("urlTemplate").getAsString().equals("https://{sub}.uguu.se/{file}.png")) images.remove("urlTemplate");
 		return json;
