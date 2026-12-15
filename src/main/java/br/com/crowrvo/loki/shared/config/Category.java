@@ -11,4 +11,6 @@ public @interface Category {
 	String name();
 
 	String desc() default "";
+
+	String group() default "General";
 }

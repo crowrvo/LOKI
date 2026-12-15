@@ -46,79 +46,79 @@ import java.util.List;
 public class LokiConfig {
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
-	@Category(name = "Performance", desc = "How much LOKI animates: pick a preset or mix your own.")
+	@Category(name = "Performance", group = "General", desc = "How much LOKI animates: pick a preset or mix your own.")
 	public PerformanceConfig performance = new PerformanceConfig();
 
-	@Category(name = "Chat",desc = "Everything in the chat; each feature can be turned off.")
+	@Category(name = "Chat", group = "Interface", desc = "Everything in the chat; each feature can be turned off.")
 	public ChatConfig chat = new ChatConfig();
 
-	@Category(name = "HUD", desc = "Norse status bars; each one can be turned off.")
+	@Category(name = "HUD", group = "Interface", desc = "Norse status bars; each one can be turned off.")
 	public HudConfig hud = new HudConfig();
 
-	@Category(name = "Inventory", desc = "The Norse inventory and the Codex recipe browser.")
+	@Category(name = "Inventory", group = "Interface", desc = "The Norse inventory and the Codex recipe browser.")
 	public InventoryConfig inventory = new InventoryConfig();
 
-	@Category(name = "Nameplates", desc = "Plaques with level, name and health above SkyBlock mobs.")
+	@Category(name = "Nameplates", group = "Interface", desc = "Plaques with level, name and health above SkyBlock mobs.")
 	public NameplatesConfig nameplates = new NameplatesConfig();
 
-	@Category(name = "Combat", desc = "Target frame and damage numbers.")
+	@Category(name = "Combat", group = "Interface", desc = "Target frame and damage numbers.")
 	public CombatConfig combat = new CombatConfig();
 
-	@Category(name = "Party", desc = "MMO party frame.")
+	@Category(name = "Party", group = "Interface", desc = "MMO party frame.")
 	public PartyConfig party = new PartyConfig();
 
-	@Category(name = "Dungeons", desc = "A clean screen inside dungeons and the dungeon map.")
+	@Category(name = "Dungeons", group = "Islands", desc = "A clean screen inside dungeons and the dungeon map.")
 	public DungeonConfig dungeon = new DungeonConfig();
 
-	@Category(name = "Item lock", desc = "Lock items against dropping, selling and salvaging.")
+	@Category(name = "Item lock", group = "Tools", desc = "Lock items against dropping, selling and salvaging.")
 	public LockConfig lock = new LockConfig();
 
-	@Category(name = "Slayer", desc = "Slayer quest tracker.")
+	@Category(name = "Slayer", group = "Islands", desc = "Slayer quest tracker.")
 	public SlayerConfig slayer = new SlayerConfig();
 
-	@Category(name = "Garden", desc = "Pests, visitors and Jacob's Contest.")
+	@Category(name = "Garden", group = "Islands", desc = "Pests, visitors and Jacob's Contest.")
 	public GardenConfig garden = new GardenConfig();
 
-	@Category(name = "Fishing", desc = "Rare sea creature alerts.")
+	@Category(name = "Fishing", group = "Islands", desc = "Rare sea creature alerts.")
 	public FishingConfig fishing = new FishingConfig();
 
-	@Category(name = "Mining", desc = "Commissions and powder per hour.")
+	@Category(name = "Mining", group = "Islands", desc = "Commissions in the Quests tracker.")
 	public MiningConfig mining = new MiningConfig();
 
-	@Category(name = "Rift", desc = "Motes per hour, timecharms, effigies and the Rift Guide.")
+	@Category(name = "Rift", group = "Islands", desc = "Motes per hour, timecharms, effigies and the Rift Guide.")
 	public RiftConfig rift = new RiftConfig();
 
-	@Category(name = "Quests", desc = "Island chapters and other objectives in the Quests tracker.")
+	@Category(name = "Quests", group = "Progress", desc = "Island chapters and other objectives in the Quests tracker.")
 	public QuestsConfig quests = new QuestsConfig();
 
-	@Category(name = "Waypoints", desc = "Fairy souls and other markers in the world.")
+	@Category(name = "Waypoints", group = "Progress", desc = "Fairy souls and other markers in the world.")
 	public WaypointsConfig waypoints = new WaypointsConfig();
 
-	@Category(name = "Level Up", desc = "Skill and collection level ups.")
+	@Category(name = "Level Up", group = "Progress", desc = "Skill and collection level ups.")
 	public LevelUpConfig levelUp = new LevelUpConfig();
 
-	@Category(name = "Discovery", desc = "New areas you discover.")
+	@Category(name = "Discovery", group = "Progress", desc = "New areas you discover.")
 	public DiscoveryConfig discovery = new DiscoveryConfig();
 
-	@Category(name = "Sounds", desc = "Interface sounds and the volume of everything LOKI plays.")
+	@Category(name = "Sounds", group = "General", desc = "Interface sounds and the volume of everything LOKI plays.")
 	public SoundsConfig sounds = new SoundsConfig();
 
-	@Category(name = "Loot", desc = "Pop-ups for rare drops and catches.")
+	@Category(name = "Loot", group = "Progress", desc = "Pop-ups for rare drops and catches.")
 	public LootConfig loot = new LootConfig();
 
-	@Category(name = "Prices", desc = "Bazaar and Auction House prices for every SkyBlock item.")
+	@Category(name = "Prices", group = "General", desc = "Bazaar and Auction House prices for every SkyBlock item.")
 	public PricesConfig prices = new PricesConfig();
 
-	@Category(name = "Packs", desc = "Texture packs made for Catharsis, such as FurfSky Reborn.")
+	@Category(name = "Packs", group = "General", desc = "Texture packs made for Catharsis, such as FurfSky Reborn.")
 	public PacksConfig packs = new PacksConfig();
 
-	@Category(name = "Menus", desc = "Redesigned SkyBlock menus; each can be turned off.")
+	@Category(name = "Menus", group = "Interface", desc = "Redesigned SkyBlock menus; each can be turned off.")
 	public MenusConfig menus = new MenusConfig();
 
-	@Category(name = "Discord Bridge", desc = "Guild bridge bots and the images they relay.")
+	@Category(name = "Discord Bridge", group = "Tools", desc = "Guild bridge bots and the images they relay.")
 	public BridgeConfig bridge = new BridgeConfig();
 
-	@Category(name = "Developer", desc = "Tools for building LOKI itself.")
+	@Category(name = "Developer", group = "Tools", desc = "Tools for building LOKI itself.")
 	public DevConfig dev = new DevConfig();
 
 	public static LokiConfig load() {

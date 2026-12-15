@@ -3,6 +3,7 @@ package br.com.crowrvo.loki.shared.config.gui;
 import br.com.crowrvo.loki.shared.config.Option;
 import br.com.crowrvo.loki.shared.config.Range;
 import br.com.crowrvo.loki.shared.config.Regex;
+import br.com.crowrvo.loki.shared.config.Retired;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.ParameterizedType;
@@ -42,7 +43,7 @@ final class RowBuilder {
 			if (range == null) throw new IllegalStateException("@Range missing on " + f);
 			add(new Rows.Slider(opt.name(), opt.desc(), depth, ref, def, range, type == int.class), crumb, parent);
 		} else if (type.isEnum()) {
-			add(new Rows.Cycle(opt.name(), opt.desc(), depth, ref, def, type.getEnumConstants()), crumb, parent);
+			add(new Rows.Cycle(opt.name(), opt.desc(), depth, ref, def, offered(type)), crumb, parent);
 		} else if (List.class.isAssignableFrom(type)) {
 			Class<?> element = (Class<?>) ((ParameterizedType) f.getGenericType()).getActualTypeArguments()[0];
 			List<Object> list = (List<Object>) ref.get();
@@ -108,6 +109,16 @@ final class RowBuilder {
 		} catch (ReflectiveOperationException ignored) {
 		}
 		return "#" + (index + 1);
+	}
+
+	private static Object[] offered(Class<?> type) {
+		return java.util.Arrays.stream(type.getEnumConstants()).filter(c -> {
+			try {
+				return !type.getField(((Enum<?>) c).name()).isAnnotationPresent(Retired.class);
+			} catch (NoSuchFieldException e) {
+				return true;
+			}
+		}).toArray();
 	}
 
 	private static Object read(Field f, Object owner) {

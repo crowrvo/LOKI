@@ -17,9 +17,11 @@ import net.minecraft.util.Mth;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 
 public final class ConfigScreen extends Screen {
 	private static final int SIDEBAR_W = 108;
@@ -29,7 +31,11 @@ public final class ConfigScreen extends Screen {
 	private static final int CATEGORY_H = 18;
 	private static final int FRAME = 10;
 
-	private record Page(String name, String desc, Field field) {}
+	private record Page(String name, String desc, String group, Field field) {}
+
+	private record Entry(String group, int page) {}
+
+	private static final Set<String> openGroups = new HashSet<>();
 
 	private final Screen parent;
 	private final LokiConfig config;
@@ -40,7 +46,7 @@ public final class ConfigScreen extends Screen {
 
 	private int page;
 	private List<Row> rows = List.of();
-	private int scroll, contentHeight;
+	private int scroll, contentHeight, sideScroll, sideHeight;
 	private int x0, y0, x1, y1;
 
 	private EditBox search;
@@ -57,7 +63,7 @@ public final class ConfigScreen extends Screen {
 		this.config = LokiClient.CONFIG;
 		for (Field f : LokiConfig.class.getFields()) {
 			Category c = f.getAnnotation(Category.class);
-			if (c != null) pages.add(new Page(c.name(), c.desc(), f));
+			if (c != null) pages.add(new Page(c.name(), c.desc(), c.group(), f));
 		}
 	}
 
@@ -241,8 +247,25 @@ public final class ConfigScreen extends Screen {
 		return contentRight() - RESET_W - 2;
 	}
 
-	private boolean roomForTools() {
-		return sidebarButtonY(0) >= contentTop() + 1 + pages.size() * CATEGORY_H;
+	private int sideBottom() {
+		return sidebarButtonY(0) - 4;
+	}
+
+	private List<Entry> entries() {
+		if (openGroups.isEmpty()) openGroups.add(pages.get(page).group);
+		List<Entry> out = new ArrayList<>();
+		List<String> groups = new ArrayList<>();
+		for (Page p : pages) if (!groups.contains(p.group)) groups.add(p.group);
+		for (String group : groups) {
+			out.add(new Entry(group, -1));
+			if (!openGroups.contains(group)) continue;
+			for (int i = 0; i < pages.size(); i++) if (pages.get(i).group.equals(group)) out.add(new Entry(group, i));
+		}
+		return out;
+	}
+
+	private void clampSide() {
+		sideScroll = Math.clamp(sideScroll, 0, Math.max(0, sideHeight - (sideBottom() - contentTop())));
 	}
 
 	private int sidebarButtonY(int i) {
@@ -271,19 +294,45 @@ public final class ConfigScreen extends Screen {
 
 	private void drawSidebar(GuiGraphicsExtractor g, int mx, int my) {
 		Theme.inset(g, x0 + FRAME, contentTop() - 6, SIDEBAR_W, contentBottom() + 6 - (contentTop() - 6));
-		int y = contentTop() + 1;
-		for (int i = 0; i < pages.size(); i++) {
-			boolean current = i == page && !searching();
-			boolean hover = Row.inside(mx, my, x0 + FRAME + 6, y, SIDEBAR_W - 12, CATEGORY_H - 2);
-			Theme.button(g, x0 + FRAME + 6, y, SIDEBAR_W - 12, CATEGORY_H - 2, hover, current);
-			if (current) Theme.gem(g, x0 + FRAME + 11, y + 4, Theme.EMERALD);
-			g.text(font, Theme.title(Component.literal(pages.get(i).name)), x0 + FRAME + (current ? 22 : 12), y + 4, current ? Theme.YELLOW : Theme.WHITE, true);
+		List<Entry> entries = entries();
+		int top = contentTop() + 1, bottom = sideBottom(), bx = x0 + FRAME + 6, bw = SIDEBAR_W - 12;
+		sideHeight = entries.size() * CATEGORY_H;
+		clampSide();
+		boolean mouseIn = my >= top && my < bottom;
+		g.enableScissor(x0 + FRAME, top - 1, x0 + FRAME + SIDEBAR_W, bottom);
+		int y = top - sideScroll;
+		for (Entry e : entries) {
+			if (y + CATEGORY_H > top - CATEGORY_H && y < bottom) {
+				boolean hover = mouseIn && Row.inside(mx, my, bx, y, bw, CATEGORY_H - 2);
+				if (e.page < 0) {
+					boolean open = openGroups.contains(e.group);
+					boolean holds = !searching() && pages.get(page).group.equals(e.group);
+					if (hover) g.fill(bx, y, bx + bw, y + CATEGORY_H - 2, Theme.HIGHLIGHT);
+					g.text(font, open ? "▾" : "▸", bx + 2, y + 4, Theme.GOLD, true);
+					g.text(font, Theme.title(Component.literal(e.group)), bx + 12, y + 4, holds ? Theme.YELLOW : Theme.GOLD, true);
+					g.fill(bx + 12, y + CATEGORY_H - 3, bx + bw, y + CATEGORY_H - 2, 0x40C99A2E);
+				} else {
+					boolean current = e.page == page && !searching();
+					int ix = bx + 6, iw = bw - 6;
+					Theme.button(g, ix, y, iw, CATEGORY_H - 2, hover, current);
+					if (current) Theme.gem(g, ix + 5, y + 4, Theme.EMERALD);
+					String name = font.plainSubstrByWidth(pages.get(e.page).name, iw - (current ? 18 : 8));
+					g.text(font, Theme.title(Component.literal(name)), ix + (current ? 16 : 6), y + 4, current ? Theme.YELLOW : Theme.WHITE, true);
+				}
+			}
 			y += CATEGORY_H;
 		}
-		for (int i = 0; i < 2 && roomForTools(); i++) {
+		g.disableScissor();
+		int view = bottom - top;
+		if (sideHeight > view) {
+			int barH = Math.max(12, view * view / sideHeight);
+			int barY = top + (int) ((long) (view - barH) * sideScroll / (sideHeight - view));
+			g.fill(x0 + FRAME + SIDEBAR_W - 4, barY, x0 + FRAME + SIDEBAR_W - 2, barY + barH, Theme.GOLD_FILL);
+		}
+		for (int i = 0; i < 2; i++) {
 			int by = sidebarButtonY(i);
-			boolean hover = Row.inside(mx, my, x0 + FRAME + 6, by, SIDEBAR_W - 12, CATEGORY_H - 2);
-			Theme.button(g, x0 + FRAME + 6, by, SIDEBAR_W - 12, CATEGORY_H - 2, hover, false);
+			boolean hover = Row.inside(mx, my, bx, by, bw, CATEGORY_H - 2);
+			Theme.button(g, bx, by, bw, CATEGORY_H - 2, hover, false);
 			String label = i == 0 ? "Export to clipboard" : "Import from clipboard";
 			label = font.plainSubstrByWidth(label, SIDEBAR_W - 18);
 			g.text(font, label, x0 + FRAME + (SIDEBAR_W - font.width(label)) / 2, by + 4, hover ? Theme.YELLOW : Theme.GRAY, true);
@@ -356,7 +405,7 @@ public final class ConfigScreen extends Screen {
 			resetPage();
 			return true;
 		}
-		for (int i = 0; i < 2 && roomForTools(); i++) {
+		for (int i = 0; i < 2; i++) {
 			if (!Row.inside(mx, my, x0 + FRAME + 6, sidebarButtonY(i), SIDEBAR_W - 12, CATEGORY_H - 2)) continue;
 			if (i == 0) {
 				minecraft.keyboardHandler.setClipboard(config.export());
@@ -367,10 +416,17 @@ public final class ConfigScreen extends Screen {
 			} else flash("The clipboard has no LOKI config");
 			return true;
 		}
-		if (mx >= x0 + FRAME && mx < x0 + FRAME + SIDEBAR_W && my >= contentTop()) {
-			int i = (int) (my - contentTop() - 1) / CATEGORY_H;
-			if (i < pages.size()) {
-				page = i;
+		if (mx >= x0 + FRAME && mx < x0 + FRAME + SIDEBAR_W && my >= contentTop() && my < sideBottom()) {
+			List<Entry> entries = entries();
+			int i = (int) (my - contentTop() - 1 + sideScroll) / CATEGORY_H;
+			if (i >= 0 && i < entries.size()) {
+				Entry e = entries.get(i);
+				if (e.page < 0) {
+					if (!openGroups.remove(e.group)) openGroups.add(e.group);
+					clampSide();
+					return true;
+				}
+				page = e.page;
 				scroll = 0;
 				search.setValue("");
 				rebuild();
@@ -399,6 +455,11 @@ public final class ConfigScreen extends Screen {
 
 	@Override
 	public boolean mouseScrolled(double x, double y, double scrollX, double scrollY) {
+		if (x >= x0 + FRAME && x < x0 + FRAME + SIDEBAR_W) {
+			sideScroll -= (int) (scrollY * CATEGORY_H);
+			clampSide();
+			return true;
+		}
 		scroll -= (int) (scrollY * 24);
 		clampScroll();
 		return true;
