@@ -69,6 +69,8 @@ public final class HallScreen {
 		final List<Hit> hits = new ArrayList<>();
 		final List<String> profiles = new ArrayList<>();
 		long readAt;
+		String petKey;
+		ItemStack pet = ItemStack.EMPTY;
 		int bannerScroll, lastMx, lastMy;
 		int[] bannerBox;
 		String shown;
@@ -234,7 +236,12 @@ public final class HallScreen {
 				default -> 0;
 			};
 			String level = TabWidgets.strip(preview(HallEntry.PETS).value()).replaceAll("^Lv(\\d+).*", "$1");
-			return SkyItems.pet(name.toUpperCase(Locale.ROOT).replace(' ', '_') + ";" + rarity, level.matches("\\d+") ? Integer.parseInt(level) : 1);
+			String key = name.toUpperCase(Locale.ROOT).replace(' ', '_') + ";" + rarity + "@" + level;
+			if (!key.equals(petKey)) {
+				petKey = key;
+				pet = SkyItems.pet(name.toUpperCase(Locale.ROOT).replace(' ', '_') + ";" + rarity, level.matches("\\d+") ? Integer.parseInt(level) : 1);
+			}
+			return pet;
 		}
 
 		private void medallion(GuiGraphicsExtractor g, Font font, HallArt art, double t) {

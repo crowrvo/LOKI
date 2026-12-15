@@ -14,6 +14,7 @@ import br.com.crowrvo.loki.heart.domain.HeartPage.Perk;
 import br.com.crowrvo.loki.heart.domain.HeartPage.State;
 import br.com.crowrvo.loki.heart.domain.HeartPage.Tier;
 import br.com.crowrvo.loki.heart.domain.HeartTree;
+import br.com.crowrvo.loki.shared.skyblock.domain.MenuSlot;
 import br.com.crowrvo.loki.shared.skyblock.domain.TabWidgets;
 import br.com.crowrvo.loki.shared.skyblock.infra.Menus;
 import br.com.crowrvo.loki.shared.skyblock.infra.ProfileData;
@@ -115,6 +116,8 @@ public final class HeartScreen {
 		final ProfileData<HeartTree> data;
 		final Identifier texture;
 		HeartPage page;
+		List<MenuSlot> readSlots;
+		HeartCosts.Total total;
 		HeartLayout layout;
 		HeartArt art;
 		boolean dirty = true;
@@ -130,7 +133,11 @@ public final class HeartScreen {
 		}
 
 		private void read() {
-			page = HeartPage.parse(tree.kind(), Menus.slots(screen));
+			List<MenuSlot> slots = Menus.slots(screen);
+			if (slots == readSlots && page != null) return;
+			readSlots = slots;
+			total = null;
+			page = HeartPage.parse(tree.kind(), slots);
 			if (!page.currencies().isEmpty() && !page.tiers().isEmpty() && tree.merge(page)) dirty = true;
 		}
 
@@ -361,7 +368,7 @@ public final class HeartScreen {
 		private int plan(GuiGraphicsExtractor g, Font font, int ix, int iw, int y) {
 			g.text(font, "Plan", ix, y, Theme.AQUA, true);
 			y += 12;
-			HeartCosts.Total total = costs(tree.kind()).total(tree);
+			if (total == null) total = costs(tree.kind()).total(tree);
 			if (total.need().isEmpty() && !total.unknown()) {
 				g.text(font, font.plainSubstrByWidth("Click perks to plan", iw), ix, y, Theme.GRAY, true);
 				return y + 10;
@@ -441,6 +448,7 @@ public final class HeartScreen {
 			HeartCosts costs = costs(tree.kind());
 			int target = Math.clamp(tree.plan(p) + delta, costs.current(p), costs.max(p));
 			tree.plan(p, target > costs.current(p) ? target : 0);
+			total = null;
 		}
 
 		private void tooltip(GuiGraphicsExtractor g, Font font, Perk p, int mx, int my) {

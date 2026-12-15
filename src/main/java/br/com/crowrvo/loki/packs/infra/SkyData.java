@@ -11,6 +11,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.component.ItemLore;
 
+import java.lang.ref.WeakReference;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -45,7 +46,7 @@ public final class SkyData {
 			}));
 
 	public static final class Item {
-		private final ItemStack stack;
+		private final WeakReference<ItemStack> stack;
 		final String id;
 		final CompoundTag tag;
 		private List<String> lore;
@@ -53,19 +54,21 @@ public final class SkyData {
 		private final Map<String, Object> values = new HashMap<>();
 
 		private Item(ItemStack stack) {
-			this.stack = stack;
+			this.stack = new WeakReference<>(stack);
 			CustomData data = stack.get(DataComponents.CUSTOM_DATA);
 			this.tag = data == null ? new CompoundTag() : data.copyTag();
 			this.id = tag.getString("id").orElse(null);
 		}
 
 		String name() {
-			return stack.getHoverName().getString();
+			ItemStack s = stack.get();
+			return s == null ? "" : s.getHoverName().getString();
 		}
 
 		List<String> lore() {
 			if (lore == null) {
-				ItemLore l = stack.get(DataComponents.LORE);
+				ItemStack s = stack.get();
+				ItemLore l = s == null ? null : s.get(DataComponents.LORE);
 				lore = l == null ? List.of() : l.lines().stream().map(Component::getString).toList();
 			}
 			return lore;
