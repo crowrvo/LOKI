@@ -6,6 +6,7 @@ import br.com.crowrvo.loki.chat.dm.ui.DmScreen;
 import br.com.crowrvo.loki.chat.dm.ui.DmToast;
 import br.com.crowrvo.loki.chat.image.infra.ImageMarkers;
 import br.com.crowrvo.loki.chat.tabs.infra.TabManager;
+import br.com.crowrvo.loki.chat.tabs.infra.ChatLog;
 import br.com.crowrvo.loki.chat.ui.ChatOverlay;
 import br.com.crowrvo.loki.chronicle.infra.ChronicleTracker;
 import br.com.crowrvo.loki.codex.infra.NeuRepo;
@@ -153,6 +154,7 @@ public class LokiClient implements ClientModInitializer {
 		DialogueBox.register();
 		RarityBackground.register();
 		DataLog.register();
+		ChatLog.register();
 
 		ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> TABS.reload(CONFIG));
 

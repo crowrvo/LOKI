@@ -18,6 +18,7 @@ import java.util.Collections;
 import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Set;
+import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Predicate;
 import java.util.regex.Pattern;
 
@@ -25,7 +26,7 @@ public final class TabManager {
 	private static final Pattern DECORATION = Pattern.compile("^\\[\\d{1,2}:\\d{2}(?::\\d{2})?\\] |(?: \\(x\\d+\\))$");
 
 	private final List<ChatTab> tabs = new ArrayList<>();
-	private static Predicate<String> quiet = text -> false;
+	private static final List<Predicate<String>> QUIET = new CopyOnWriteArrayList<>();
 	private final Set<GuiMessage> unseen = Collections.newSetFromMap(new IdentityHashMap<>());
 	private MessageClassifier classifier = new MessageClassifier(null, null, s -> false);
 	private int active = 0;
@@ -65,7 +66,7 @@ public final class TabManager {
 	public MessageMeta classify(Component original, GuiMessageSource source, int count) {
 		String text = ChatFormatting.stripFormatting(original.getString());
 		boolean signed = source == GuiMessageSource.PLAYER;
-		return new MessageMeta(original, text, signed, classifier.classify(text, signed), count, quiet.test(text));
+		return new MessageMeta(original, text, signed, classifier.classify(text, signed), count, QUIET.stream().anyMatch(q -> q.test(text)));
 	}
 
 	public MessageMeta meta(GuiMessage msg) {
@@ -83,7 +84,11 @@ public final class TabManager {
 	}
 
 	public static void quietInAll(Predicate<String> test) {
-		quiet = test;
+		QUIET.add(test);
+	}
+
+	public void quietNewest(Predicate<String> text) {
+		if (MessageMeta.quietNewest(text)) refresh();
 	}
 
 	private boolean shows(ChatTab tab, GuiMessage msg) {

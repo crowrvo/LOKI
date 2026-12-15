@@ -9,6 +9,7 @@ import java.util.Collections;
 import java.util.IdentityHashMap;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Predicate;
 import java.util.function.UnaryOperator;
 
 public record MessageMeta(Component original, String text, boolean signed, MessageKind kind, int count, boolean quiet) {
@@ -32,6 +33,18 @@ public record MessageMeta(Component original, String text, boolean signed, Messa
 
 	public static int size() {
 		return META.size();
+	}
+
+	public static boolean quietNewest(Predicate<String> text) {
+		synchronized (META) {
+			GuiMessage newest = null;
+			for (var e : META.entrySet())
+				if (!e.getValue().quiet() && text.test(e.getValue().text()) && (newest == null || e.getKey().addedTime() > newest.addedTime())) newest = e.getKey();
+			if (newest == null) return false;
+			MessageMeta m = META.get(newest);
+			META.put(newest, new MessageMeta(m.original, m.text, m.signed, m.kind, m.count, true));
+			return true;
+		}
 	}
 
 	public static void reclassify(UnaryOperator<MessageMeta> update) {
