@@ -35,6 +35,9 @@ public class MenusConfig {
 	@Option(name = "Sacks", desc = "The Sack of Sacks and every sack as a storeroom: sacks grouped by skill with what each holds, its worth and its most valuable items (learned when you open it); inside a sack, a tile per item with amount, capacity bar and worth, sorted by amount, value or name, empty ones hidden on demand. Click picks up, right-click a stack; Tab switches to the Hypixel menu.")
 	public boolean sacks = true;
 
+	@Option(name = "Keep Cursor Between Menus", desc = "When a menu closes and the next one opens right after (clicking through Hypixel menus), the cursor stays where it was instead of jumping to the middle of the screen.")
+	public boolean keepCursor = true;
+
 	public enum Skin {
 		SAGA, PLAIN, VANILLA,
 		@Retired NORSE
