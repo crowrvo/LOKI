@@ -17,6 +17,7 @@ import java.util.List;
 public final class ChapterQuests {
 	public static void register() {
 		ChapterTracker.register();
+		TaskCinematic.register();
 		InfoHud.addQuests(() -> ChapterTracker.shown().stream()
 				.map(c -> Chapters.lines(c, LokiClient.CONFIG.quests.maxTasks)).toList());
 	}

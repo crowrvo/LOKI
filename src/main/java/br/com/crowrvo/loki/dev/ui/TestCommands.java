@@ -4,6 +4,8 @@ import br.com.crowrvo.loki.levelup.ui.SkillXpHud;
 import br.com.crowrvo.loki.dialogue.ui.DialogueBox;
 import br.com.crowrvo.loki.fishing.ui.SeaCreatureAlert;
 import br.com.crowrvo.loki.levelup.ui.LevelUpCinematic;
+import br.com.crowrvo.loki.quests.domain.TaskNews;
+import br.com.crowrvo.loki.quests.ui.TaskCinematic;
 import br.com.crowrvo.loki.discovery.ui.AreaCinematic;
 import br.com.crowrvo.loki.loot.domain.LootDrops;
 import br.com.crowrvo.loki.loot.ui.LootToasts;
@@ -86,6 +88,11 @@ public final class TestCommands {
 					AreaCinematic.tip("§fTravel to the §r§8Coal Mine§r§f.");
 					return 1;
 				}))
+				.then(ClientCommands.literal("task").executes(ctx -> task("  §b§lTASK COMPLETE", "    §6Deep Caverns§7 - §fChapter III", "    §r§7Enter Slimehill", "",
+						"    §r§a§lREWARD", "    §r§7§8+§3500 §7Mining Experience", "", "  §6§lCLICK TO CLAIM"))
+						.then(ClientCommands.literal("chapter").executes(ctx -> task("  §r§b§lCHAPTER COMPLETE", "    §r§6Golemforge§r§7 - §r§fChapter I", "",
+								"    §r§a§lREWARDS", "    §r§fChapter II", "    §r§7§9Travel Scroll to the Golemforge", "    §r§7§8+§aAccess to the §7 §fIron Mine",
+								"    §r§7§8+§b5 SkyBlock XP", "§b§l▬▬▬▬▬▬▬▬▬▬"))))
 				.then(ClientCommands.literal("seacreature").executes(ctx -> {
 					SeaCreatureAlert.read("§b§lIt's a Double Hook!");
 					SeaCreatureAlert.read("§cYou hear a massive rumble as Thunder emerges.");
@@ -135,6 +142,15 @@ public final class TestCommands {
 			SPAWNED.add(stand.getId());
 		}
 		ctx.getSource().sendFeedback(RawText.fromLegacy("§8[test] §7" + MOBS.size() + " fake mobs in front of you (client only); run again to move them", '§'));
+		return 1;
+	}
+
+	private static int task(String... lines) {
+		TaskNews news = new TaskNews();
+		for (String line : lines) {
+			TaskNews.News n = news.feed(line, 0);
+			if (n != null) TaskCinematic.show(n);
+		}
 		return 1;
 	}
 
