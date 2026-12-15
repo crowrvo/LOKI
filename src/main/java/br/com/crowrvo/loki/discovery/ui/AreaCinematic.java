@@ -1,6 +1,7 @@
 package br.com.crowrvo.loki.discovery.ui;
 
 import br.com.crowrvo.loki.LokiClient;
+import br.com.crowrvo.loki.chat.tabs.infra.ChatLog;
 import br.com.crowrvo.loki.discovery.DiscoveryConfig;
 import br.com.crowrvo.loki.discovery.domain.Discoveries;
 import br.com.crowrvo.loki.shared.skyblock.infra.WorldInfo;
@@ -57,6 +58,7 @@ public final class AreaCinematic {
 			String tip = NOTES.feed(RawText.toLegacy(message));
 			if (tip != null && latest != null && System.currentTimeMillis() - latest.at < TIPS_MS && latest.tips.size() < MAX_TIPS) latest.tips.add(tip);
 		});
+		ChatLog.block(line -> line.equals("NEW AREA DISCOVERED!"), AreaCinematic::on);
 		HudElementRegistry.attachElementAfter(VanillaHudElements.BOSS_BAR, Identifier.fromNamespaceAndPath("loki", "area_discovery"), AreaCinematic::render);
 	}
 
@@ -92,6 +94,10 @@ public final class AreaCinematic {
 		if (area == null) return;
 		latest = new Shown(area);
 		QUEUE.add(latest);
+	}
+
+	public static boolean busy() {
+		return current != null || !QUEUE.isEmpty();
 	}
 
 	public static void tip(String legacy) {
