@@ -45,3 +45,4 @@ art/preview/
 
 # runtime
 logs/
+dist/
