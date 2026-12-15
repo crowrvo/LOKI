@@ -46,6 +46,15 @@ public final class Sacks {
 
 	public record Tier(String name, long count) {}
 
+	public record Filter(int slot, List<String> options, int current) {
+		public int step(int target) {
+			int n = options.size();
+			if (n == 0 || target == current) return 0;
+			int forward = Math.floorMod(target - current, n);
+			return forward <= n - forward ? 1 : -1;
+		}
+	}
+
 	public record Entry(int slot, String name, long stored, long capacity, List<Tier> tiers) {
 		public boolean empty() {
 			return stored == 0;
@@ -56,7 +65,7 @@ public final class Sacks {
 		}
 	}
 
-	public record Sack(String title, List<Entry> entries, Nav nav) {
+	public record Sack(String title, List<Entry> entries, Nav nav, Filter filter) {
 		public long total() {
 			return entries.stream().mapToLong(Entry::stored).sum();
 		}
@@ -102,7 +111,7 @@ public final class Sacks {
 			Entry e = entry(s);
 			if (e != null) entries.add(e);
 		}
-		return entries.isEmpty() ? null : new Sack(title, entries, nav(slots));
+		return entries.isEmpty() ? null : new Sack(title, entries, nav(slots), filter(slots));
 	}
 
 	static Entry entry(MenuSlot s) {
@@ -139,6 +148,36 @@ public final class Sacks {
 			byName.put(name, new Owned(List.copyOf(at), s.name(), Group.of(name), capacity + (before == null ? 0 : before.capacity())));
 		}
 		return byName.isEmpty() ? null : new Rack(List.copyOf(byName.values()), nav(slots));
+	}
+
+	static Filter filter(List<MenuSlot> slots) {
+		for (MenuSlot s : slots) {
+			if (!TabWidgets.strip(s.name()).strip().equals("Filter")) continue;
+			List<String> options = new ArrayList<>();
+			int current = 0;
+			for (String line : s.lore()) {
+				String plain = TabWidgets.strip(line).strip();
+				if (plain.isEmpty() || plain.contains("Click")) continue;
+				if (plain.startsWith("▶")) {
+					current = options.size();
+					plain = plain.substring(1).strip();
+				}
+				options.add(plain);
+			}
+			return options.isEmpty() ? null : new Filter(s.slot(), List.copyOf(options), current);
+		}
+		return null;
+	}
+
+	public static String tierColor(String tier) {
+		return switch (tier) {
+			case "Rough" -> "§f";
+			case "Flawed" -> "§a";
+			case "Fine" -> "§9";
+			case "Flawless" -> "§5";
+			case "Perfect" -> "§6";
+			default -> "§7";
+		};
 	}
 
 	public static String key(String name) {

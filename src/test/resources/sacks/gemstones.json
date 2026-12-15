@@ -1,0 +1,393 @@
+{
+  "title": "Gemstones Sack",
+  "type": "ContainerScreen",
+  "size": 45,
+  "slots": [
+    {
+      "slot": 0,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 1,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 2,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 3,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 4,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 5,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 6,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 7,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 8,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 9,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 10,
+      "item": "paper",
+      "name": "§aJade Gemstones",
+      "lore": [
+        "§8Gemstones",
+        "",
+        " §r§fRough: §r§e3,979 §r§8(3,979)",
+        " §r§aFlawed: §r§e155 §r§8(12,400)",
+        " §r§9Fine: §r§e9 §r§8(57,600)",
+        "",
+        "§7Stored: §r§e73,979§r§7/2.6M",
+        "",
+        "§bRight-Click to pick up a stack.",
+        "§eClick to pickup!"
+      ],
+      "id": "ROUGH_JADE_GEM"
+    },
+    {
+      "slot": 11,
+      "item": "paper",
+      "name": "§6Amber Gemstones",
+      "lore": [
+        "§8Gemstones",
+        "",
+        " §r§fRough: §r§e93,239 §r§8(93,239)",
+        " §r§aFlawed: §r§e8,039 §r§8(643,120)",
+        " §r§9Fine: §r§e51 §r§8(326,400)",
+        "",
+        "§7Stored: §r§e1,062,759§r§7/2.6M",
+        "",
+        "§bRight-Click to pick up a stack.",
+        "§eClick to pickup!"
+      ],
+      "id": "ROUGH_AMBER_GEM"
+    },
+    {
+      "slot": 12,
+      "item": "paper",
+      "name": "§eTopaz Gemstones",
+      "lore": [
+        "§8Gemstones",
+        "",
+        " §r§fRough: §r§e4,724 §r§8(4,724)",
+        " §r§aFlawed: §r§e966 §r§8(77,280)",
+        " §r§9Fine: §r§e12 §r§8(76,800)",
+        "",
+        "§7Stored: §r§e158,804§r§7/2.6M",
+        "",
+        "§bRight-Click to pick up a stack.",
+        "§eClick to pickup!"
+      ],
+      "id": "ROUGH_TOPAZ_GEM"
+    },
+    {
+      "slot": 13,
+      "item": "paper",
+      "name": "§bSapphire Gemstones",
+      "lore": [
+        "§8Gemstones",
+        "",
+        " §r§fRough: §r§e97,579 §r§8(97,579)",
+        " §r§aFlawed: §r§e3,944 §r§8(315,520)",
+        " §r§9Fine: §r§e12 §r§8(76,800)",
+        "",
+        "§7Stored: §r§e489,899§r§7/2.6M",
+        "",
+        "§bRight-Click to pick up a stack.",
+        "§eClick to pickup!"
+      ],
+      "id": "ROUGH_SAPPHIRE_GEM"
+    },
+    {
+      "slot": 14,
+      "item": "paper",
+      "name": "§5Amethyst Gemstones",
+      "lore": [
+        "§8Gemstones",
+        "",
+        " §r§fRough: §r§e85,123 §r§8(85,123)",
+        " §r§aFlawed: §r§e223 §r§8(17,840)",
+        " §r§9Fine: §r§e76 §r§8(486,400)",
+        "",
+        "§7Stored: §r§e589,363§r§7/2.6M",
+        "",
+        "§bRight-Click to pick up a stack.",
+        "§eClick to pickup!"
+      ],
+      "id": "ROUGH_AMETHYST_GEM"
+    },
+    {
+      "slot": 15,
+      "item": "paper",
+      "name": "§dJasper Gemstones",
+      "lore": [
+        "§8Gemstones",
+        "",
+        " §r§fRough: §r§e23,574 §r§8(23,574)",
+        " §r§aFlawed: §r§e993 §r§8(79,440)",
+        " §r§9Fine: §r§e80 §r§8(512,000)",
+        "",
+        "§7Stored: §r§e615,014§r§7/2.6M",
+        "",
+        "§bRight-Click to pick up a stack.",
+        "§eClick to pickup!"
+      ],
+      "id": "ROUGH_JASPER_GEM"
+    },
+    {
+      "slot": 16,
+      "item": "paper",
+      "name": "§cRuby Gemstones",
+      "lore": [
+        "§8Gemstones",
+        "",
+        " §r§fRough: §r§e17 §r§8(17)",
+        " §r§aFlawed: §r§e30 §r§8(2,400)",
+        " §r§9Fine: §r§e75 §r§8(480,000)",
+        "",
+        "§7Stored: §r§e482,417§r§7/2.6M",
+        "",
+        "§bRight-Click to pick up a stack.",
+        "§eClick to pickup!"
+      ],
+      "id": "ROUGH_RUBY_GEM"
+    },
+    {
+      "slot": 17,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 18,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 19,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 20,
+      "item": "paper",
+      "name": "§fOpal Gemstones",
+      "lore": [
+        "§8Gemstones",
+        "",
+        " §r§fRough: §r§e5,859 §r§8(5,859)",
+        " §r§aFlawed: §r§e46 §r§8(3,680)",
+        " §r§9Fine: §r§e4 §r§8(25,600)",
+        "",
+        "§7Stored: §r§e35,139§r§7/2.6M",
+        "",
+        "§bRight-Click to pick up a stack.",
+        "§eClick to pickup!"
+      ],
+      "id": "ROUGH_OPAL_GEM"
+    },
+    {
+      "slot": 21,
+      "item": "paper",
+      "name": "§8Onyx Gemstones",
+      "lore": [
+        "§8Gemstones",
+        "",
+        " §r§fRough: §r§e17,124 §r§8(17,124)",
+        " §r§aFlawed: §r§e708 §r§8(56,640)",
+        " §r§9Fine: §r§e17 §r§8(108,800)",
+        "",
+        "§7Stored: §r§e182,564§r§7/2.6M",
+        "",
+        "§bRight-Click to pick up a stack.",
+        "§eClick to pickup!"
+      ],
+      "id": "ROUGH_ONYX_GEM"
+    },
+    {
+      "slot": 22,
+      "item": "paper",
+      "name": "§3Aquamarine Gemstones",
+      "lore": [
+        "§8Gemstones",
+        "",
+        " §r§fRough: §r§e11,884 §r§8(11,884)",
+        " §r§aFlawed: §r§e701 §r§8(56,080)",
+        " §r§9Fine: §r§e3 §r§8(19,200)",
+        "",
+        "§7Stored: §r§e87,164§r§7/2.6M",
+        "",
+        "§bRight-Click to pick up a stack.",
+        "§eClick to pickup!"
+      ],
+      "id": "ROUGH_AQUAMARINE_GEM"
+    },
+    {
+      "slot": 23,
+      "item": "paper",
+      "name": "§4Citrine Gemstones",
+      "lore": [
+        "§8Gemstones",
+        "",
+        " §r§fRough: §r§e49,299 §r§8(49,299)",
+        " §r§aFlawed: §r§e3,459 §r§8(276,720)",
+        " §r§9Fine: §r§e44 §r§8(281,600)",
+        "",
+        "§7Stored: §r§e607,619§r§7/2.6M",
+        "",
+        "§bRight-Click to pick up a stack.",
+        "§eClick to pickup!"
+      ],
+      "id": "ROUGH_CITRINE_GEM"
+    },
+    {
+      "slot": 24,
+      "item": "paper",
+      "name": "§2Peridot Gemstones",
+      "lore": [
+        "§8Gemstones",
+        "",
+        " §r§fRough: §r§e26,785 §r§8(26,785)",
+        " §r§aFlawed: §r§e2,394 §r§8(191,520)",
+        " §r§9Fine: §r§e83 §r§8(531,200)",
+        "",
+        "§7Stored: §r§e749,505§r§7/2.6M",
+        "",
+        "§bRight-Click to pick up a stack.",
+        "§eClick to pickup!"
+      ],
+      "id": "ROUGH_PERIDOT_GEM"
+    },
+    {
+      "slot": 25,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 26,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 27,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 28,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 29,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 30,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 31,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 32,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 33,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 34,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 35,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 36,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 37,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 38,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 40,
+      "item": "barrier",
+      "name": "§cClose"
+    },
+    {
+      "slot": 41,
+      "item": "ender_eye",
+      "name": "§aFilter",
+      "lore": [
+        "",
+        "§a▶ None",
+        "§7  Rough",
+        "§7  Flawed",
+        "§7  Fine",
+        "",
+        "§eClick to switch filter!",
+        "§bRight-Click to go backwards!"
+      ]
+    },
+    {
+      "slot": 42,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 43,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 44,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    }
+  ]
+}

@@ -3,14 +3,17 @@ package br.com.crowrvo.loki.sacks.ui;
 import br.com.crowrvo.loki.codex.infra.SkyItems;
 import br.com.crowrvo.loki.sacks.domain.Sacks;
 import br.com.crowrvo.loki.sacks.infra.SackBook;
+import br.com.crowrvo.loki.shared.skyblock.domain.TextSearch;
 import br.com.crowrvo.loki.shared.skyblock.infra.Menus;
 import br.com.crowrvo.loki.shared.skyblock.ui.MenuRedesigns;
 import br.com.crowrvo.loki.shared.text.RawText;
+import br.com.crowrvo.loki.shared.ui.SearchField;
 import br.com.crowrvo.loki.shared.ui.Theme;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.world.inventory.ContainerInput;
@@ -22,12 +25,14 @@ import java.util.List;
 import java.util.Map;
 
 final class SackView implements MenuRedesigns.View {
-	private static final int TILE_W = 136, TILE_H = 32, GAP = 4, HEADER = 22, FOOTER = 24;
+	private static final int TILE_W = 136, TILE_H = 32, GAP = 4, HEADER = 34, FOOTER = 24, FILTER_H = 22;
 	private static Sacks.Sort sort = Sacks.Sort.AMOUNT;
 	private static boolean hideEmpty;
+	private static String query = "";
 
 	private final AbstractContainerScreen<?> screen;
 	private final List<SackArt.Hit> hits = new ArrayList<>();
+	private final SearchField search;
 	private Sacks.Sack sack;
 	private final Map<Integer, String> ids = new HashMap<>();
 	private final Map<Integer, Double> value = new HashMap<>();
@@ -38,6 +43,10 @@ final class SackView implements MenuRedesigns.View {
 
 	SackView(AbstractContainerScreen<?> screen) {
 		this.screen = screen;
+		search = new SearchField(screen, "Search items…", query, s -> {
+			query = s;
+			scroll = 0;
+		});
 	}
 
 	@Override
@@ -68,7 +77,9 @@ final class SackView implements MenuRedesigns.View {
 	}
 
 	private List<Sacks.Entry> shown() {
-		return sack.entries().stream().filter(e -> !hideEmpty || !e.empty()).sorted(sort.order(value)).toList();
+		String[] words = TextSearch.words(query);
+		return sack.entries().stream().filter(e -> !hideEmpty || !e.empty()).filter(e -> TextSearch.matches(words, e.name()))
+				.sorted(sort.order(value)).toList();
 	}
 
 	@Override
@@ -76,15 +87,15 @@ final class SackView implements MenuRedesigns.View {
 		hits.clear();
 		Font font = Theme.font();
 		int sw = g.guiWidth(), sh = g.guiHeight();
-		Theme.glyph(g, "planks", 0, 0, sw, sh);
-		g.fill(0, 0, sw, sh, 0xA0000000);
+		g.fill(0, 0, sw, sh, 0x90000000);
 
 		List<Sacks.Entry> entries = shown();
-		int cols = Math.clamp((sw - 60) / (TILE_W + GAP), 1, 4);
+		int cols = Math.clamp((sw - 60) / (TILE_W + GAP), 1, 3);
 		int gridW = cols * TILE_W + (cols - 1) * GAP;
 		int rows = Math.max(1, (entries.size() + cols - 1) / cols), content = rows * (TILE_H + GAP) - GAP;
-		int areaH = Math.max(TILE_H, Math.min(content, sh - 70 - HEADER - FOOTER));
-		int pw = Math.max(gridW, 330) + 28, ph = areaH + HEADER + FOOTER + 30;
+		int footer = FOOTER + (sack.filter() != null ? FILTER_H : 0);
+		int areaH = Math.max(TILE_H, Math.min(content, Math.min(sh * 3 / 5, sh - 70 - HEADER - footer)));
+		int pw = Math.max(gridW, 300) + 28, ph = areaH + HEADER + footer + 30;
 		int px = (sw - pw) / 2, py = Math.max(20, (sh - ph) / 2), ix = px + 14, iy = py + 18, iw = pw - 28;
 		Theme.panel(g, px, py, pw, ph);
 		SackArt.title(g, font, sack.title(), px, py, pw);
@@ -106,17 +117,19 @@ final class SackView implements MenuRedesigns.View {
 			if (hover) hovered = e;
 		}
 		g.disableScissor();
-		if (entries.isEmpty()) SackArt.text(g, font, "§7Every item here is empty.", ax + 4, ay + 4);
+		if (entries.isEmpty()) SackArt.text(g, font, query.isBlank() ? "§7Every item here is empty." : "§7Nothing here matches.", ax + 4, ay + 4);
 		SackArt.scrollbar(g, ax + gridW + 3, ay, areaH, scroll, max, content);
-		footer(g, font, ix, ay + areaH + 8, iw, mx, my);
+		int fy = ay + areaH + 8;
+		if (sack.filter() != null) {
+			filter(g, font, sack.filter(), ix, fy, iw, mx, my);
+			fy += FILTER_H;
+		}
+		footer(g, font, ix, fy, iw, mx, my);
 		SackArt.textRight(g, font, "§8Click: pick up · Right-click: a stack · [Tab] Hypixel menu", sw - 6, sh - 10);
 		if (hovered != null) SackArt.tooltip(g, Menus.stack(screen, hovered.slot()), mx, my);
 	}
 
 	private void header(GuiGraphicsExtractor g, Font font, int x, int y, int w, int mx, int my) {
-		String stats = "§e" + SackArt.amount(sack.total()) + " §7items  §a" + sack.filled() + "§8/" + sack.entries().size() + " §7kinds"
-				+ (worth > 0 ? "  §6≈" + SackArt.coins(worth) : "");
-		SackArt.text(g, font, stats, x + 2, y + 4);
 		int bx = x + w;
 		String empty = hideEmpty ? "Show empty" : "Hide empty";
 		int ew = SackArt.width(font, empty);
@@ -135,6 +148,32 @@ final class SackView implements MenuRedesigns.View {
 			bx -= sw + 2;
 			SackArt.button(g, font, label, bx, y, sw, sort == s, mx, my);
 			hits.add(new SackArt.Hit(bx, y, sw, 16, -1, 0, () -> sort = s));
+		}
+		search.render(g, x, y - 1, Math.max(60, bx - 6 - x));
+		String stats = "§e" + SackArt.amount(sack.total()) + " §7items  §a" + sack.filled() + "§8/" + sack.entries().size() + " §7kinds"
+				+ (worth > 0 ? "  §6≈" + SackArt.coins(worth) : "");
+		SackArt.text(g, font, stats, x + 2, y + 21);
+	}
+
+	private void filter(GuiGraphicsExtractor g, Font font, Sacks.Filter f, int x, int y, int w, int mx, int my) {
+		String label = "§7Take out:";
+		List<Integer> widths = new ArrayList<>();
+		int total = SackArt.width(font, label) - 8;
+		for (String o : f.options()) {
+			int bw = Math.max(44, SackArt.width(font, o));
+			widths.add(bw);
+			total += bw + 3;
+		}
+		int bx = x + (w - total) / 2;
+		SackArt.text(g, font, label, bx, y + 4);
+		bx += SackArt.width(font, label) - 8;
+		for (int i = 0; i < f.options().size(); i++) {
+			String o = f.options().get(i);
+			String text = (o.equals("None") ? "§fAll" : Sacks.tierColor(o) + o);
+			int bw = widths.get(i), step = f.step(i);
+			SackArt.button(g, font, text, bx, y, bw, i == f.current(), mx, my);
+			if (step != 0) hits.add(new SackArt.Hit(bx, y, bw, 16, f.slot(), step > 0 ? 0 : 1, null));
+			bx += bw + 3;
 		}
 	}
 
@@ -182,6 +221,7 @@ final class SackView implements MenuRedesigns.View {
 
 	@Override
 	public boolean allowClick(MouseButtonEvent event) {
+		if (search.click(event.x(), event.y())) return false;
 		for (SackArt.Hit h : hits) {
 			if (!h.contains(event.x(), event.y())) continue;
 			if (h.local() != null) {
@@ -201,11 +241,21 @@ final class SackView implements MenuRedesigns.View {
 
 	@Override
 	public boolean allowKey(KeyEvent event) {
+		if (search.key(event)) return false;
 		if (event.key() == InputConstants.KEY_TAB) {
 			vanilla = !vanilla;
 			return false;
 		}
+		if (event.key() == InputConstants.KEY_F && event.hasControlDown()) {
+			search.focus();
+			return false;
+		}
 		return true;
+	}
+
+	@Override
+	public boolean allowChar(CharacterEvent event) {
+		return !search.character(event);
 	}
 
 	@Override

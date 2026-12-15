@@ -100,7 +100,7 @@ final class SackArt {
 	}
 
 	static List<String> gemTiers(List<Sacks.Tier> tiers) {
-		return tiers.stream().filter(t -> t.count() > 0).map(t -> "§7" + t.name().charAt(0) + (t.name().equals("Flawless") ? "l" : t.name().equals("Fine") ? "i" : "") + " §e" + amount(t.count())).toList();
+		return tiers.stream().filter(t -> t.count() > 0).map(t -> Sacks.tierColor(t.name()) + t.name().charAt(0) + (t.name().equals("Flawless") ? "l" : t.name().equals("Fine") ? "i" : "") + " §e" + amount(t.count())).toList();
 	}
 
 	private SackArt() {}

@@ -92,4 +92,25 @@ class SacksTest {
 		assertEquals(3, ruby.tiers().size());
 		assertEquals(0, ruby.capacity());
 	}
+
+	@Test
+	void readsTheGemstoneSackAndItsFilter() {
+		Menu m = recorded("/sacks/gemstones.json");
+		Sacks.Sack sack = Sacks.sack(m.title(), m.slots());
+		assertNotNull(sack);
+		Sacks.Entry jade = sack.entries().getFirst();
+		assertEquals(List.of(new Sacks.Tier("Rough", 3979), new Sacks.Tier("Flawed", 155), new Sacks.Tier("Fine", 9)), jade.tiers());
+		assertEquals(73_979, jade.stored());
+		Sacks.Filter f = sack.filter();
+		assertNotNull(f);
+		assertEquals(41, f.slot());
+		assertEquals(List.of("None", "Rough", "Flawed", "Fine"), f.options());
+		assertEquals(0, f.current());
+		assertEquals(1, f.step(1));
+		assertEquals(1, f.step(2));
+		assertEquals(-1, f.step(3));
+		assertEquals(0, f.step(0));
+		assertEquals("§9", Sacks.tierColor("Fine"));
+		assertNull(Sacks.sack(recorded("/sacks/mining.json").title(), recorded("/sacks/mining.json").slots()).filter());
+	}
 }
