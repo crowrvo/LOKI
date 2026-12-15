@@ -1,6 +1,7 @@
 package br.com.crowrvo.loki.levelup.ui;
 
 import br.com.crowrvo.loki.LokiClient;
+import br.com.crowrvo.loki.chat.tabs.infra.ChatLog;
 import br.com.crowrvo.loki.chronicle.domain.Journal;
 import br.com.crowrvo.loki.chronicle.infra.JournalLog;
 import br.com.crowrvo.loki.levelup.LevelUpConfig;
@@ -31,41 +32,64 @@ import java.util.Deque;
 import java.util.List;
 import java.util.Random;
 
-import br.com.crowrvo.loki.chronicle.domain.Journal;
-import br.com.crowrvo.loki.chronicle.infra.JournalLog;
-
 public final class LevelUpCinematic {
 	private static final long LENGTH = 4000, CRACK = 1500;
-	private static final int GOLD = 0xE8C060, CYAN = 0x55FFFF;
+	private static final int GOLD = 0xE8C060, CYAN = 0x55FFFF, GREEN = 0x55FF55, ORANGE = 0xFFAA00;
 	private static final Deque<LevelUp> QUEUE = new ArrayDeque<>();
 	private static final List<float[]> SHARDS = new ArrayList<>();
 	private static final Random RANDOM = new Random();
 	private static LevelUp current;
-	private static long start, lastFrame;
+	private static long start, lastFrame, bestiaryAt;
 	private static boolean cracked;
 
 	public static void register() {
 		ClientReceiveMessageEvents.GAME.register((message, overlay) -> {
 			if (overlay) return;
-			String legacy = RawText.toLegacy(message);
-			LevelUp up = LevelUps.read(legacy);
-			if (up != null) JournalLog.record(up.kind() == Kind.SKILL ? Journal.Kind.LEVEL : Journal.Kind.COLLECTION, (up.kind() == Kind.SKILL ? "§3" : "§e") + up.name() + " §f" + up.to());
-			read(legacy);
+			LevelUp up = read(RawText.toLegacy(message));
+			if (up != null) JournalLog.record(up.kind() == Kind.COLLECTION ? Journal.Kind.COLLECTION : Journal.Kind.LEVEL, switch (up.kind()) {
+				case SKILL -> "§3";
+				case COLLECTION -> "§e";
+				case GARDEN -> "§2Garden §a";
+				case BESTIARY -> "§6";
+			} + up.name() + " §f" + up.to());
 		});
+		ChatLog.block(line -> line.startsWith("SKILL LEVEL UP "), () -> LokiClient.CONFIG.levelUp.skills);
+		ChatLog.block(line -> line.startsWith("COLLECTION LEVEL UP "), () -> LokiClient.CONFIG.levelUp.collections);
+		ChatLog.block(line -> line.startsWith("GARDEN MILESTONE "), () -> LokiClient.CONFIG.levelUp.garden);
+		ChatLog.block(line -> line.equals("BESTIARY MILESTONE"), () -> LokiClient.CONFIG.levelUp.bestiary);
 		HudElementRegistry.attachElementAfter(VanillaHudElements.BOSS_BAR, Identifier.fromNamespaceAndPath("loki", "level_up"), g -> render(g));
 	}
 
-	public static void read(String legacy) {
-		LevelUp up = LevelUps.read(legacy);
-		if (up == null) return;
+	public static LevelUp read(String legacy) {
+		long now = System.currentTimeMillis();
+		if (LevelUps.bestiaryHeader(legacy)) {
+			bestiaryAt = now;
+			return null;
+		}
+		LevelUp up = now - bestiaryAt < 1000 ? LevelUps.bestiary(legacy) : null;
+		if (up != null) bestiaryAt = 0;
+		else up = LevelUps.read(legacy);
+		if (up == null) return null;
 		LevelUpConfig c = LokiClient.CONFIG.levelUp;
+		Style s = style(up.kind());
 		if (up.kind() == Kind.COLLECTION) {
 			if (c.collections) Toasts.show("§6Collection §e" + up.name() + " §f" + up.to(), ItemStack.EMPTY, c.sound ? Toasts.Sound.CHIME : Toasts.Sound.NONE);
-			return;
+		} else if (s.on()) {
+			if (up.milestone()) LootCelebration.show(Tier.INSANE, s.mastery(), s.name() + up.name() + " §f" + up.to(), ItemStack.EMPTY, s.glow(), false, c.sound);
+			else QUEUE.add(up);
 		}
-		if (!c.skills) return;
-		if (up.milestone()) LootCelebration.show(Tier.INSANE, "SKILL MASTERY", "§b" + up.name() + " §f" + up.to(), ItemStack.EMPTY, 0x55D8FF, false, c.sound);
-		else QUEUE.add(up);
+		return up;
+	}
+
+	private record Style(boolean on, String header, String name, int gem, String mastery, int glow) {}
+
+	private static Style style(Kind kind) {
+		LevelUpConfig c = LokiClient.CONFIG.levelUp;
+		return switch (kind) {
+			case GARDEN -> new Style(c.garden, "§aGARDEN MILESTONE", "§2", GREEN, "GARDEN MASTERY", GREEN);
+			case BESTIARY -> new Style(c.bestiary, "§6BESTIARY MILESTONE", "§6", ORANGE, "BESTIARY MASTERY", ORANGE);
+			default -> new Style(c.skills, "§bSKILL LEVEL UP", "§3", CYAN, "SKILL MASTERY", 0x55D8FF);
+		};
 	}
 
 	private static void play(SoundEvent sound, float pitch, float volume) {
@@ -95,6 +119,7 @@ public final class LevelUpCinematic {
 		float fade = t > LENGTH - 700 ? (LENGTH - t) / 700f : 1f;
 		float cx = g.guiWidth() / 2f, cy = g.guiHeight() * 0.24f;
 		Font font = Theme.font();
+		Style style = style(current.kind());
 
 		float open = ease(Math.min(1f, t / 500f));
 		int half = Math.round(open * 110);
@@ -106,12 +131,12 @@ public final class LevelUpCinematic {
 		for (int i = 0; i < 12; i++) {
 			double a = spin + i * Math.PI / 6;
 			int gx = Math.round(cx + (float) Math.cos(a) * radius) - 3, gy = Math.round(cy + (float) Math.sin(a) * radius * 0.55f) - 3;
-			if (fade > 0.3f) Theme.gem(g, gx, gy, i % 3 == 0 ? 0xFF000000 | CYAN : 0xFF000000 | GOLD);
+			if (fade > 0.3f) Theme.gem(g, gx, gy, i % 3 == 0 ? 0xFF000000 | style.gem() : 0xFF000000 | GOLD);
 		}
 
 		float nameIn = ease(clamp((t - 250) / 600f));
-		text(g, font, Theme.title("§bSKILL LEVEL UP"), cx, cy - 28 - (1 - nameIn) * 12, 1.2f, alpha(nameIn * fade) | 0xFFFFFF);
-		text(g, font, Theme.title("§3" + current.name()), cx, cy + 34, 1.6f, alpha(nameIn * fade) | 0xFFFFFF);
+		text(g, font, Theme.title(style.header()), cx, cy - 28 - (1 - nameIn) * 12, 1.2f, alpha(nameIn * fade) | 0xFFFFFF);
+		text(g, font, Theme.title(style.name() + current.name()), cx, cy + 34, 1.6f, alpha(nameIn * fade) | 0xFFFFFF);
 
 		if (t < CRACK) {
 			if (current.from() != null) {

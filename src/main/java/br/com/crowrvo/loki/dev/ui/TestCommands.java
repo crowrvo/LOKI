@@ -69,9 +69,14 @@ public final class TestCommands {
 				.then(ClientCommands.literal("levelup").executes(ctx -> {
 					LevelUpCinematic.read("  §r§b§lSKILL LEVEL UP §3Mining §823➜§324");
 					LevelUpCinematic.read("  §r§6§lCOLLECTION LEVEL UP §eCoal §eVII");
+					LevelUpCinematic.read("  §r§b§lGARDEN MILESTONE §3Mushroom §828➜§329");
+					LevelUpCinematic.read("§f                         §r§6§lBESTIARY MILESTONE");
+					LevelUpCinematic.read("§f                                   §r§8318§r§8➡§r§e319");
 					return 1;
 				}).then(ClientCommands.literal("milestone").executes(ctx -> {
 					LevelUpCinematic.read("  §r§b§lSKILL LEVEL UP §3Farming §849➜§350");
+					LevelUpCinematic.read("§f                         §r§6§lBESTIARY MILESTONE");
+					LevelUpCinematic.read("§f                                   §r§8319§r§8➡§r§e320");
 					return 1;
 				})))
 				.then(ClientCommands.literal("area").executes(ctx -> {

@@ -4,24 +4,42 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public final class LevelUps {
-	public enum Kind {SKILL, COLLECTION}
+	public enum Kind {SKILL, COLLECTION, GARDEN, BESTIARY}
 
 	public record LevelUp(Kind kind, String name, String from, String to) {
 		public boolean milestone() {
 			int n = number(to);
-			return n >= 50 || n > 0 && n % 10 == 0;
+			return kind != Kind.BESTIARY && n >= 50 || n > 0 && n % 10 == 0;
 		}
+	}
+
+	private static final Pattern BESTIARY = Pattern.compile("^(\\d+)➡(\\d+)$");
+
+	public static boolean bestiaryHeader(String legacy) {
+		return plain(legacy).equals("BESTIARY MILESTONE");
+	}
+
+	public static LevelUp bestiary(String legacy) {
+		Matcher m = BESTIARY.matcher(plain(legacy));
+		return m.matches() ? new LevelUp(Kind.BESTIARY, "Bestiary", m.group(1), m.group(2)) : null;
+	}
+
+	private static String plain(String legacy) {
+		return legacy.replaceAll("§x(§[0-9a-fA-F]){6}", "").replaceAll("§.", "").strip();
 	}
 
 	private static final Pattern SKILL = Pattern.compile("^SKILL LEVEL UP (.+?) (?:(\\w+)➜)?(\\w+)$");
 	private static final Pattern COLLECTION = Pattern.compile("^COLLECTION LEVEL UP (.+?) (?:(\\w+)➜)?(\\w+)$");
+	private static final Pattern GARDEN = Pattern.compile("^GARDEN MILESTONE (.+?) (?:(\\w+)➜)?(\\w+)$");
 
 	public static LevelUp read(String legacy) {
-		String plain = legacy.replaceAll("§x(§[0-9a-fA-F]){6}", "").replaceAll("§.", "").strip();
+		String plain = plain(legacy);
 		Matcher m = SKILL.matcher(plain);
 		if (m.matches()) return new LevelUp(Kind.SKILL, m.group(1), m.group(2), m.group(3));
 		m = COLLECTION.matcher(plain);
 		if (m.matches()) return new LevelUp(Kind.COLLECTION, m.group(1), m.group(2), m.group(3));
+		m = GARDEN.matcher(plain);
+		if (m.matches()) return new LevelUp(Kind.GARDEN, m.group(1), m.group(2), m.group(3));
 		return null;
 	}
 
