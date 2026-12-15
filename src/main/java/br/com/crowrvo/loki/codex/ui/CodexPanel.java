@@ -73,8 +73,8 @@ public final class CodexPanel {
 	private static final String[] PET_COLORS = {"§f", "§a", "§9", "§5", "§6", "§d"};
 	private static final int GAP = 6, PAD = 12, MAX_W = 220, MIN_LIST_W = 96, MIN_RECIPE_W = 150, BUTTON_H = 16, PIN_W = 54, CRAFT_W = 46;
 	private static final int HANDLE_W = 14, HANDLE_H = 36;
-	private static final String[] KIND_ICONS = {"menu_skyblock_menu", "menu_slayer", "menu_wardrobe", "menu_equipment", "menu_skills", "menu_pets", "menu_storage"};
-	private static final String[] KIND_NAMES = {"All", "Weapons", "Armor", "Accessories", "Tools", "Pets", "Other"};
+	private static final String[] KIND_ICONS = {"menu_skyblock_menu", "menu_slayer", "menu_wardrobe", "menu_equipment", "menu_skills", "menu_pets", "codex_npc", "menu_storage"};
+	private static final String[] KIND_NAMES = {"All", "Weapons", "Armor", "Accessories", "Tools", "Pets", "NPCs", "Other"};
 	private static final int[] CODES = {0x000000, 0x0000AA, 0x00AA00, 0x00AAAA, 0xAA0000, 0xAA00AA, 0xFFAA00, 0xAAAAAA,
 			0x555555, 0x5555FF, 0x55FF55, 0x55FFFF, 0xFF5555, 0xFF55FF, 0xFFFF55, 0xFFFFFF};
 
@@ -150,6 +150,7 @@ public final class CodexPanel {
 		Box treeBox;
 		String treeFor;
 		String obtainFor;
+		boolean npcAbout;
 
 		View(AbstractContainerScreen<?> screen) {
 			this.screen = screen;
@@ -159,7 +160,7 @@ public final class CodexPanel {
 			search.setTextColor(Theme.WHITE);
 			search.setHint(Component.literal("Search…  #lore  @rarity").withColor(Theme.DARK_GRAY_ON_WOOD));
 			search.setValue(query);
-			chronicle = InventoryScreens.redesigned(screen) && ChronicleTracker.enabled();
+			chronicle = screen instanceof InventoryScreen && ChronicleTracker.enabled();
 			if ((chronicle || Menus.title(screen).equals("Craft Item")) && !opening) {
 				focus = null;
 				history.clear();
@@ -441,6 +442,10 @@ public final class CodexPanel {
 				petView(g, font, codex, ix, iw, y, b.y + b.h - 10, mx, my);
 				return;
 			}
+			if (!focus.uses && Codex.isNpc(focus.id) && codex.item(focus.id) != null) {
+				npcView(g, font, codex, ix, iw, y, b.y + b.h - 10, mx, my);
+				return;
+			}
 
 			List<Recipe> all = focus.uses ? codex.uses(focus.id) : codex.recipes(focus.id);
 			LinkedHashSet<Type> types = new LinkedHashSet<>();
@@ -641,11 +646,15 @@ public final class CodexPanel {
 		}
 
 		private void obtaining(GuiGraphicsExtractor g, Font font, String wiki, int ix, int iw, int y, int bottom) {
+			obtaining(g, font, "How to obtain", wiki, ix, iw, y, bottom);
+		}
+
+		private void obtaining(GuiGraphicsExtractor g, Font font, String header, String wiki, int ix, int iw, int y, int bottom) {
 			if (!focus.id.equals(obtainFor)) {
 				obtainFor = focus.id;
 				obtainScroll = 0;
 			}
-			g.centeredText(font, "How to obtain", ix + iw / 2, y, Theme.GOLD);
+			g.centeredText(font, header, ix + iw / 2, y, Theme.GOLD);
 			y += 12;
 			String text = WikiRepo.obtaining(wiki);
 			if (text == null) {
@@ -682,23 +691,112 @@ public final class CodexPanel {
 			if (at == null) return;
 			x = Math.min(x, recipe.x + recipe.w - 20);
 			boolean hover = mx >= x && mx < x + 14 && my >= y && my < y + 14;
-			String name = item.plainName().replaceFirst(" \\(NPC\\)$", "");
-			NpcBeacon.Target current = NpcBeacon.target();
-			boolean on = current != null && current.name().equals(name);
-			Theme.button(g, x, y, 14, 14, hover, on);
+			String name = Codex.npcName(item);
+			Theme.button(g, x, y, 14, 14, hover, beaconOn(item));
 			Theme.glyph(g, "menu_fast_travel", x + 2, y + 2, 10);
-			NpcBeacon.Target target = new NpcBeacon.Target(name, at.island(), at.x(), at.y(), at.z());
-			hits.add(new Hit(x, y, 14, 14, () -> {
-				NpcBeacon.set(target);
-				String warp = NpcBeacon.warpTo(at.island());
-				if (warp != null) ask("Warp to " + NpcBeacon.islandName(at.island()) + "?", () -> LokiClient.runCommand("warp " + warp));
-			}, null, null));
+			hits.add(new Hit(x, y, 14, 14, () -> markNpc(item), null, null));
 			if (!hover) return;
 			List<Component> lines = new ArrayList<>();
 			lines.add(RawText.fromLegacy("§6Waypoint to " + name, '§'));
 			NpcBeacon.describe(at.island(), at.x(), at.y(), at.z()).forEach(l -> lines.add(RawText.fromLegacy(l, '§')));
 			lines.add(RawText.fromLegacy("§eClick §7to mark it with a beacon.", '§'));
 			g.setComponentTooltipForNextFrame(font, lines, mx, my);
+		}
+
+		private static boolean beaconOn(Item npc) {
+			NpcBeacon.Target current = NpcBeacon.target();
+			return current != null && current.name().equals(Codex.npcName(npc));
+		}
+
+		private void markNpc(Item npc) {
+			NeuData.Location at = npc.location();
+			NpcBeacon.set(new NpcBeacon.Target(Codex.npcName(npc), at.island(), at.x(), at.y(), at.z()));
+			String warp = NpcBeacon.warpTo(at.island());
+			if (warp != null) ask("Warp to " + NpcBeacon.islandName(at.island()) + "?", () -> LokiClient.runCommand("warp " + warp));
+		}
+
+		private void npcView(GuiGraphicsExtractor g, Font font, Codex codex, int ix, int iw, int y, int bottom, int mx, int my) {
+			Item npc = codex.item(focus.id);
+			y += 22;
+			Theme.nameplate(g, ix, y, iw, 1f);
+			g.centeredText(font, Theme.title(Component.literal(font.plainSubstrByWidth(Codex.npcName(npc), iw - 10))), ix + iw / 2, y + 4, nameColor(focus.id));
+			y += 22;
+
+			NeuData.Location at = npc.location();
+			if (at != null) {
+				List<String> where = NpcBeacon.describe(at.island(), at.x(), at.y(), at.z());
+				g.centeredText(font, RawText.fromLegacy(font.plainSubstrByWidth(where.getFirst(), iw), '§'), ix + iw / 2, y, Theme.GRAY);
+				y += 12;
+				boolean on = beaconOn(npc);
+				modeButton(g, font, ix, y, iw, on ? "§aLocation highlighted" : "§eShow location", on, mx, my, () -> markNpc(npc));
+				if (mx >= ix && mx < ix + iw && my >= y && my < y + BUTTON_H)
+					g.setComponentTooltipForNextFrame(font, where.stream().map(l -> (Component) RawText.fromLegacy(l, '§')).toList(), mx, my);
+				y += BUTTON_H + 6;
+			} else {
+				g.centeredText(font, "§8Location unknown", ix + iw / 2, y, Theme.DARK_GRAY);
+				y += 14;
+			}
+
+			List<Recipe> offers = codex.offers(focus.id);
+			String wiki = npc.wiki();
+			boolean about = !wiki.isEmpty() && (WikiRepo.obtaining(wiki) != null || !WikiRepo.fetched(wiki));
+			if (!offers.isEmpty() && about) {
+				int tw = (iw - 2) / 2;
+				sideTab(g, font, ix, y, tw, "Shop (" + offers.size() + ")", !npcAbout, mx, my, () -> npcAbout = false);
+				sideTab(g, font, ix + tw + 2, y, iw - tw - 2, "About", npcAbout, mx, my, () -> npcAbout = true);
+				y += BUTTON_H + 4;
+			}
+			obtainMax = 0;
+			if (!offers.isEmpty() && (!npcAbout || !about)) offers(g, font, codex, offers, ix, iw, y, bottom, mx, my);
+			else if (about) obtaining(g, font, "About", wiki, ix, iw, y, bottom);
+			else g.centeredText(font, "Sells nothing the Codex knows of", ix + iw / 2, y + 10, Theme.GRAY);
+		}
+
+		private void offers(GuiGraphicsExtractor g, Font font, Codex codex, List<Recipe> offers, int ix, int iw, int y, int bottom, int mx, int my) {
+			if (!focus.id.equals(obtainFor)) {
+				obtainFor = focus.id;
+				obtainScroll = 0;
+			}
+			int height = bottom - y, row = 20;
+			Theme.inset(g, ix, y, iw, height);
+			obtainMax = Math.max(0, offers.size() * row + 6 - height);
+			obtainScroll = Math.clamp(obtainScroll, 0, obtainMax);
+			int top = y + 3, end = y + height - 3;
+			g.enableScissor(ix + 2, top, ix + iw - 2, end);
+			for (int i = 0; i < offers.size(); i++) {
+				int ry = top + i * row - obtainScroll;
+				if (ry + row <= top || ry >= end) continue;
+				Recipe r = offers.get(i);
+				String id = r.output().id();
+				List<Recipe> sources = codex.recipes(id).stream().filter(o -> o.type() == Type.NPC_SHOP).toList();
+				Runnable open = () -> {
+					history.push(focus);
+					focus = new Focus(id, false, Type.NPC_SHOP, Math.max(0, sources.indexOf(r)));
+				};
+				boolean whole = ry >= top && ry + row <= end;
+				boolean hover = whole && mx >= ix + 2 && mx < ix + iw - 2 && my >= ry && my < ry + row;
+				if (hover) g.fill(ix + 2, ry, ix + iw - 2, ry + row, 0x30FFD070);
+				Theme.slot(g, ix + 5, ry + 2);
+				ItemStack stack = SkyItems.stack(id);
+				g.item(stack, ix + 5, ry + 2);
+				if (r.output().amount() != 1) g.itemDecorations(Minecraft.getInstance().font, stack, ix + 5, ry + 2, amount(r.output().amount()));
+				int tx = ix + 26, tw = iw - 30;
+				g.text(font, font.plainSubstrByWidth(codex.name(id), tw), tx, ry + 2, nameColor(id), true);
+				g.text(font, font.plainSubstrByWidth(cost(codex, r), tw), tx, ry + 11, Theme.GRAY, false);
+				if (!whole) continue;
+				hits.add(new Hit(ix + 5, ry + 2, 16, 16, open, () -> show(id, true), id));
+				hits.add(new Hit(ix + 2, ry, iw - 4, row, open, () -> show(id, true), null));
+			}
+			g.disableScissor();
+		}
+
+		private static String cost(Codex codex, Recipe r) {
+			List<String> parts = new ArrayList<>();
+			for (Stack s : r.inputs()) {
+				if (s == null) continue;
+				parts.add(s.id().equals(NeuData.COINS) ? amount(s.amount()) + " coins" : codex.name(s.id()) + (s.amount() != 1 ? " x" + amount(s.amount()) : ""));
+			}
+			return parts.isEmpty() ? "Free" : String.join(", ", parts);
 		}
 
 		private int drawRecipe(GuiGraphicsExtractor g, Font font, Recipe r, int ix, int iw, int y, int mx, int my) {

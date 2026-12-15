@@ -3,6 +3,7 @@ package br.com.crowrvo.loki.codex.domain;
 import br.com.crowrvo.loki.codex.domain.Codex.Kind;
 import br.com.crowrvo.loki.codex.domain.NeuData.Item;
 import br.com.crowrvo.loki.codex.domain.NeuData.Recipe;
+import br.com.crowrvo.loki.codex.domain.NeuData.Stack;
 import br.com.crowrvo.loki.codex.domain.NeuData.Type;
 import com.google.gson.JsonParser;
 import org.junit.jupiter.api.Test;
@@ -265,6 +266,20 @@ class CodexTest {
 		Codex codex = new Codex(items, List.of());
 		assertEquals(List.of("BEE;4", "STICK"), codex.search("", Kind.ALL));
 		assertTrue(codex.item("BEE;2") != null);
+	}
+
+	@Test
+	void npcsHaveTheirOwnTabAndListWhatTheySell() {
+		Map<String, Item> items = new LinkedHashMap<>();
+		items.put("SAUL_NPC", new Item("SAUL_NPC", "minecraft:player_head", 0, "§9Saul (NPC)", List.of(), "", "", "", null));
+		items.put("STICK", new Item("STICK", "minecraft:stick", 0, "Stick", List.of(), "", "", "", null));
+		Recipe sale = new Recipe(Type.NPC_SHOP, List.of(new Stack(NeuData.COINS, 5)), List.of(new Stack("STICK", 1)), "SAUL_NPC", List.of());
+		Codex codex = new Codex(items, List.of(sale));
+		assertEquals(List.of("STICK"), codex.search("", Kind.ALL));
+		assertEquals(List.of("SAUL_NPC"), codex.search("saul", Kind.NPC));
+		assertEquals(List.of(sale), codex.offers("SAUL_NPC"));
+		assertEquals("Saul", Codex.npcName(items.get("SAUL_NPC")));
+		assertNull(codex.idByName("Saul (NPC)"));
 	}
 
 	@Test

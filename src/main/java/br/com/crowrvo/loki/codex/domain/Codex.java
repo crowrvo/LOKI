@@ -21,7 +21,7 @@ public final class Codex {
 	public static final Codex EMPTY = new Codex(Map.of(), List.of());
 
 	public enum Kind {
-		ALL, WEAPON, ARMOR, ACCESSORY, TOOL, PET, OTHER;
+		ALL, WEAPON, ARMOR, ACCESSORY, TOOL, PET, NPC, OTHER;
 
 		private static final Set<String> WEAPON_TYPES = Set.of("SWORD", "BOW", "LONGSWORD", "WAND", "DAGGER", "FISHING WEAPON", "DEPLOYABLE");
 		private static final Set<String> ARMOR_TYPES = Set.of("HELMET", "CHESTPLATE", "LEGGINGS", "BOOTS", "HAT");
@@ -62,7 +62,7 @@ public final class Codex {
 	}
 
 	private static boolean listable(String id) {
-		return !id.endsWith("_NPC") && !id.endsWith("_MONSTER") && !id.endsWith("_SC");
+		return !id.endsWith("_MONSTER") && !id.endsWith("_SC");
 	}
 
 	private final Map<String, Item> items;
@@ -73,22 +73,25 @@ public final class Codex {
 	private final Map<String, String> npcs = new HashMap<>();
 	private final Map<String, List<Recipe>> made = new HashMap<>();
 	private final Map<String, List<Recipe>> used = new HashMap<>();
+	private final Map<String, List<Recipe>> sold = new HashMap<>();
 
 	public Codex(Map<String, Item> items, List<Recipe> recipes) {
 		this.items = items;
 		for (Item item : items.values()) {
-			if (item.id().endsWith("_NPC")) npcs.putIfAbsent(item.plainName().replace(" (NPC)", "").strip().toLowerCase(Locale.ROOT), item.id());
+			if (isNpc(item.id())) npcs.putIfAbsent(npcName(item).toLowerCase(Locale.ROOT), item.id());
 			if (!listable(item.id())) continue;
 			listed.add(item.id());
-			kinds.put(item.id(), Kind.of(item));
-			searchName.put(item.id(), item.plainName().toLowerCase(Locale.ROOT));
-			byName.putIfAbsent(item.plainName().toLowerCase(Locale.ROOT), item.id());
+			boolean npc = isNpc(item.id());
+			kinds.put(item.id(), npc ? Kind.NPC : Kind.of(item));
+			searchName.put(item.id(), npc ? npcName(item).toLowerCase(Locale.ROOT) : item.plainName().toLowerCase(Locale.ROOT));
+			if (!npc) byName.putIfAbsent(item.plainName().toLowerCase(Locale.ROOT), item.id());
 		}
 		Map<String, String> top = new HashMap<>();
 		for (String id : listed) if (isPet(items.get(id))) top.merge(petType(id), id, (a, b) -> a.compareTo(b) >= 0 ? a : b);
 		listed.removeIf(id -> isPet(items.get(id)) && !top.get(petType(id)).equals(id));
 		for (Recipe r : recipes) {
 			for (Stack s : r.outputs()) made.computeIfAbsent(s.id(), k -> new ArrayList<>()).add(r);
+			if (r.type() == Type.NPC_SHOP) sold.computeIfAbsent(r.extra(), k -> new ArrayList<>()).add(r);
 			if (r.type() == Type.DROPS) continue;
 			Set<String> seen = new HashSet<>();
 			for (Stack s : r.inputs()) {
@@ -152,7 +155,7 @@ public final class Codex {
 		List<String> out = new ArrayList<>();
 		for (String id : listed) {
 			if (only != null && !only.contains(id)) continue;
-			if (kind != Kind.ALL && kinds.get(id) != kind) continue;
+			if (kind == Kind.ALL ? only == null && kinds.get(id) == Kind.NPC : kinds.get(id) != kind) continue;
 			if (!rarities.isEmpty()) {
 				String rarity = rarity(items.get(id));
 				if (rarities.stream().noneMatch(rarity::startsWith)) continue;
@@ -418,6 +421,18 @@ public final class Codex {
 		if (r != null) return r;
 		for (Recipe f : made.getOrDefault(id, List.of())) if (f.type() == Type.FORGE) return f;
 		return null;
+	}
+
+	public static boolean isNpc(String id) {
+		return id.endsWith("_NPC");
+	}
+
+	public static String npcName(Item item) {
+		return item.plainName().replaceFirst(" \\(NPC\\)$", "").strip();
+	}
+
+	public List<Recipe> offers(String npc) {
+		return sold.getOrDefault(npc, List.of());
 	}
 
 	public String npc(String name) {
