@@ -25,11 +25,11 @@ import net.minecraft.world.item.Items;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.function.Consumer;
 
 public final class QuestScreen extends Screen {
 	private enum Mode {
 		ITEMS("Items", "Items", "Search items…"),
-		COLLECTION("Collection", "Coll.", "Search collections…"),
 		KILLS("Kills", "Kills", "Search mobs…"),
 		NOTE("Note", "Note", "Write your quest…");
 
@@ -42,7 +42,11 @@ public final class QuestScreen extends Screen {
 		}
 	}
 
-	private record Pick(String id, String name) {}
+	private record Pick(String id, String name, long[] tiers) {
+		Pick(String id, String name) {
+			this(id, name, null);
+		}
+	}
 
 	private record Hit(int x, int y, int w, int h, Runnable action) {
 		boolean over(double mx, double my) {
@@ -54,7 +58,8 @@ public final class QuestScreen extends Screen {
 
 	private final List<Hit> hits = new ArrayList<>();
 	private Mode mode = Mode.ITEMS;
-	private boolean bestiary;
+	private boolean bestiary, collection;
+	private int tier;
 	private EditBox search, amount;
 	private List<Pick> results = List.of();
 	private Pick picked;
@@ -98,7 +103,7 @@ public final class QuestScreen extends Screen {
 
 	private void setMode(Mode m) {
 		mode = m;
-		picked = null;
+		pick(null);
 		error = null;
 		refresh();
 	}
@@ -107,20 +112,21 @@ public final class QuestScreen extends Screen {
 		pickScroll = 0;
 		error = null;
 		String q = search.getValue().strip().toLowerCase(Locale.ROOT);
-		search.setHint(Component.literal(mode.hint).withColor(Theme.DARK_GRAY_ON_WOOD));
-		amount.setHint(Component.literal(mode == Mode.COLLECTION || mode == Mode.KILLS && bestiary ? "every tier" : mode == Mode.KILLS ? "e.g. 500" : "e.g. 1.5k").withColor(Theme.DARK_GRAY_ON_WOOD));
-		amount.setVisible(mode != Mode.NOTE);
+		boolean collections = collecting();
+		search.setHint(Component.literal(collections ? "Search collections…" : mode.hint).withColor(Theme.DARK_GRAY_ON_WOOD));
+		amount.setHint(Component.literal(mode == Mode.KILLS && bestiary ? "every tier" : mode == Mode.KILLS ? "e.g. 500" : "e.g. 1.5k").withColor(Theme.DARK_GRAY_ON_WOOD));
+		amount.setVisible(mode != Mode.NOTE && !collections);
 		List<Pick> out = new ArrayList<>();
-		if (mode == Mode.ITEMS && !q.isEmpty()) {
+		if (collections) {
+			for (Collections.Category cat : CollectionsRepo.categories())
+				for (Collections.Item c : cat.items())
+					if (c.name().toLowerCase(Locale.ROOT).contains(q)) out.add(new Pick(c.icon(), c.name(), c.tiers()));
+		} else if (mode == Mode.ITEMS && !q.isEmpty()) {
 			Codex codex = NeuRepo.CODEX;
 			for (String id : codex.search(q, Codex.Kind.ALL)) {
 				out.add(new Pick(id, codex.name(id)));
 				if (out.size() == 100) break;
 			}
-		} else if (mode == Mode.COLLECTION) {
-			for (Collections.Category cat : CollectionsRepo.categories())
-				for (Collections.Item c : cat.items())
-					if (c.name().toLowerCase(Locale.ROOT).contains(q)) out.add(new Pick(c.icon(), c.name()));
 		} else if (mode == Mode.KILLS) {
 			for (Bestiary.Family f : BestiaryTracker.families()) {
 				if (!f.name().toLowerCase(Locale.ROOT).contains(q)) continue;
@@ -134,6 +140,20 @@ public final class QuestScreen extends Screen {
 				}
 		}
 		results = out;
+	}
+
+	private boolean collecting() {
+		return mode == Mode.ITEMS && collection;
+	}
+
+	private void pick(Pick p) {
+		picked = p;
+		tier = 0;
+		error = null;
+	}
+
+	private long tierAmount() {
+		return picked == null || picked.tiers() == null || tier == 0 ? 0 : picked.tiers()[tier - 1];
 	}
 
 	private Goals goals() {
@@ -161,16 +181,17 @@ public final class QuestScreen extends Screen {
 			else if (!bestiary && n <= 0) error = "Set how many kills.";
 			ok = error == null && g.trackMob(mob, n, bestiary);
 		} else {
-			long n = amount.getValue().isBlank() ? 0 : Goals.amount(amount.getValue().strip());
-			if (picked == null) error = "Pick " + (mode == Mode.ITEMS ? "an item" : "a collection") + " from the list.";
-			else if (mode == Mode.ITEMS && n <= 0) error = "Set how many you want.";
-			ok = error == null && g.track(picked.id(), picked.name(), n, mode == Mode.COLLECTION);
+			boolean collections = collecting();
+			long n = collections ? tierAmount() : amount.getValue().isBlank() ? 0 : Goals.amount(amount.getValue().strip());
+			if (picked == null) error = "Pick " + (collections ? "a collection" : "an item") + " from the list.";
+			else if (!collections && n <= 0) error = "Set how many you want.";
+			ok = error == null && g.track(picked.id(), picked.name(), n, collections);
 		}
 		if (!ok) return;
 		GoalBook.save();
 		search.setValue("");
 		amount.setValue("");
-		picked = null;
+		pick(null);
 		scroll = Integer.MAX_VALUE;
 	}
 
@@ -290,15 +311,20 @@ public final class QuestScreen extends Screen {
 		}
 		Theme.field(g, search.getX() - 6, search.getY() - 5, search.getWidth() + 12, Theme.FIELD_H);
 
-		int listTop = search.getY() + 18, listBottom = amount.getY() - (mode == Mode.KILLS ? 38 : 20);
-		if (mode == Mode.KILLS) drawKillToggle(g, cx, amount.getY() - 33, cw, mx, my);
+		boolean toggles = mode == Mode.KILLS || mode == Mode.ITEMS;
+		int listTop = search.getY() + 18, listBottom = amount.getY() - (toggles ? 38 : 20);
+		if (mode == Mode.KILLS) drawToggles(g, cx, amount.getY() - 33, cw, "My kills", "Bestiary", bestiary, v -> bestiary = v, mx, my);
+		if (mode == Mode.ITEMS) drawToggles(g, cx, amount.getY() - 33, cw, "Owned", "Collection", collection, v -> {
+			collection = v;
+			pick(null);
+		}, mx, my);
 		if (mode == Mode.NOTE) drawNoteHelp(g, cx, listTop + 2, cw);
 		else drawPicks(g, cx, listTop, cw, listBottom, mx, my);
 
 		if (amount.isVisible()) {
 			g.text(font, "Amount", cx, amount.getY() + 1, Theme.GRAY, false);
 			Theme.field(g, amount.getX() - 6, amount.getY() - 5, amount.getWidth() + 12, Theme.FIELD_H);
-		}
+		} else if (collecting()) drawTiers(g, cx, amount.getY() - 3, cw, mx, my);
 
 		String preview = preview();
 		int py = y1 - BOTTOM - 26;
@@ -313,20 +339,42 @@ public final class QuestScreen extends Screen {
 		hits.add(new Hit(bx, by, bw, 16, this::add));
 	}
 
-	private void drawKillToggle(GuiGraphicsExtractor g, int x, int y, int w, int mx, int my) {
+	private void drawToggles(GuiGraphicsExtractor g, int x, int y, int w, String off, String on, boolean value, Consumer<Boolean> set, int mx, int my) {
 		int bw = (w - 2) / 2;
-		toggle(g, x, y, bw, "My kills", false, mx, my);
-		toggle(g, x + bw + 2, y, bw, "Bestiary", true, mx, my);
+		toggle(g, x, y, bw, off, !value, () -> set.accept(false), mx, my);
+		toggle(g, x + bw + 2, y, bw, on, value, () -> set.accept(true), mx, my);
 	}
 
-	private void toggle(GuiGraphicsExtractor g, int x, int y, int w, String label, boolean value, int mx, int my) {
-		boolean over = mx >= x && my >= y && mx < x + w && my < y + 14, on = bestiary == value;
+	private void toggle(GuiGraphicsExtractor g, int x, int y, int w, String label, boolean on, Runnable action, int mx, int my) {
+		boolean over = mx >= x && my >= y && mx < x + w && my < y + 14;
 		Theme.button(g, x, y, w, 14, over, on);
 		g.text(font, label, x + (w - font.width(label)) / 2, y + 3, on ? Theme.YELLOW : Theme.WHITE, true);
 		hits.add(new Hit(x, y, w, 14, () -> {
-			bestiary = value;
+			action.run();
 			refresh();
 		}));
+	}
+
+	private void drawTiers(GuiGraphicsExtractor g, int x, int y, int w, int mx, int my) {
+		g.text(font, "Up to", x, y + 4, Theme.GRAY, false);
+		int max = picked == null || picked.tiers() == null ? 0 : picked.tiers().length;
+		int bx = x + 50, bw = w - 50, arrow = 16;
+		String label = max == 0 ? "§8Pick a collection" : tier == 0 ? "§fEvery tier §8(" + roman(max) + ")" : String.format(Locale.ROOT, "§fTier %s §8· §e%,d", roman(tier), tierAmount());
+		Theme.field(g, bx + arrow + 2, y, bw - 2 * (arrow + 2), Theme.FIELD_H);
+		Component text = RawText.fromLegacy(label, '§');
+		g.text(font, text, bx + (bw - font.width(text)) / 2, y + 5, Theme.WHITE, false);
+		if (max == 0) return;
+		toggle(g, bx, y + 1, arrow, "◀", false, () -> tier = Math.floorMod(tier - 1, max + 1), mx, my);
+		toggle(g, bx + bw - arrow, y + 1, arrow, "▶", false, () -> tier = Math.floorMod(tier + 1, max + 1), mx, my);
+	}
+
+	private static String roman(int n) {
+		String[] r = {"M", "CM", "D", "CD", "C", "XC", "L", "XL", "X", "IX", "V", "IV", "I"};
+		int[] v = {1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1};
+		StringBuilder out = new StringBuilder();
+		for (int i = 0; i < v.length; i++)
+			for (; n >= v[i]; n -= v[i]) out.append(r[i]);
+		return out.toString();
 	}
 
 	private static ItemStack mobIcon(boolean bestiary) {
@@ -334,7 +382,7 @@ public final class QuestScreen extends Screen {
 	}
 
 	private void drawNoteHelp(GuiGraphicsExtractor g, int x, int y, int w) {
-		String[] lines = {"§7A free objective, ticked by hand.", "", "§7Tip: in §fItems§7, §fCollection§7 or §fKills§7 the", "§7quest follows your progress and", "§7completes itself."};
+		String[] lines = {"§7A free objective, ticked by hand.", "", "§7Tip: in §fItems§7 or §fKills§7 the", "§7quest follows your progress and", "§7completes itself."};
 		for (String line : lines) {
 			g.text(font, RawText.fromLegacy(line, '§'), x, y, Theme.WHITE, false);
 			y += 10;
@@ -345,7 +393,7 @@ public final class QuestScreen extends Screen {
 		Theme.inset(g, x, top, w, bottom - top);
 		int ix = x + 5, iw = w - 10, it = top + 5, ib = bottom - 5;
 		if (results.isEmpty()) {
-			String msg = mode == Mode.ITEMS && search.getValue().isBlank() ? "Type an item name"
+			String msg = mode == Mode.ITEMS && !collection && search.getValue().isBlank() ? "Type an item name"
 					: mode == Mode.KILLS && !bestiary && !search.getValue().isBlank() ? "Counts mobs named \"" + search.getValue().strip() + "\"" : "Nothing found";
 			g.text(font, msg, ix + 2, it + 2, Theme.GRAY, false);
 			return;
@@ -364,8 +412,7 @@ public final class QuestScreen extends Screen {
 			if (over && mx < ix + 17) hovered = stack;
 			g.text(font, font.plainSubstrByWidth(p.name(), iw - 22), ix + 20, y + 5, sel ? Theme.YELLOW : Theme.WHITE, true);
 			if (over) hits.add(new Hit(ix, y, iw, PICK_H, () -> {
-				picked = p;
-				error = null;
+				if (!p.equals(picked)) pick(p);
 			}));
 		}
 		g.disableScissor();
@@ -381,7 +428,7 @@ public final class QuestScreen extends Screen {
 			return n > 0 ? String.format(Locale.ROOT, "Kill %,d %s", n, mob) : null;
 		}
 		if (picked == null) return null;
-		if (mode == Mode.COLLECTION) return picked.name() + " collection " + (n > 0 ? String.format(Locale.ROOT, "to %,d", n) : "through every tier");
+		if (collecting()) return picked.name() + " collection " + (tier > 0 ? String.format(Locale.ROOT, "to tier %s (%,d)", roman(tier), tierAmount()) : "through every tier");
 		return n > 0 ? String.format(Locale.ROOT, "Own %,d %s", n, picked.name()) : null;
 	}
 
@@ -408,8 +455,8 @@ public final class QuestScreen extends Screen {
 	public boolean keyPressed(KeyEvent event) {
 		if (event.isConfirmation() && (search.isFocused() || amount.isFocused())) {
 			if (mode != Mode.NOTE && picked == null && !results.isEmpty()) {
-				picked = results.getFirst();
-				setFocused(amount);
+				pick(results.getFirst());
+				if (!collecting()) setFocused(amount);
 				return true;
 			}
 			add();
