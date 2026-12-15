@@ -45,13 +45,11 @@ public final class Theme {
 	private static final Identifier INSET = sprite("inset");
 	private static final Identifier CLOTH = sprite("cloth");
 	private static final Identifier PLANKS = sprite("planks");
-	private static final Identifier LOGO = sprite("logo");
 	private static final Identifier HUD_BAR = sprite("hud_bar");
 	private static final Identifier HUD_BAR_THIN = sprite("hud_bar_thin");
 	private static final Identifier HUD_SOCKET = sprite("hud_socket");
 	private static final Identifier HUD_SOCKET_WIDE = sprite("hud_socket_wide");
 	public static final int HUD_BAR_H = 13, HUD_THIN_H = 7, ICON = 21, SOCKET = 22;
-	public static final int LOGO_W = 84, LOGO_H = 25;
 	private static final Identifier FRAME = sprite("frame");
 	private static final Identifier FRAME_PURPLE = sprite("frame_purple");
 	private static final Identifier BUTTON = sprite("button");
@@ -64,13 +62,9 @@ public final class Theme {
 	}
 
 	public static int logo(GuiGraphicsExtractor g, int x, int y) {
-		if (plain()) {
 			Font font = font();
 			g.text(font, "LOKI", x, y + (FIELD_H - 8) / 2, GOLD, true);
 			return x + font.width("LOKI");
-		}
-		blit(g, LOGO, x, y + (FIELD_H - LOGO_H) / 2, LOGO_W, LOGO_H);
-		return x + LOGO_W;
 	}
 
 	public static void field(GuiGraphicsExtractor g, int x, int y, int w, int h) {
@@ -242,15 +236,7 @@ public final class Theme {
 
 	public static void barHousing(GuiGraphicsExtractor g, int x, int y, int w) {
 		if (saga()) return;
-		int cap = 50, mid = w - 2 * cap, full = BAR_HOUSING_W, h = BAR_HOUSING_H;
-		Identifier s = sprite("bar_housing");
-		if (plain()) {
-			blit(g, s, x, y + BAR_LIFT, w, h - BAR_LIFT);
-			return;
-		}
-		g.blitSprite(GuiPipeline.TEXTURED, s, full, h, 0, 0, x, y, cap, h);
-		g.blitSprite(GuiPipeline.TEXTURED, s, full, h, (full - mid) / 2, 0, x + cap, y, mid, h);
-		g.blitSprite(GuiPipeline.TEXTURED, s, full, h, full - cap, 0, x + w - cap, y, cap, h);
+		blit(g, sprite("bar_housing"), x, y + BAR_LIFT, w, BAR_HOUSING_H - BAR_LIFT);
 	}
 
 	public static void barWing(GuiGraphicsExtractor g, int x, int y, int w, boolean left) {
@@ -375,10 +361,6 @@ public final class Theme {
 		return LokiClient.CONFIG.performance.menuAnimations;
 	}
 
-	public static boolean plain() {
-		return LokiClient.CONFIG.menus.skin != MenusConfig.Skin.NORSE;
-	}
-
 	public static boolean saga() {
 		return LokiClient.CONFIG.menus.skin == MenusConfig.Skin.SAGA;
 	}
@@ -388,7 +370,7 @@ public final class Theme {
 	}
 
 	private static boolean norse() {
-		return LokiClient.CONFIG.menus.norseFont && (saga() || !plain());
+		return LokiClient.CONFIG.menus.norseFont && saga();
 	}
 
 	public static void box(GuiGraphicsExtractor g, int x, int y, int w, int h) {
@@ -564,7 +546,7 @@ public final class Theme {
 
 	private static void blit(GuiGraphicsExtractor g, Identifier sprite, int x, int y, int w, int h, float alpha) {
 		String path = sprite.getPath();
-		if (vanilla() ? VanillaSkin.draw(g, path, x, y, w, h, alpha) : saga() ? SagaSkin.draw(g, path, x, y, w, h, alpha) : plain() && PlainSkin.draw(g, path, x, y, w, h, alpha)) return;
+		if (vanilla() ? VanillaSkin.draw(g, path, x, y, w, h, alpha) : saga() ? SagaSkin.draw(g, path, x, y, w, h, alpha) : PlainSkin.draw(g, path, x, y, w, h, alpha)) return;
 		if (alpha >= 1) g.blitSprite(GuiPipeline.TEXTURED, sprite, x, y, w, h);
 		else g.blitSprite(GuiPipeline.TEXTURED, sprite, x, y, w, h, alpha);
 	}

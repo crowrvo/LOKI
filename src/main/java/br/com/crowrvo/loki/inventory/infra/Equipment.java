@@ -1,6 +1,5 @@
 package br.com.crowrvo.loki.inventory.infra;
 
-import br.com.crowrvo.loki.LokiClient;
 import br.com.crowrvo.loki.shared.skyblock.domain.TabWidgets;
 import br.com.crowrvo.loki.shared.skyblock.infra.Menus;
 import br.com.crowrvo.loki.shared.skyblock.infra.SkyProfile;
@@ -35,7 +34,6 @@ public final class Equipment {
 	private static ItemStack[] shown;
 
 	public static void register() {
-		if (!LokiClient.CONFIG.inventory.equipment) return;
 		load();
 		ScreenEvents.AFTER_INIT.register((mc, screen, w, h) -> {
 			if (screen instanceof AbstractContainerScreen<?> menu && source(menu)) {

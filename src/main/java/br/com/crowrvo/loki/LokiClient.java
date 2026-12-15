@@ -27,7 +27,6 @@ import br.com.crowrvo.loki.hud.ui.InfoHud;
 import br.com.crowrvo.loki.hud.ui.MenuBar;
 import br.com.crowrvo.loki.hud.ui.StatusHud;
 import br.com.crowrvo.loki.inventory.infra.Equipment;
-import br.com.crowrvo.loki.inventory.ui.EquipmentColumn;
 import br.com.crowrvo.loki.inventory.ui.InventoryScreens;
 import br.com.crowrvo.loki.inventory.ui.QuickAccess;
 import br.com.crowrvo.loki.shared.config.Category;
@@ -103,7 +102,6 @@ public class LokiClient implements ClientModInitializer {
 		CodexPanel.register();
 		InventoryScreens.register();
 		Equipment.register();
-		EquipmentColumn.register();
 		QuickAccess.register();
 		SkyLooks.register();
 		LearnedRecipes.register();

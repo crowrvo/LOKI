@@ -52,7 +52,7 @@ public final class QuickAccess {
 		}
 	}
 
-	private static final int SIZE = 20, STEP = 22, FRAME = 14;
+	private static final int SIZE = 20, STEP = 22;
 
 	private record Spot(Button button, int x, int y) {}
 
@@ -78,13 +78,12 @@ public final class QuickAccess {
 		if (!shown()) return List.of();
 		ContainerScreenAccessor acc = (ContainerScreenAccessor) screen;
 		int l = acc.loki$left(), t = acc.loki$top(), w = acc.loki$width(), h = acc.loki$height();
-		int frame = InventoryScreens.redesigned(screen) ? FRAME : 0;
-		int perRow = Math.max(1, (w + 2 * frame + 2) / STEP);
+		int perRow = Math.max(1, (w + 2) / STEP);
 		List<Button> buttons = LokiClient.CONFIG.inventory.quickAccess;
 		List<Spot> out = new java.util.ArrayList<>();
 		int below = Math.min(perRow, buttons.size());
-		row(buttons.subList(0, below), l + w / 2, t + h + frame + 3, out);
-		if (buttons.size() > below) row(buttons.subList(below, Math.min(buttons.size(), below + perRow)), l + w / 2, t - frame - 3 - SIZE, out);
+		row(buttons.subList(0, below), l + w / 2, t + h + 3, out);
+		if (buttons.size() > below) row(buttons.subList(below, Math.min(buttons.size(), below + perRow)), l + w / 2, t - 3 - SIZE, out);
 		return out;
 	}
 

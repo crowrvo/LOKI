@@ -68,31 +68,8 @@ public final class ProfilesScreen {
 		Theme.glyph(g, "hall/crest_" + note.crest, cx - 12 * scale, y, 24 * scale, 30 * scale);
 	}
 
-	private static final int CARD_CORNER_W = 13, CARD_CORNER_H = 21;
-
 	static void frame(GuiGraphicsExtractor g, String name, int x, int y, int w, int h) {
-		if (Theme.plain()) {
-			Theme.box(g, x, y, w, h, name.contains("current") ? Theme.GOLD : name.contains("locked") || name.contains("empty") ? Theme.DARK_GRAY : 0);
-			return;
-		}
-		int cw = CARD_CORNER_W, ch = CARD_CORNER_H, mid = switch (name) {
-			case "profile_card_empty" -> 14;
-			case "profile_card_locked" -> 15;
-			default -> 17;
-		};
-		String p = "hall/" + name;
-		Theme.glyph(g, p + "_fill", x + cw, y + ch, w - cw * 2, h - ch * 2);
-		Theme.glyph(g, p + "_left", x, y + ch, cw, h - ch * 2);
-		Theme.glyph(g, p + "_right", x + w - cw, y + ch, cw, h - ch * 2);
-		int mx = x + (w - mid) / 2;
-		Theme.glyph(g, p + "_top_fill", x + cw, y, w - cw * 2, ch);
-		Theme.glyph(g, p + "_top", mx, y, mid, ch);
-		Theme.glyph(g, p + "_bottom_fill", x + cw, y + h - ch, w - cw * 2, ch);
-		Theme.glyph(g, p + "_bottom", mx, y + h - ch, mid, ch);
-		Theme.glyph(g, p + "_tl", x, y, cw, ch);
-		Theme.glyph(g, p + "_tr", x + w - cw, y, cw, ch);
-		Theme.glyph(g, p + "_bl", x, y + h - ch, cw, ch);
-		Theme.glyph(g, p + "_br", x + w - cw, y + h - ch, cw, ch);
+		Theme.box(g, x, y, w, h, name.contains("current") ? Theme.GOLD : name.contains("locked") || name.contains("empty") ? Theme.DARK_GRAY : 0);
 	}
 
 	private static final List<EquipmentSlot> ARMOR = List.of(EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET);

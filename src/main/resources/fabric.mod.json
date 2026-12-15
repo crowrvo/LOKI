@@ -20,7 +20,6 @@
     "loki.dev.mixins.json",
     "loki.nameplates.mixins.json",
     "loki.combat.mixins.json",
-    "loki.title.mixins.json",
     "loki.lock.mixins.json",
     "loki.packs.mixins.json",
     "loki.discovery.mixins.json",

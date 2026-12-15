@@ -19,7 +19,6 @@ import br.com.crowrvo.loki.codex.infra.SkyItems;
 import br.com.crowrvo.loki.codex.infra.WikiRepo;
 import br.com.crowrvo.loki.commands.ui.HypixelCommands;
 import br.com.crowrvo.loki.quests.ui.ChapterQuests;
-import br.com.crowrvo.loki.inventory.ui.InventoryScreens;
 import br.com.crowrvo.loki.prices.domain.Prices;
 import br.com.crowrvo.loki.prices.infra.PriceRepo;
 import br.com.crowrvo.loki.shared.skyblock.ui.MenuRedesigns;
@@ -186,15 +185,14 @@ public final class CodexPanel {
 		}
 
 		private void layout(int sw, int sh) {
-			int gap = InventoryScreens.redesigned(screen) ? 16 : GAP;
 			int left = acc().loki$left(), right = left + acc().loki$width();
 			var cfg = LokiClient.CONFIG.inventory;
 			int hy = (sh - HANDLE_H) / 2;
-			int lw = Math.min(MAX_W, sw - right - gap - 4 - HANDLE_W);
+			int lw = Math.min(MAX_W, sw - right - GAP - 4 - HANDLE_W);
 			boolean listFits = codex() && lw >= MIN_LIST_W;
 			list = listFits && !cfg.hideCodex ? new Box(sw - 4 - lw, 4, lw, sh - 8) : null;
 			listHandle = !listFits ? null : new Box(list == null ? sw - 4 - HANDLE_W : list.x - HANDLE_W, hy, HANDLE_W, HANDLE_H);
-			int rw = Math.min(MAX_W, left - gap - 4 - HANDLE_W);
+			int rw = Math.min(MAX_W, left - GAP - 4 - HANDLE_W);
 			boolean recipeFits = rw >= MIN_RECIPE_W;
 			recipe = recipeFits && !cfg.hideChronicle ? new Box(4, 4, rw, sh - 8) : null;
 			recipeHandle = !recipeFits ? null : new Box(recipe == null ? 4 : 4 + rw, hy, HANDLE_W, HANDLE_H);

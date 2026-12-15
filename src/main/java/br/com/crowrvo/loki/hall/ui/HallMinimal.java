@@ -67,7 +67,7 @@ final class HallMinimal {
 
 	private static void cell(HallScreen.View view, GuiGraphicsExtractor g, Font font, HallEntry e, int x, int y, boolean hover) {
 		Theme.button(g, x, y, CELL_W, CELL_H, hover, false);
-		HallArt.bigIcon(g, e, x + 15, y + CELL_H / 2);
+		icon(g, e, x + 15, y + CELL_H / 2);
 		HallPreview p = view.preview(e);
 		String head = (e.group == HallEntry.Group.LOKI ? "§d" : "§6") + view.label(e) + (e.key != 0 ? " §8" + e.key : "");
 		g.text(font, RawText.fromLegacy(head, '§'), x + 30, y + 6, Theme.WHITE, true);
@@ -81,6 +81,12 @@ final class HallMinimal {
 			g.fill(x + 30, y + CELL_H - 4, x + 30 + bw, y + CELL_H - 3, 0xFF3A2A1C);
 			g.fill(x + 30, y + CELL_H - 4, x + 30 + (int) (bw * Math.min(1, p.progress())), y + CELL_H - 3, Theme.XP_FILL);
 		}
+	}
+
+	private static void icon(GuiGraphicsExtractor g, HallEntry e, int cx, int cy) {
+		if (e.icon.startsWith("menu_")) Theme.glyph(g, e.icon + "_large", cx - 12, cy - 12, 24);
+		else if (e.icon.startsWith("hall/icon_")) Theme.glyph(g, "hall/icon_small_" + e.icon.substring(10), cx - 8, cy - 8, 17);
+		else Theme.glyph(g, e.icon, cx - 8, cy - 8, 16);
 	}
 
 	private HallMinimal() {}

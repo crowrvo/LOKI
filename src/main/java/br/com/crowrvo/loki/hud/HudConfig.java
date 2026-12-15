@@ -4,7 +4,7 @@ import br.com.crowrvo.loki.hud.domain.HudLayout;
 import br.com.crowrvo.loki.shared.config.Option;
 
 public class HudConfig {
-	@Option(name = "Enabled", desc = "Norse status HUD above the hotbar. Off: the vanilla HUD as usual.")
+	@Option(name = "Enabled", desc = "Status HUD above the hotbar. Off: the vanilla HUD as usual.")
 	public boolean enabled = true;
 
 	@Option(name = "Health Bar", desc = "SkyBlock health from the action bar (vanilla hearts elsewhere), absorption in gold.")
@@ -40,10 +40,10 @@ public class HudConfig {
 	@Option(name = "Thermometer", desc = "Cold in the Glacite areas and heat in the Crystal Hollows, on an upright thermometer.")
 	public boolean temperature = true;
 
-	@Option(name = "Norse Hotbar", desc = "Wooden slots with gold knotwork in place of the vanilla hotbar (items stay vanilla).")
+	@Option(name = "Skinned Hotbar", desc = "The hotbar drawn in the skin's style (items stay vanilla).")
 	public boolean hotbar = true;
 
-	@Option(name = "Held Item Name", desc = "Name of the item you switch to, on a Norse nameplate above the bars.")
+	@Option(name = "Held Item Name", desc = "Name of the item you switch to, on a nameplate above the bars.")
 	public boolean heldItem = true;
 
 	@Option(name = "Ability Alerts", desc = "Ability cooldown and missing-mana messages leave the chat and show briefly above your resource bars. A failed ability also gives back the mana the bars took off ahead of time.")

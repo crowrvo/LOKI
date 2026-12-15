@@ -164,12 +164,10 @@ public final class HeartScreen {
 			cx = x0 + (x1 - x0 - l.width()) / 2;
 			cy = top + (bottom - top - l.height()) / 2;
 			Theme.frame(g, cx - 5, cy - 5, l.width() + 10, l.height() + 10);
-			boolean plain = Theme.plain();
-			if (plain) links(g);
-			else g.blit(GuiPipeline.TEXTURED, texture, cx, cy, 0f, 0f, l.width(), l.height(), l.width(), l.height(), l.width(), l.height());
+			g.blit(GuiPipeline.TEXTURED, texture, cx, cy, 0f, 0f, l.width(), l.height(), l.width(), l.height(), l.width(), l.height());
 
 			double t = Theme.menuMotion() ? (System.currentTimeMillis() % 1_000_000) / 1000.0 : 0;
-			if (Theme.menuMotion() && !plain) ambient(g, t);
+			if (Theme.menuMotion()) ambient(g, t);
 			int liveTop = -1, liveBottom = Integer.MAX_VALUE;
 			for (Tier tier : page.tiers()) {
 				liveTop = Math.max(liveTop, tier.number());
@@ -179,10 +177,8 @@ public final class HeartScreen {
 
 			double k = HeartNodes.scale(l);
 			HeartNodes.Art[] ornaments = HeartNodes.ornaments(tree.kind());
-			if (!plain) {
-				sprite(g, ornaments[0], cx + 2, cy + 2, k);
-				sprite(g, ornaments[1], cx + l.width() - 2 - (int) (ornaments[1].w() * k), cy + l.height() - 2 - (int) (ornaments[1].h() * k), k);
-			}
+			sprite(g, ornaments[0], cx + 2, cy + 2, k);
+			sprite(g, ornaments[1], cx + l.width() - 2 - (int) (ornaments[1].w() * k), cy + l.height() - 2 - (int) (ornaments[1].h() * k), k);
 
 			Perk hovered = null;
 			for (Perk p : tree.perks()) {
@@ -228,16 +224,6 @@ public final class HeartScreen {
 			NativeImage img = new NativeImage(art.w, art.h, false);
 			for (int y = 0; y < art.h; y++) for (int x = 0; x < art.w; x++) img.setPixel(x, y, art.px[y * art.w + x]);
 			Textures.put(texture, img);
-		}
-
-		private void links(GuiGraphicsExtractor g) {
-			for (int[] v : art.veins) {
-				int steps = Math.max(Math.abs(v[2] - v[0]), Math.abs(v[3] - v[1]));
-				for (int s = 0; s <= steps; s++) {
-					int x = cx + v[0] + (v[2] - v[0]) * s / Math.max(1, steps), y = cy + v[1] + (v[3] - v[1]) * s / Math.max(1, steps);
-					g.fill(x, y, x + 1, y + 1, 0xFF6A6A78);
-				}
-			}
 		}
 
 		private void ambient(GuiGraphicsExtractor g, double t) {

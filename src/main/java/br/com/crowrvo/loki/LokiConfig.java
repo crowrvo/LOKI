@@ -52,10 +52,10 @@ public class LokiConfig {
 	@Category(name = "Chat", group = "Interface", desc = "Everything in the chat; each feature can be turned off.")
 	public ChatConfig chat = new ChatConfig();
 
-	@Category(name = "HUD", group = "Interface", desc = "Norse status bars; each one can be turned off.")
+	@Category(name = "HUD", group = "Interface", desc = "Status bars; each one can be turned off.")
 	public HudConfig hud = new HudConfig();
 
-	@Category(name = "Inventory", group = "Interface", desc = "The Norse inventory and the Codex recipe browser.")
+	@Category(name = "Inventory", group = "Interface", desc = "The inventory and the Codex recipe browser.")
 	public InventoryConfig inventory = new InventoryConfig();
 
 	@Category(name = "Nameplates", group = "Interface", desc = "Plaques with level, name and health above SkyBlock mobs.")
@@ -149,6 +149,8 @@ public class LokiConfig {
 		}
 		JsonObject menus = json.has("menus") ? json.getAsJsonObject("menus") : null;
 		if (menus != null && menus.has("skin") && menus.get("skin").getAsString().equals("NORSE")) menus.remove("skin");
+		if (menus != null && menus.has("skyblockMenu") && menus.get("skyblockMenu").isJsonPrimitive() && menus.getAsJsonPrimitive("skyblockMenu").isString())
+			menus.addProperty("skyblockMenu", !menus.get("skyblockMenu").getAsString().equals("OFF"));
 		JsonObject images = json.has("bridge") && json.getAsJsonObject("bridge").has("images") ? json.getAsJsonObject("bridge").getAsJsonObject("images") : null;
 		if (images != null && images.has("urlTemplate") && images.get("urlTemplate").getAsString().equals("https://{sub}.uguu.se/{file}.png")) images.remove("urlTemplate");
 		return json;

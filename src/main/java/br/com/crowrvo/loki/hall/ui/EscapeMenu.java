@@ -24,7 +24,7 @@ public final class EscapeMenu {
 		MenusConfig c = LokiClient.CONFIG.menus;
 		long now = System.currentTimeMillis();
 		if (repeat) return now - sentAt < RETRY_MS;
-		if (shift || !c.escapeMenu || c.skyblockMenu == MenusConfig.SkyBlockMenu.OFF || mc.player == null
+		if (shift || !c.escapeMenu || !c.skyblockMenu || mc.player == null
 				|| mc.gui.screen() != null || !WorldInfo.skyBlockSidebar() || now - sentAt < RETRY_MS) return false;
 		sentAt = now;
 		if (mc.player.isUsingItem()) mc.player.cancelUsingItem();

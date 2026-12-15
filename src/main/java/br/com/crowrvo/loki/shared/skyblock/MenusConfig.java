@@ -1,13 +1,10 @@
 package br.com.crowrvo.loki.shared.skyblock;
 
 import br.com.crowrvo.loki.shared.config.Option;
-import br.com.crowrvo.loki.shared.config.Retired;
 
 public class MenusConfig {
-	public enum SkyBlockMenu {FULL, MINIMAL, OFF}
-
-	@Option(name = "SkyBlock Menu", desc = "The SkyBlock Menu as a Norse great hall: every button is something in the hall, with its progress, timers and pet shown at a glance. Minimal: a small board of icons where the chest was. Off: the Hypixel menu. Full falls back to Minimal on small screens.")
-	public SkyBlockMenu skyblockMenu = SkyBlockMenu.FULL;
+	@Option(name = "SkyBlock Menu", desc = "The SkyBlock Menu as a board of icons grouped by kind, with progress, timers and your pet at a glance, plus LOKI's own shortcuts. Off: the Hypixel menu.")
+	public boolean skyblockMenu = true;
 
 	@Option(name = "Escape Opens SkyBlock Menu", desc = "On SkyBlock, Escape opens the SkyBlock Menu with the game's own options at the bottom (Options, Game Menu, Disconnect). Shift+Escape, or Escape again while the menu is still coming, opens the Minecraft pause menu.")
 	public boolean escapeMenu = true;
@@ -41,17 +38,11 @@ public class MenusConfig {
 	@Option(name = "Keep Cursor Between Menus", desc = "When a menu closes and the next one opens right after (clicking through Hypixel menus), the cursor stays where it was instead of jumping to the middle of the screen.")
 	public boolean keepCursor = true;
 
-	public enum Skin {
-		SAGA, PLAIN, VANILLA,
-		@Retired NORSE
-	}
+	public enum Skin {SAGA, PLAIN, VANILLA}
 
-	@Option(name = "Skin", desc = "Saga: drawn like LOKI's announcements: dark bands with old-gold lines, gems at the corners and rune-carved titles, no artwork needed. Plain: every feature stays, drawn as flat boxes with the Minecraft font; icons stay, the Great Hall uses the Minimal board and the Heart tree drops its painted backdrop. Vanilla: like Plain, but with Minecraft's own buttons, text fields, slots, hotbar and tooltip boxes.")
+	@Option(name = "Skin", desc = "Saga: drawn like LOKI's announcements: dark bands with old-gold lines, gems at the corners and rune-carved titles, no artwork needed. Plain: every feature stays, drawn as flat boxes with the Minecraft font; icons stay. Vanilla: like Plain, but with Minecraft's own buttons, text fields, slots, hotbar and tooltip boxes.")
 	public Skin skin = Skin.SAGA;
 
 	@Option(name = "Norse Font", desc = "Rune-carved letters in everything LOKI draws: HUD, bottom bar, panels, menus, the Codex and this screen. Off: the Minecraft font. Item tooltips and the chat messages keep the Minecraft font.")
 	public boolean norseFont = true;
-
-	@Option(name = "Title Screen", desc = "The title screen becomes the Great Hall at night: fires burning, stars in the window, the LOKI emblem and carved buttons. Needs the Norse artwork, retired until the new art is ready.")
-	public boolean titleScreen = true;
 }

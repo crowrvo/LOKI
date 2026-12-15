@@ -18,7 +18,7 @@ public class PresetScreen extends Screen {
 	private static final List<Card> CARDS = List.of(
 			new Card(PerformanceConfig.Preset.QUALITY, "Quality", "Every flame, rune and ripple alive: liquid bars, live hearth fire, fireflies and stars."),
 			new Card(PerformanceConfig.Preset.BALANCED, "Balanced", "The HUD you always see stands still; menus keep their fire and life. Recommended."),
-			new Card(PerformanceConfig.Preset.LIGHT, "Light", "Everything still: the same Norse look with no animation, for weaker machines."));
+			new Card(PerformanceConfig.Preset.LIGHT, "Light", "Everything still: the same look with no animation, for weaker machines."));
 
 	private final Screen parent;
 	private int x0, y0;

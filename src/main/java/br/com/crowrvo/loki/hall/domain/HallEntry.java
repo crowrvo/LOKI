@@ -28,7 +28,6 @@ public enum HallEntry {
 	CHRONICLE(null, Group.LOKI, 0, "hall/icon_chronicle"),
 	HUD(null, Group.LOKI, 0, "hall/icon_hud"),
 	CONFIG(null, Group.LOKI, 0, "hall/icon_config"),
-	MIRROR(null, Group.LOKI, 'M', "hall/icon_mirror"),
 	CLOSE("Close", Group.WORLD, 0, "hall/icon_close");
 
 	public enum Group {
