@@ -33,8 +33,8 @@ class ConversationTest {
 		assertEquals(2, c.lines().size());
 		assertTrue(c.add(Conversation.parse("§e[NPC] §r§dElizabeth§r§f: §rHi", 2_000)));
 		assertEquals(1, c.lines().size());
-		assertFalse(c.over(2_000 + 6_000));
-		assertTrue(c.over(2_000 + 6_000 + 2 * 45));
+		assertFalse(c.over(2_000 + 44 + 3_000));
+		assertTrue(c.over(2_000 + 45 + 3_000));
 		assertEquals(0, Conversation.typed(c.last(), 2_000));
 		assertEquals(2, Conversation.typed(c.last(), 60_000));
 	}

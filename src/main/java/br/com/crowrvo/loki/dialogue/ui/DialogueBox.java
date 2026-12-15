@@ -28,6 +28,7 @@ import net.minecraft.client.gui.screens.ChatScreen;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
+import net.minecraft.network.protocol.common.ServerboundCustomClickActionPacket;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.FormattedCharSequence;
@@ -36,6 +37,8 @@ import net.minecraft.world.phys.Vec3;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Locale;
 import java.util.Optional;
 import org.slf4j.LoggerFactory;
@@ -46,6 +49,7 @@ public final class DialogueBox {
 	private static final Conversation conversation = new Conversation();
 	private static final ArrayDeque<Pending> QUEUE = new ArrayDeque<>();
 	private static final List<Button> buttons = new ArrayList<>();
+	private static final Map<String, ClickEvent.Custom> CUSTOM = new HashMap<>();
 	private static Speakers.Speaker speaker;
 	private static Vec3 anchor;
 
@@ -112,19 +116,33 @@ public final class DialogueBox {
 
 	private static List<Conversation.Option> options(Component message) {
 		List<Conversation.Option> out = new ArrayList<>();
+		CUSTOM.clear();
+		boolean[] open = {false};
 		message.visitUnbounded((Style style, String text) -> {
 			String command = switch (style.getClickEvent()) {
 				case ClickEvent.RunCommand run -> run.command();
 				case ClickEvent.SuggestCommand suggest -> suggest.command();
+				case ClickEvent.Custom custom -> {
+					String key = "custom:" + custom.id() + custom.payload().map(Object::toString).orElse("");
+					CUSTOM.put(key, custom);
+					yield key;
+				}
 				case null, default -> null;
 			};
-			if (command != null && !text.isBlank()) {
-				String label = text.strip().replaceAll("^\\[|]$", "");
-				if (!out.isEmpty() && out.getLast().command().equals(command)) {
-					var last = out.removeLast();
-					out.add(new Conversation.Option(last.label() + label, command));
-				} else out.add(new Conversation.Option(label, command));
+			if (text.isBlank()) return Optional.empty();
+			if (command == null) {
+				if (!open[0] || out.isEmpty()) return Optional.empty();
+				command = out.getLast().command();
 			}
+			String label = text.strip();
+			boolean continues = !out.isEmpty() && out.getLast().command().equals(command);
+			if (!continues) open[0] = label.startsWith("[");
+			if (label.endsWith("]")) open[0] = false;
+			label = label.replaceAll("^\\[|]$", "");
+			if (continues) {
+				var last = out.removeLast();
+				out.add(new Conversation.Option(last.label() + label, command));
+			} else out.add(new Conversation.Option(label, command));
 			return Optional.empty();
 		}, Style.EMPTY);
 		return out;
@@ -156,7 +174,10 @@ public final class DialogueBox {
 		conversation.choose();
 		buttons.clear();
 		UiSounds.play(SoundEvents.UI_BUTTON_CLICK.value(), 1f, 0.4f);
-		HypixelCommands.sendToServer(command.startsWith("/") ? command.substring(1) : command);
+		ClickEvent.Custom custom = CUSTOM.get(command);
+		var player = Minecraft.getInstance().player;
+		if (custom == null) HypixelCommands.sendToServer(command.startsWith("/") ? command.substring(1) : command);
+		else if (player != null) player.connection.send(new ServerboundCustomClickActionPacket(custom.id(), custom.payload()));
 	}
 
 	private static String key(int i) {

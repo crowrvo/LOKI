@@ -11,7 +11,7 @@ public final class Conversation {
 	private static final Pattern NPC = Pattern.compile("^§e\\[NPC] (?:§r)?((?:§.)*)(.+?)§r§f: (?:§r)?(.*)$");
 	private static final String PHONE = "§b✆ ";
 	private static final int KEEP = 4;
-	private static final long LINGER_MS = 6_000, PER_CHAR_MS = 45, CHOOSE_MS = 30_000;
+	private static final long SILENCE_MS = 3_000, CHOOSE_MS = 30_000;
 	public static final double CHARS_PER_SECOND = 45;
 
 	public record Line(String speaker, String color, String text, boolean phone, long at) {
@@ -79,7 +79,7 @@ public final class Conversation {
 	public long endsAt() {
 		Line last = last();
 		if (last == null) return 0;
-		long end = last.at() + LINGER_MS + last.plain().length() * PER_CHAR_MS;
+		long end = last.at() + (long) Math.ceil(last.plain().length() * 1000 / CHARS_PER_SECOND) + SILENCE_MS;
 		return options.isEmpty() ? end : Math.max(end, offeredAt + CHOOSE_MS);
 	}
 
