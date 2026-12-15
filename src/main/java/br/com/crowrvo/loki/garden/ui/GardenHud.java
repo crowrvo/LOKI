@@ -85,7 +85,7 @@ public final class GardenHud {
 		out.add(RawText.fromLegacy("§7Cost §6" + Prices.coins(cost) + (missing ? " §8(some unpriced)" : ""), '§'));
 		if (rewards > 0) out.add(RawText.fromLegacy("§7Reward items §6" + Prices.coins(rewards), '§'));
 		double net = cost - rewards;
-		if (o.copper() > 0) out.add(RawText.fromLegacy("§7Copper §c" + o.copper() + " §8· §6" + Prices.coins(Math.max(0, net) / o.copper()) + " §7coins/copper", '§'));
+		if (o.brass() > 0) out.add(RawText.fromLegacy("§7Brass §c" + o.brass() + " §8· §6" + Prices.coins(Math.max(0, net) / o.brass()) + " §7coins/brass", '§'));
 		if (net < 0) out.add(RawText.fromLegacy("§aProfit §6" + Prices.coins(-net), '§'));
 		return out;
 	}

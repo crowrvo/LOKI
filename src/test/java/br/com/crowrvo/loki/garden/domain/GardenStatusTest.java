@@ -44,9 +44,9 @@ class GardenStatusTest {
 	@Test
 	void readsAVisitorOffer() {
 		GardenStatus.Offer o = GardenStatus.offer(List.of("§7Items Required:", " §aEnchanted Hay Bale §8x12", " §fWheat §8x64", "",
-				"§7Rewards:", " §8+§c20 Copper", " §8+§21.6k §7Farming XP", " §8+§24 §7Garden Experience", " §9Fruit Bowl", "", "§eClick to give!"));
+				"§7Rewards:", " §8+§c20 Brass", " §8+§21.6k §7Farming XP", " §8+§24 §7Garden Experience", " §9Fruit Bowl", "", "§eClick to give!"));
 		assertEquals(List.of(new GardenStatus.Stack("Enchanted Hay Bale", 12), new GardenStatus.Stack("Wheat", 64)), o.required());
-		assertEquals(20, o.copper());
+		assertEquals(20, o.brass());
 		assertEquals(1600, o.farmingXp());
 		assertEquals(4, o.gardenXp());
 		assertEquals(List.of(new GardenStatus.Stack("Fruit Bowl", 1)), o.items());

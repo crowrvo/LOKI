@@ -12,14 +12,14 @@ public record GardenStatus(int pests, List<String> pestPlots, String spray, Stri
 		List<Visitor> visitors, String nextVisitor, String contest, List<String> contestLines) {
 	public record Visitor(String name, char color) {}
 
-	public record Offer(List<Stack> required, List<Stack> items, int copper, double gardenXp, double farmingXp) {}
+	public record Offer(List<Stack> required, List<Stack> items, int brass, double gardenXp, double farmingXp) {}
 
 	public record Stack(String name, int count) {}
 
 	public static final GardenStatus EMPTY = new GardenStatus(-1, List.of(), "", "", "", "", List.of(), "", "", List.of());
 
 	private static final Pattern COUNT_AFTER = Pattern.compile("^(.+?) x([\\d,]+)$"), COUNT_BEFORE = Pattern.compile("^([\\d,]+)x (.+)$");
-	private static final Pattern REWARD = Pattern.compile("^\\+([\\d.,]+[kM]?) (Copper|Garden Experience|Farming XP|.+)$");
+	private static final Pattern REWARD = Pattern.compile("^\\+([\\d.,]+[kM]?) (Brass|Copper|Garden Experience|Farming XP|.+)$");
 
 	public boolean queueFull() {
 		return nextVisitor.contains("Queue Full");
@@ -75,7 +75,7 @@ public record GardenStatus(int pests, List<String> pestPlots, String spray, Stri
 
 	public static Offer offer(List<String> lore) {
 		List<Stack> required = new ArrayList<>(), items = new ArrayList<>();
-		int copper = 0;
+		int brass = 0;
 		double garden = 0, farming = 0;
 		String part = "";
 		for (String raw : lore) {
@@ -86,14 +86,14 @@ public record GardenStatus(int pests, List<String> pestPlots, String spray, Stri
 			else if (part.equals("req")) required.add(stack(line));
 			else if (part.equals("rew")) {
 				Matcher m = REWARD.matcher(line);
-				if (m.matches() && m.group(2).equals("Copper")) copper = (int) amount(m.group(1));
+				if (m.matches() && m.group(2).matches("Brass|Copper")) brass = (int) amount(m.group(1));
 				else if (m.matches() && m.group(2).equals("Garden Experience")) garden = amount(m.group(1));
 				else if (m.matches() && m.group(2).equals("Farming XP")) farming = amount(m.group(1));
 				else if (m.matches() && m.group(2).endsWith(" XP")) continue;
 				else items.add(stack(line.startsWith("+") ? line.substring(1).strip() : line));
 			}
 		}
-		return new Offer(List.copyOf(required), List.copyOf(items), copper, garden, farming);
+		return new Offer(List.copyOf(required), List.copyOf(items), brass, garden, farming);
 	}
 
 	private static Stack stack(String line) {

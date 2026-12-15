@@ -65,7 +65,7 @@ class WorldInfoParsingTest {
 				"",
 				"Purse: §61,234,567",
 				"Bits: §b1,234",
-				"§fCopper: §c3,108§r§c§j",
+				"§fBrass: §c3,108§r§c§j",
 				"§fSowdust: §2202,7§r§2§i§r§2§210",
 				"",
 				"Objective",
@@ -78,7 +78,7 @@ class WorldInfoParsingTest {
 		assertEquals("§61,234,567", s.currencies().get("Purse"));
 		assertEquals("§b1,234", s.currencies().get("Bits"));
 		assertEquals("202,710", TabWidgets.strip(s.currencies().get("Sowdust")));
-		assertEquals("3,108", TabWidgets.strip(s.currencies().get("Copper")));
+		assertEquals("3,108", TabWidgets.strip(s.currencies().get("Brass")));
 		assertEquals(List.of(List.of("Objective", "§eTalk to Elle")), s.groups());
 	}
 
@@ -90,5 +90,12 @@ class WorldInfoParsingTest {
 		assertEquals(List.of(List.of("§eMine some ore")), cold.groups());
 		assertEquals(45, Sidebar.parse(List.of("Heat: §c♨45")).heat());
 		assertEquals(Sidebar.NONE, Sidebar.parse(List.of("§eMine some ore")).cold());
+	}
+
+	@Test
+	void sidebarLocationWithServerGlyph() {
+		var s = Sidebar.parse(List.of("§7 §74:50pm§r§7§s", "§b §7 §bVillage§r§b§q", "§eMine some ore"));
+		assertEquals("Village", s.location());
+		assertEquals(List.of(List.of("§eMine some ore")), s.groups());
 	}
 }

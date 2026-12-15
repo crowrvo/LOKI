@@ -15,7 +15,7 @@ public record Sidebar(String location, String date, String time, Map<String, Str
 	private static final Pattern SERVER = Pattern.compile("^\\d{2}/\\d{2}/\\d{2} .*");
 	private static final Pattern SEASON = Pattern.compile("^(?:Early |Late )?(?:Spring|Summer|Autumn|Winter) \\d+(?:st|nd|rd|th)$");
 	private static final Pattern TIME = Pattern.compile("^\\d{1,2}:\\d{2}(?:am|pm).*");
-	private static final Pattern CURRENCY = Pattern.compile("^(Purse|Piggy|Bits|Motes|Copper|Sowdust|North Stars|Gems): .+");
+	private static final Pattern CURRENCY = Pattern.compile("^(Purse|Piggy|Bits|Motes|Brass|Copper|Sowdust|North Stars|Gems): .+");
 	private static final Pattern TEMPERATURE = Pattern.compile("^(Cold|Heat): ?[^\\d\\s-]? ?(-?\\d+)\\D*$");
 		private static final Pattern WEBSITE = Pattern.compile("^[a-z.]*hypixel\\.net$");
 
@@ -32,7 +32,7 @@ public record Sidebar(String location, String date, String time, Map<String, Str
 				group = new ArrayList<>();
 			} else if (SERVER.matcher(plain).matches() || WEBSITE.matcher(plain).matches()) {
 				continue;
-			} else if (location.isEmpty() && (plain.startsWith("⏣") || plain.startsWith("ф"))) {
+			} else if (location.isEmpty() && isPlace(plain)) {
 				location = plain.substring(1).strip();
 			} else if (date.isEmpty() && SEASON.matcher(plain).matches()) {
 				date = plain;
@@ -53,5 +53,11 @@ public record Sidebar(String location, String date, String time, Map<String, Str
 		}
 		if (!group.isEmpty()) groups.add(List.copyOf(group));
 		return new Sidebar(location, date, time, currencies, groups, cold, heat);
+	}
+
+	private static boolean isPlace(String plain) {
+		if (plain.length() < 2) return false;
+		char c = plain.charAt(0);
+		return c == '⏣' || c == 'ф' || c >= '' && c <= '' && plain.charAt(1) == ' ';
 	}
 }

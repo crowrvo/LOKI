@@ -310,7 +310,7 @@ public record SkyPlayer(String uuid, long fetchedAt, List<Profile> profiles) {
 		double trophies = number(object(m, "trophy_fish"), "total_caught");
 		if (trophies > 0) out.add(stat("Trophy fish", trophies));
 		double copper = number(object(m, "garden_player_data"), "copper");
-		if (copper > 0) out.add(stat("Copper", copper));
+		if (copper > 0) out.add(stat("Brass", copper));
 		JsonObject currencies = object(m, "currencies");
 		if (number(currencies, "motes_purse") > 0) out.add(stat("Motes", number(currencies, "motes_purse")));
 		for (var e : object(currencies, "essence").entrySet()) {
