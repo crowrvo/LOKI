@@ -35,6 +35,9 @@ public class MenusConfig {
 	@Option(name = "Sacks", desc = "The Sack of Sacks and every sack as a storeroom: sacks grouped by skill with what each holds, its worth and its most valuable items (learned when you open it); inside a sack, a tile per item with amount, capacity bar and worth, sorted by amount, value or name, empty ones hidden on demand. Click picks up, right-click a stack; Tab switches to the Hypixel menu.")
 	public boolean sacks = true;
 
+	@Option(name = "Storage", desc = "The Storage menu, the ender chest and every backpack as one board: every page you have opened is shown at once (remembered per profile), the open one framed in gold and usable like the Hypixel menu, with your pack below. Click another page to open it (one command per click); the search dims everything that does not match, on every page. Tab switches to the Hypixel menu.")
+	public boolean storage = true;
+
 	@Option(name = "Keep Cursor Between Menus", desc = "When a menu closes and the next one opens right after (clicking through Hypixel menus), the cursor stays where it was instead of jumping to the middle of the screen.")
 	public boolean keepCursor = true;
 

@@ -1,0 +1,269 @@
+{
+  "title": "Greater Backpack§r (Slot #18)",
+  "type": "ContainerScreen",
+  "size": 45,
+  "slots": [
+    {
+      "slot": 0,
+      "item": "barrier",
+      "name": "§cClose"
+    },
+    {
+      "slot": 1,
+      "item": "arrow",
+      "name": "§eBack"
+    },
+    {
+      "slot": 2,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 3,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 4,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 5,
+      "item": "player_head",
+      "name": "§e« First Page"
+    },
+    {
+      "slot": 6,
+      "item": "player_head",
+      "name": "§a← Previous Page"
+    },
+    {
+      "slot": 7,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 8,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 9,
+      "item": "bowl",
+      "count": 45,
+      "name": "§fBowl",
+      "lore": [
+        "§f§lCOMMON"
+      ],
+      "id": "BOWL"
+    },
+    {
+      "slot": 10,
+      "item": "bowl",
+      "count": 64,
+      "name": "§fBowl",
+      "lore": [
+        "§f§lCOMMON"
+      ],
+      "id": "BOWL"
+    },
+    {
+      "slot": 11,
+      "item": "bowl",
+      "count": 64,
+      "name": "§fBowl",
+      "lore": [
+        "§f§lCOMMON"
+      ],
+      "id": "BOWL"
+    },
+    {
+      "slot": 12,
+      "item": "bowl",
+      "count": 64,
+      "name": "§fBowl",
+      "lore": [
+        "§f§lCOMMON"
+      ],
+      "id": "BOWL"
+    },
+    {
+      "slot": 13,
+      "item": "bowl",
+      "count": 64,
+      "name": "§fBowl",
+      "lore": [
+        "§f§lCOMMON"
+      ],
+      "id": "BOWL"
+    },
+    {
+      "slot": 14,
+      "item": "bowl",
+      "count": 14,
+      "name": "§fBowl",
+      "lore": [
+        "§f§lCOMMON"
+      ],
+      "id": "BOWL"
+    },
+    {
+      "slot": 15,
+      "item": "paper",
+      "count": 10,
+      "name": "§fPaper",
+      "lore": [
+        "§f§lCOMMON"
+      ],
+      "id": "PAPER"
+    },
+    {
+      "slot": 16,
+      "item": "paper",
+      "count": 35,
+      "name": "§fPaper",
+      "lore": [
+        "§f§lCOMMON"
+      ],
+      "id": "PAPER"
+    },
+    {
+      "slot": 17,
+      "item": "sponge",
+      "count": 7,
+      "name": "§aPlumber's Sponge",
+      "lore": [
+        "§7Instructions:",
+        " §r§e1. §r§7Place on water.",
+        " §r§e2. §r§7Drains other water.",
+        " §r§e3. §r§7Double-bill client.",
+        "",
+        "§8Thanks Plumber Joe!",
+        "",
+        "§eAlso works with lava and floating liquids!",
+        "",
+        "§a§lUNCOMMON"
+      ],
+      "id": "PLUMBER_SPONGE"
+    },
+    {
+      "slot": 18,
+      "item": "soul_sand",
+      "count": 53,
+      "name": "§fSoul Sand",
+      "lore": [
+        "§f§lCOMMON"
+      ],
+      "id": "SOUL_SAND"
+    },
+    {
+      "slot": 19,
+      "item": "player_head",
+      "name": "§5Large Mining Sack",
+      "lore": [
+        "§7Holds various items obtained from",
+        "§6Mining§r§7! Items you pickup go directly",
+        "§7into your sacks.",
+        "",
+        "§7Capacity: §r§e20,160 of each item",
+        "§8Multiple sacks sum their capacity!",
+        "",
+        "§eRight Click to open!",
+        "",
+        "§5§lEPIC SACK"
+      ],
+      "id": "LARGE_MINING_SACK"
+    },
+    {
+      "slot": 20,
+      "item": "player_head",
+      "name": "§5Large Mining Sack",
+      "lore": [
+        "§7Holds various items obtained from",
+        "§6Mining§r§7! Items you pickup go directly",
+        "§7into your sacks.",
+        "",
+        "§7Capacity: §r§e20,160 of each item",
+        "§8Multiple sacks sum their capacity!",
+        "",
+        "§eRight Click to open!",
+        "",
+        "§5§lEPIC SACK"
+      ],
+      "id": "LARGE_MINING_SACK"
+    },
+    {
+      "slot": 21,
+      "item": "player_head",
+      "name": "§5Large Mining Sack",
+      "lore": [
+        "§7Holds various items obtained from",
+        "§6Mining§r§7! Items you pickup go directly",
+        "§7into your sacks.",
+        "",
+        "§7Capacity: §r§e20,160 of each item",
+        "§8Multiple sacks sum their capacity!",
+        "",
+        "§eRight Click to open!",
+        "",
+        "§5§lEPIC SACK"
+      ],
+      "id": "LARGE_MINING_SACK"
+    },
+    {
+      "slot": 22,
+      "item": "player_head",
+      "name": "§5Large Mining Sack",
+      "lore": [
+        "§7Holds various items obtained from",
+        "§6Mining§r§7! Items you pickup go directly",
+        "§7into your sacks.",
+        "",
+        "§7Capacity: §r§e20,160 of each item",
+        "§8Multiple sacks sum their capacity!",
+        "",
+        "§eRight Click to open!",
+        "",
+        "§5§lEPIC SACK"
+      ],
+      "id": "LARGE_MINING_SACK"
+    },
+    {
+      "slot": 23,
+      "item": "player_head",
+      "name": "§5Large Mining Sack",
+      "lore": [
+        "§7Holds various items obtained from",
+        "§6Mining§r§7! Items you pickup go directly",
+        "§7into your sacks.",
+        "",
+        "§7Capacity: §r§e20,160 of each item",
+        "§8Multiple sacks sum their capacity!",
+        "",
+        "§eRight Click to open!",
+        "",
+        "§5§lEPIC SACK"
+      ],
+      "id": "LARGE_MINING_SACK"
+    },
+    {
+      "slot": 24,
+      "item": "player_head",
+      "name": "§5Large Foraging Sack",
+      "lore": [
+        "§7Holds various items obtained from",
+        "§2Foraging§r§7! Items you pickup go",
+        "§7directly into your sacks.",
+        "",
+        "§7Capacity: §r§e20,160 of each item",
+        "§8Multiple sacks sum their capacity!",
+        "",
+        "§eRight Click to open!",
+        "",
+        "§5§lEPIC SACK"
+      ],
+      "id": "LARGE_FORAGING_SACK"
+    }
+  ]
+}

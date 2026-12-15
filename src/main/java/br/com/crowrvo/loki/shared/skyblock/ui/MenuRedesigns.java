@@ -7,6 +7,7 @@ import net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 
@@ -23,6 +24,10 @@ public final class MenuRedesigns {
 		boolean allowScroll(double amount);
 
 		default boolean allowKey(KeyEvent event) {
+			return true;
+		}
+
+		default boolean allowChar(CharacterEvent event) {
 			return true;
 		}
 
@@ -50,8 +55,18 @@ public final class MenuRedesigns {
 				if (v == null) continue;
 				screen = s;
 				view = v;
-				ScreenMouseEvents.allowMouseClick(s).register((x, event) -> view != v || !v.active() || v.allowClick(event));
+				boolean[] held = {false};
+				ScreenMouseEvents.allowMouseClick(s).register((x, event) -> {
+					held[0] = view == v && v.active() && !v.allowClick(event);
+					return !held[0];
+				});
+				ScreenMouseEvents.allowMouseRelease(s).register((x, event) -> {
+					boolean pass = !held[0];
+					held[0] = false;
+					return pass;
+				});
 				ScreenKeyboardEvents.allowKeyPress(s).register((x, event) -> view != v || v.allowKey(event));
+				ScreenKeyboardEvents.allowCharType(s).register((x, event) -> view != v || !v.active() || v.allowChar(event));
 				ScreenMouseEvents.allowMouseScroll(s).register((x, mx, my, h2, v2) -> view != v || !v.active() || v.allowScroll(v2));
 				ScreenEvents.remove(s).register(x -> {
 					if (view == v) {

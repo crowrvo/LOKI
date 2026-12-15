@@ -1,0 +1,531 @@
+{
+  "title": "Storage",
+  "type": "ContainerScreen",
+  "size": 54,
+  "slots": [
+    {
+      "slot": 0,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 1,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 2,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 3,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 4,
+      "item": "ender_chest",
+      "name": "§aEnder Chest",
+      "lore": [
+        "§7Store global items you can access",
+        "§7anywhere in your ender chest."
+      ]
+    },
+    {
+      "slot": 5,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 6,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 7,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 8,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 9,
+      "item": "diamond_sword",
+      "name": "§aEnder Chest Page 1",
+      "lore": [
+        "",
+        "§8Also accessible via /enderchest 1",
+        "",
+        "§eLeft-click to open!",
+        "§eRight-click to change icon!"
+      ]
+    },
+    {
+      "slot": 11,
+      "item": "diamond_hoe",
+      "name": "§aEnder Chest Page 3",
+      "lore": [
+        "",
+        "§8Also accessible via /enderchest 3",
+        "",
+        "§eLeft-click to open!",
+        "§eRight-click to change icon!"
+      ]
+    },
+    {
+      "slot": 12,
+      "item": "diamond_pickaxe",
+      "name": "§aEnder Chest Page 4",
+      "lore": [
+        "",
+        "§8Also accessible via /enderchest 4",
+        "",
+        "§eLeft-click to open!",
+        "§eRight-click to change icon!"
+      ]
+    },
+    {
+      "slot": 13,
+      "item": "diamond_axe",
+      "name": "§aEnder Chest Page 5",
+      "lore": [
+        "",
+        "§8Also accessible via /enderchest 5",
+        "",
+        "§eLeft-click to open!",
+        "§eRight-click to change icon!"
+      ]
+    },
+    {
+      "slot": 14,
+      "item": "nether_bricks",
+      "count": 6,
+      "name": "§aEnder Chest Page 6",
+      "lore": [
+        "",
+        "§8Also accessible via /enderchest 6",
+        "",
+        "§eLeft-click to open!",
+        "§eRight-click to change icon!"
+      ]
+    },
+    {
+      "slot": 15,
+      "item": "beacon",
+      "count": 7,
+      "name": "§aEnder Chest Page 7",
+      "lore": [
+        "",
+        "§8Also accessible via /enderchest 7",
+        "",
+        "§eLeft-click to open!",
+        "§eRight-click to change icon!"
+      ]
+    },
+    {
+      "slot": 16,
+      "item": "ender_eye",
+      "count": 8,
+      "name": "§aEnder Chest Page 8",
+      "lore": [
+        "",
+        "§8Also accessible via /enderchest 8",
+        "",
+        "§eLeft-click to open!",
+        "§eRight-click to change icon!"
+      ]
+    },
+    {
+      "slot": 17,
+      "item": "nether_star",
+      "count": 9,
+      "name": "§aEnder Chest Page 9",
+      "lore": [
+        "",
+        "§8Also accessible via /enderchest 9",
+        "",
+        "§eLeft-click to open!",
+        "§eRight-click to change icon!"
+      ]
+    },
+    {
+      "slot": 18,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 19,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 20,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 21,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 22,
+      "item": "chest",
+      "name": "§aBackpacks",
+      "lore": [
+        "§7Place backpack items in these slots",
+        "§7to use them as additional storage",
+        "§7that can be accessed anywhere."
+      ]
+    },
+    {
+      "slot": 23,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 24,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 25,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 26,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 27,
+      "item": "player_head",
+      "name": "§6Backpack Slot 1",
+      "lore": [
+        "§5Greater Backpack",
+        "§7This backpack has §r§a36§r§7 slots.",
+        "",
+        "§8Also accessible via /backpack 1",
+        "",
+        "§eLeft-click to open!",
+        "§eRight-click to remove!"
+      ]
+    },
+    {
+      "slot": 28,
+      "item": "player_head",
+      "count": 2,
+      "name": "§6Backpack Slot 2",
+      "lore": [
+        "§5Greater Backpack",
+        "§7This backpack has §r§a36§r§7 slots.",
+        "",
+        "§8Also accessible via /backpack 2",
+        "",
+        "§eLeft-click to open!",
+        "§eRight-click to remove!"
+      ]
+    },
+    {
+      "slot": 29,
+      "item": "player_head",
+      "count": 3,
+      "name": "§6Backpack Slot 3",
+      "lore": [
+        "§5Greater Backpack",
+        "§7This backpack has §r§a36§r§7 slots.",
+        "",
+        "§8Also accessible via /backpack 3",
+        "",
+        "§eLeft-click to open!",
+        "§eRight-click to remove!"
+      ]
+    },
+    {
+      "slot": 30,
+      "item": "player_head",
+      "count": 4,
+      "name": "§6Backpack Slot 4",
+      "lore": [
+        "§5Greater Backpack",
+        "§7This backpack has §r§a36§r§7 slots.",
+        "",
+        "§8Also accessible via /backpack 4",
+        "",
+        "§eLeft-click to open!",
+        "§eRight-click to remove!"
+      ]
+    },
+    {
+      "slot": 31,
+      "item": "player_head",
+      "count": 5,
+      "name": "§6Backpack Slot 5",
+      "lore": [
+        "§5Greater Backpack",
+        "§7This backpack has §r§a36§r§7 slots.",
+        "",
+        "§8Also accessible via /backpack 5",
+        "",
+        "§eLeft-click to open!",
+        "§eRight-click to remove!"
+      ]
+    },
+    {
+      "slot": 32,
+      "item": "player_head",
+      "count": 6,
+      "name": "§6Backpack Slot 6",
+      "lore": [
+        "§5Greater Backpack",
+        "§7This backpack has §r§a36§r§7 slots.",
+        "",
+        "§8Also accessible via /backpack 6",
+        "",
+        "§eLeft-click to open!",
+        "§eRight-click to remove!"
+      ]
+    },
+    {
+      "slot": 33,
+      "item": "player_head",
+      "count": 7,
+      "name": "§6Backpack Slot 7",
+      "lore": [
+        "§5Greater Backpack",
+        "§7This backpack has §r§a36§r§7 slots.",
+        "",
+        "§8Also accessible via /backpack 7",
+        "",
+        "§eLeft-click to open!",
+        "§eRight-click to remove!"
+      ]
+    },
+    {
+      "slot": 34,
+      "item": "player_head",
+      "count": 8,
+      "name": "§6Backpack Slot 8",
+      "lore": [
+        "§5Greater Backpack",
+        "§7This backpack has §r§a36§r§7 slots.",
+        "",
+        "§8Also accessible via /backpack 8",
+        "",
+        "§eLeft-click to open!",
+        "§eRight-click to remove!"
+      ]
+    },
+    {
+      "slot": 35,
+      "item": "player_head",
+      "count": 9,
+      "name": "§6Backpack Slot 9",
+      "lore": [
+        "§5Greater Backpack",
+        "§7This backpack has §r§a36§r§7 slots.",
+        "",
+        "§8Also accessible via /backpack 9",
+        "",
+        "§eLeft-click to open!",
+        "§eRight-click to remove!"
+      ]
+    },
+    {
+      "slot": 36,
+      "item": "player_head",
+      "count": 10,
+      "name": "§6Backpack Slot 10",
+      "lore": [
+        "§5Greater Backpack",
+        "§7This backpack has §r§a36§r§7 slots.",
+        "",
+        "§8Also accessible via /backpack 10",
+        "",
+        "§eLeft-click to open!",
+        "§eRight-click to remove!"
+      ]
+    },
+    {
+      "slot": 37,
+      "item": "player_head",
+      "count": 11,
+      "name": "§6Backpack Slot 11",
+      "lore": [
+        "§5Greater Backpack",
+        "§7This backpack has §r§a36§r§7 slots.",
+        "",
+        "§8Also accessible via /backpack 11",
+        "",
+        "§eLeft-click to open!",
+        "§eRight-click to remove!"
+      ]
+    },
+    {
+      "slot": 38,
+      "item": "player_head",
+      "count": 12,
+      "name": "§6Backpack Slot 12",
+      "lore": [
+        "§5Greater Backpack",
+        "§7This backpack has §r§a36§r§7 slots.",
+        "",
+        "§8Also accessible via /backpack 12",
+        "",
+        "§eLeft-click to open!",
+        "§eRight-click to remove!"
+      ]
+    },
+    {
+      "slot": 39,
+      "item": "player_head",
+      "count": 13,
+      "name": "§6Backpack Slot 13",
+      "lore": [
+        "§5Greater Backpack",
+        "§7This backpack has §r§a36§r§7 slots.",
+        "",
+        "§8Also accessible via /backpack 13",
+        "",
+        "§eLeft-click to open!",
+        "§eRight-click to remove!"
+      ]
+    },
+    {
+      "slot": 40,
+      "item": "player_head",
+      "count": 14,
+      "name": "§6Backpack Slot 14",
+      "lore": [
+        "§5Greater Backpack",
+        "§7This backpack has §r§a36§r§7 slots.",
+        "",
+        "§8Also accessible via /backpack 14",
+        "",
+        "§eLeft-click to open!",
+        "§eRight-click to remove!"
+      ]
+    },
+    {
+      "slot": 41,
+      "item": "player_head",
+      "count": 15,
+      "name": "§6Backpack Slot 15",
+      "lore": [
+        "§5Greater Backpack",
+        "§7This backpack has §r§a36§r§7 slots.",
+        "",
+        "§8Also accessible via /backpack 15",
+        "",
+        "§eLeft-click to open!",
+        "§eRight-click to remove!"
+      ]
+    },
+    {
+      "slot": 42,
+      "item": "player_head",
+      "count": 16,
+      "name": "§6Backpack Slot 16",
+      "lore": [
+        "§5Greater Backpack",
+        "§7This backpack has §r§a36§r§7 slots.",
+        "",
+        "§8Also accessible via /backpack 16",
+        "",
+        "§eLeft-click to open!",
+        "§eRight-click to remove!"
+      ]
+    },
+    {
+      "slot": 43,
+      "item": "player_head",
+      "count": 17,
+      "name": "§6Backpack Slot 17",
+      "lore": [
+        "§5Greater Backpack",
+        "§7This backpack has §r§a36§r§7 slots.",
+        "",
+        "§8Also accessible via /backpack 17",
+        "",
+        "§eLeft-click to open!",
+        "§eRight-click to remove!"
+      ]
+    },
+    {
+      "slot": 44,
+      "item": "player_head",
+      "count": 18,
+      "name": "§6Backpack Slot 18",
+      "lore": [
+        "§5Greater Backpack",
+        "§7This backpack has §r§a36§r§7 slots.",
+        "",
+        "§8Also accessible via /backpack 18",
+        "",
+        "§eLeft-click to open!",
+        "§eRight-click to remove!"
+      ]
+    },
+    {
+      "slot": 45,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 46,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 47,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 48,
+      "item": "arrow",
+      "name": "§aGo Back",
+      "lore": [
+        "§7To SkyBlock Menu"
+      ]
+    },
+    {
+      "slot": 49,
+      "item": "barrier",
+      "name": "§cClose"
+    },
+    {
+      "slot": 50,
+      "item": "paper",
+      "name": "§aToolkits",
+      "lore": [
+        "§7Store all of your Farming and",
+        "§7Hunting Tools in one convenient place.",
+        "",
+        "§eLeft-click to open the Farming Toolkit!",
+        "§eRight-click to open the Hunting Toolkit!"
+      ],
+      "id": "HUNTING_TOOLKIT"
+    },
+    {
+      "slot": 51,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 52,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 53,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    }
+  ]
+}
