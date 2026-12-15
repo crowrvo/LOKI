@@ -2,13 +2,12 @@ package br.com.crowrvo.loki.inventory;
 
 import br.com.crowrvo.loki.inventory.ui.QuickAccess;
 import br.com.crowrvo.loki.shared.config.Option;
-import br.com.crowrvo.loki.shared.config.Range;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class InventoryConfig {
-	@Option(name = "Norse inventory", desc = "Redraw the inventory (E) in carved wood and antique gold: armor sockets, the paper doll in its well, the crafting grid with a rune arrow.")
+	@Option(name = "Norse inventory", desc = "Redraw the inventory (E) in carved wood and antique gold: armor sockets, the paper doll in its well, the crafting grid with a rune arrow. The look only changes with the Norse skin; with any skin it drops the off-hand slot, the recipe book and the potion effects.")
 	public boolean redesign = true;
 
 	@Option(name = "Chronicle", desc = "Left of the Norse inventory: Booster Cookie, God Potion and effects with their time left, the Lottery buff, forges, bank interest, commissions, the current event, rewards waiting to be claimed and your account at a glance. Timers keep counting with the tab closed.")
@@ -29,12 +28,8 @@ public class InventoryConfig {
 	@Option(name = "Codex", desc = "Recipe browser beside every container: search all SkyBlock items, R for the hovered item's recipe, U for its uses. Data from the NotEnoughUpdates repo, downloaded once a day (restart to apply).")
 	public boolean codex = true;
 
-	@Option(name = "Rarity backgrounds", desc = "Tints every slot of every container with the rarity of its item (common white to mythic pink), read from the item lore. Norse skin: a soft wash with a brighter shelf under the item.")
+	@Option(name = "Rarity gems", desc = "A small gem in the top-left corner of every slot, colored by the item's rarity (common white to mythic pink), read from the item lore.")
 	public boolean rarityBackground = true;
-
-	@Option(name = "Rarity opacity", desc = "How strong the rarity tint is, in percent.")
-	@Range(min = 10, max = 80, step = 5)
-	public int rarityOpacity = 35;
 
 	public boolean hideChronicle;
 

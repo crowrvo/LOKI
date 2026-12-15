@@ -23,6 +23,6 @@ public abstract class InventoryEffectsMixin {
 	}
 
 	private static boolean hidden() {
-		return InventoryScreens.redesigned(Minecraft.getInstance().gui.screen());
+		return InventoryScreens.trimmed(Minecraft.getInstance().gui.screen());
 	}
 }

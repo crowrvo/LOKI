@@ -58,7 +58,7 @@ public final class QuickAccess {
 
 	public static void register() {
 		ScreenEvents.AFTER_INIT.register((mc, screen, w, h) -> {
-			if (!(screen instanceof InventoryScreen inv) || !InventoryScreens.redesigned(screen)) return;
+			if (!(screen instanceof InventoryScreen inv) || !InventoryScreens.trimmed(screen)) return;
 			ScreenEvents.afterBackground(screen).register((s, g) -> render(g, inv, g.mouseX(), g.mouseY()));
 			ScreenMouseEvents.allowMouseClick(screen).register((s, e) -> {
 				Spot spot = at(inv, e.x(), e.y());
@@ -78,12 +78,13 @@ public final class QuickAccess {
 		if (!shown()) return List.of();
 		ContainerScreenAccessor acc = (ContainerScreenAccessor) screen;
 		int l = acc.loki$left(), t = acc.loki$top(), w = acc.loki$width(), h = acc.loki$height();
-		int perRow = Math.max(1, (w + 2 * FRAME + 2) / STEP);
+		int frame = InventoryScreens.redesigned(screen) ? FRAME : 0;
+		int perRow = Math.max(1, (w + 2 * frame + 2) / STEP);
 		List<Button> buttons = LokiClient.CONFIG.inventory.quickAccess;
 		List<Spot> out = new java.util.ArrayList<>();
 		int below = Math.min(perRow, buttons.size());
-		row(buttons.subList(0, below), l + w / 2, t + h + FRAME + 3, out);
-		if (buttons.size() > below) row(buttons.subList(below, Math.min(buttons.size(), below + perRow)), l + w / 2, t - FRAME - 3 - SIZE, out);
+		row(buttons.subList(0, below), l + w / 2, t + h + frame + 3, out);
+		if (buttons.size() > below) row(buttons.subList(below, Math.min(buttons.size(), below + perRow)), l + w / 2, t - frame - 3 - SIZE, out);
 		return out;
 	}
 

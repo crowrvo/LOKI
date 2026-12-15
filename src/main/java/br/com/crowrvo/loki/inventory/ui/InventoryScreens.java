@@ -21,7 +21,7 @@ public final class InventoryScreens {
 
 	public static void register() {
 		ScreenEvents.AFTER_INIT.register((mc, screen, w, h) -> {
-			if (!redesigned(screen)) return;
+			if (!trimmed(screen)) return;
 			Screens.getWidgets(screen).removeIf(widget -> widget instanceof ImageButton);
 			var book = ((RecipeBookScreenAccessor) screen).loki$recipeBook();
 			if (book.isVisible()) {
@@ -33,11 +33,15 @@ public final class InventoryScreens {
 
 	public static boolean hidesSlot(Slot slot) {
 		return slot.getContainerSlot() == Inventory.SLOT_OFFHAND && slot.container instanceof Inventory
-				&& redesigned(Minecraft.getInstance().gui.screen());
+				&& trimmed(Minecraft.getInstance().gui.screen());
+	}
+
+	public static boolean trimmed(Screen screen) {
+		return screen instanceof InventoryScreen && LokiClient.CONFIG.inventory.redesign;
 	}
 
 	public static boolean redesigned(Screen screen) {
-		return screen instanceof InventoryScreen && LokiClient.CONFIG.inventory.redesign;
+		return trimmed(screen) && !Theme.plain();
 	}
 
 	public static void background(GuiGraphicsExtractor g, InventoryScreen screen) {
