@@ -60,9 +60,19 @@ public final class ChronicleTracker {
 		return LokiClient.CONFIG.inventory.chronicle;
 	}
 
+	private static List<Group> view = List.of();
+	private static Chronicle viewOf;
+	private static long viewAt;
+
 	public static List<Group> view() {
 		Chronicle chronicle = DATA.get();
-		return chronicle == null ? List.of() : chronicle.view(System.currentTimeMillis());
+		long now = System.currentTimeMillis();
+		if (chronicle != viewOf || now - viewAt >= 250) {
+			view = chronicle == null ? List.of() : chronicle.view(now);
+			viewOf = chronicle;
+			viewAt = now;
+		}
+		return view;
 	}
 
 	private static void save() {

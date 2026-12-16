@@ -10,7 +10,7 @@ final class PlainSkin {
 	static final int SLOT = 0xFF1A1A1F, SLOT_EDGE = 0xFF3A3A43;
 	static final int PURPLE_EDGE = 0xFFAA55FF;
 
-	enum Style {SKIP, SPRITE, BACKDROP, PANEL, FILL, WELL, RIM, PURPLE_RIM, BUTTON, HOVER, ON, SLOT, SELECTION, BAR, BAR_THIN, ARROW}
+	enum Style {SKIP, SPRITE, BACKDROP, PANEL, FILL, WELL, FIELD, RIM, PURPLE_RIM, BUTTON, HOVER, ON, SLOT, SELECTION, BAR, BAR_THIN, ARROW}
 
 	static Style style(String path) {
 		if (path.startsWith("hall/profile_card")) return path.endsWith("_icon") ? Style.SPRITE : Style.FILL;
@@ -19,7 +19,8 @@ final class PlainSkin {
 			case "planks" -> Style.BACKDROP;
 			case "panel", "hall/card", "notice_note", "bar_housing", "bar_wing_left", "bar_wing_right" -> Style.PANEL;
 			case "cloth" -> Style.FILL;
-			case "inset", "field", "hud_socket", "hud_socket_wide", "notice_header" -> Style.WELL;
+			case "field" -> Style.FIELD;
+			case "inset", "hud_socket", "hud_socket_wide", "notice_header" -> Style.WELL;
 			case "frame" -> Style.RIM;
 			case "frame_purple" -> Style.PURPLE_RIM;
 			case "button", "hall/button_back", "hall/button_enter", "hall/button_delete", "hall/plate", "hall/tab" -> Style.BUTTON;
@@ -45,7 +46,7 @@ final class PlainSkin {
 			case BACKDROP -> g.fill(x, y, x + w, y + h, fade(BACKDROP, alpha));
 			case FILL -> g.fill(x, y, x + w, y + h, fade(WELL, alpha));
 			case PANEL -> box(g, x, y, w, h, fade(PANEL, alpha), fade(PANEL_EDGE, alpha));
-			case WELL -> box(g, x, y, w, h, fade(WELL, alpha), fade(WELL_EDGE, alpha));
+			case WELL, FIELD -> box(g, x, y, w, h, fade(WELL, alpha), fade(WELL_EDGE, alpha));
 			case RIM -> rim(g, x, y, w, h, fade(PANEL_EDGE, alpha));
 			case PURPLE_RIM -> rim(g, x, y, w, h, fade(PURPLE_EDGE, alpha));
 			case BUTTON -> box(g, x, y, w, h, fade(BUTTON, alpha), fade(BUTTON_EDGE, alpha));

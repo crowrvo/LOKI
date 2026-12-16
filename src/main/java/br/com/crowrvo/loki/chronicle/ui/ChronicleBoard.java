@@ -3,13 +3,16 @@ package br.com.crowrvo.loki.chronicle.ui;
 import br.com.crowrvo.loki.chronicle.domain.Chronicle;
 import br.com.crowrvo.loki.chronicle.domain.Chronicle.Group;
 import br.com.crowrvo.loki.chronicle.infra.ChronicleTracker;
+import br.com.crowrvo.loki.shared.text.RawText;
 import br.com.crowrvo.loki.shared.ui.Theme;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 
 import java.util.List;
+import java.util.Locale;
 
 public final class ChronicleBoard {
 	private static final int INK = 0xFF3B2614, TITLE_INK = 0xFF7A1E12, RULE = 0x403B2614;
@@ -34,6 +37,7 @@ public final class ChronicleBoard {
 
 	public static int render(GuiGraphicsExtractor g, Font font, int x, int y, int w, int h, int scroll, String name, List<Group> groups,
 			List<Button> buttons, int mx, int my, Hits hits) {
+		if (Theme.saga()) return saga(g, font, x, y, w, h, scroll, name, groups, buttons, mx, my, hits);
 		Theme.board(g, x, y, w, h);
 		int sign = Math.min(w - 2 * SIDE, 140);
 		Theme.noticeHeader(g, x + (w - sign) / 2, y + 4, sign);
@@ -68,6 +72,60 @@ public final class ChronicleBoard {
 			g.fill(x + w - 4, at, x + w - 2, at + knob, Theme.KNOB);
 		}
 		return max;
+	}
+
+	private static final int SAGA_HEAD = 14, SAGA_GAP = 4, TEXT = 0xFFE9DFC8;
+
+	private static int saga(GuiGraphicsExtractor g, Font font, int x, int y, int w, int h, int scroll, String name, List<Group> groups,
+			List<Button> buttons, int mx, int my, Hits hits) {
+		Component heading = Theme.title(Component.literal(name.toUpperCase(Locale.ROOT)));
+		Theme.neon(g, font, heading, x + (w - font.width(heading)) / 2, y + 4, Theme.Glow.GOLD);
+		Theme.divider(g, x + 8, y + 15, w - 16);
+		int top = y + 24, bottom = y + h - 4, ix = x + 10, iw = w - 24;
+		g.enableScissor(x, top, x + w, bottom);
+		int ny = top - scroll;
+		for (int i = 0; i < groups.size(); i++) {
+			Group group = groups.get(i);
+			Button button = i < buttons.size() ? buttons.get(i) : null;
+			int nh = SAGA_HEAD + group.lines().size() * LINE_H + (button != null ? BUTTON_H + 4 : 0);
+			if (ny + nh > top && ny < bottom) {
+				boolean claim = group.title().equals("To claim");
+				Theme.gem(g, ix, ny + 1, claim ? 0xFFFF7A2A : 0xFFC99A2E);
+				Theme.neon(g, font, Theme.title(Component.literal(group.title())), ix + 10, ny + 1, claim ? Theme.Glow.FIRE : Theme.Glow.GOLD);
+				int ly = ny + SAGA_HEAD;
+				for (Chronicle.Line line : group.lines()) {
+					Component value = light(font, line.value(), iw / 2);
+					int vw = font.width(value);
+					g.text(font, light(font, line.label(), iw - vw - 6), ix, ly, TEXT, false);
+					g.text(font, value, ix + iw - vw, ly, TEXT, false);
+					ly += LINE_H;
+				}
+				if (button != null) {
+					int bw = Math.min(iw, font.width(button.label()) + 16), bx = ix + (iw - bw) / 2, by = ly + 2;
+					boolean hover = mx >= bx && mx < bx + bw && my >= by && my < by + BUTTON_H && my >= top && my < bottom;
+					Theme.button(g, bx, by, bw, BUTTON_H, hover, false);
+					g.centeredText(font, button.label(), bx + bw / 2 + 1, by + 3, hover ? Theme.GOLD : 0xFFFFFFFF);
+					if (hits != null && by >= top && by + BUTTON_H <= bottom) hits.add(bx, by, bw, BUTTON_H, button.action());
+				}
+				if (i < groups.size() - 1) Theme.divider(g, ix + iw / 6, ny + nh + SAGA_GAP / 2 - 1, iw * 2 / 3);
+			}
+			ny += nh + SAGA_GAP + Theme.DIVIDER_H;
+		}
+		g.disableScissor();
+		int content = ny + scroll - top, view = bottom - top, max = Math.max(0, content - view);
+		if (max > 0) {
+			int knob = Math.max(12, view * view / content), at = top + (view - knob) * Math.min(scroll, max) / max;
+			g.fill(x + w - 4, top, x + w - 3, bottom, Theme.TRACK);
+			g.fill(x + w - 5, at, x + w - 2, at + knob, Theme.KNOB);
+		}
+		return max;
+	}
+
+	private static MutableComponent light(Font font, String legacy, int max) {
+		MutableComponent out = Component.empty();
+		String fitted = font.plainSubstrByWidth(ChatFormatting.stripFormatting(legacy), max);
+		Component full = RawText.fromLegacy(legacy, '§');
+		return fitted.length() >= ChatFormatting.stripFormatting(legacy).length() ? out.append(full) : out.append(Component.literal(fitted).withColor(TEXT));
 	}
 
 	private static void note(GuiGraphicsExtractor g, Font font, Group group, int x, int y, int w, int h) {

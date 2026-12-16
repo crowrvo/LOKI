@@ -25,7 +25,7 @@ public class InventoryConfig {
 	@Option(name = "Codex", desc = "Recipe browser beside every container: search all SkyBlock items, R for the hovered item's recipe, U for its uses. Data from the NotEnoughUpdates repo, downloaded once a day (restart to apply).")
 	public boolean codex = true;
 
-	@Option(name = "Rarity gems", desc = "A small gem in the top-left corner of every slot, colored by the item's rarity (common white to mythic pink), read from the item lore.")
+	@Option(name = "Rarity corners", desc = "Corner brackets on every slot, colored by the item's rarity (common white to mythic pink), read from the item lore.")
 	public boolean rarityBackground = true;
 
 	public boolean hideChronicle;
@@ -34,8 +34,11 @@ public class InventoryConfig {
 
 	public List<String> codexFavorites = new ArrayList<>();
 
-	@Option(name = "Quick Access", desc = "Buttons under the inventory that open SkyBlock menus in one click (storage, sacks, fast travel, auction house...). The first ones go under the frame, the rest above it. Empty to hide.")
-	public List<QuickAccess.Button> quickAccess = new ArrayList<>(List.of(QuickAccess.Button.STORAGE, QuickAccess.Button.SACKS,
-			QuickAccess.Button.FAST_TRAVEL, QuickAccess.Button.AUCTION_HOUSE, QuickAccess.Button.BAZAAR, QuickAccess.Button.PETS,
-			QuickAccess.Button.LOADOUTS, QuickAccess.Button.ACCESSORY_BAG, QuickAccess.Button.TRADES, QuickAccess.Button.CRAFTING));
+	@Option(name = "Quick Access", desc = "Buttons around the inventory that open SkyBlock menus in one click (storage, sacks, fast travel, auction house...). Each one picks its side. Empty to hide.")
+	public List<QuickButton> quickButtons = new ArrayList<>(List.of(
+			QuickButton.of(QuickAccess.Button.STORAGE, QuickButton.Side.BELOW), QuickButton.of(QuickAccess.Button.SACKS, QuickButton.Side.BELOW),
+			QuickButton.of(QuickAccess.Button.FAST_TRAVEL, QuickButton.Side.BELOW), QuickButton.of(QuickAccess.Button.AUCTION_HOUSE, QuickButton.Side.BELOW),
+			QuickButton.of(QuickAccess.Button.BAZAAR, QuickButton.Side.BELOW), QuickButton.of(QuickAccess.Button.PETS, QuickButton.Side.BELOW),
+			QuickButton.of(QuickAccess.Button.LOADOUTS, QuickButton.Side.BELOW), QuickButton.of(QuickAccess.Button.ACCESSORY_BAG, QuickButton.Side.BELOW),
+			QuickButton.of(QuickAccess.Button.TRADES, QuickButton.Side.ABOVE), QuickButton.of(QuickAccess.Button.CRAFTING, QuickButton.Side.ABOVE)));
 }

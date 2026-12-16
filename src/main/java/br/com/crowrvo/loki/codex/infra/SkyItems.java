@@ -80,6 +80,15 @@ public final class SkyItems {
 		for (String[] p : pairs) LEGACY.put(p[0], p[1]);
 	}
 
+	public static synchronized ItemStack shown(String skyblockId) {
+		Object missing = Minecraft.getInstance().getModelManager().getItemModel(NO_MODEL);
+		if (missing != models) {
+			CACHE.clear();
+			models = missing;
+		}
+		return CACHE.computeIfAbsent(skyblockId, SkyItems::build);
+	}
+
 	public static synchronized ItemStack stack(String skyblockId) {
 		Object missing = Minecraft.getInstance().getModelManager().getItemModel(NO_MODEL);
 		if (missing != models) {

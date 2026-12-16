@@ -1,6 +1,7 @@
 package br.com.crowrvo.loki.inventory.ui;
 
 import br.com.crowrvo.loki.LokiClient;
+import br.com.crowrvo.loki.inventory.QuickButton;
 import br.com.crowrvo.loki.codex.infra.SkyItems;
 import br.com.crowrvo.loki.shared.skyblock.infra.WorldInfo;
 import br.com.crowrvo.loki.shared.ui.Theme;
@@ -34,7 +35,6 @@ public final class QuickAccess {
 		COLLECTIONS("Collections", "menu_collections", null, "collection"),
 		SKILLS("Skills", "menu_skills", null, "skills"),
 		CALENDAR("Calendar", "menu_calendar", null, "calendar"),
-		SKYBLOCK_MENU("SkyBlock Menu", "menu_skyblock_menu", null, "sbmenu"),
 		SETTINGS("Settings", "menu_settings", null, "settings");
 
 		final String label, icon, item, command;
@@ -71,28 +71,34 @@ public final class QuickAccess {
 	}
 
 	private static boolean shown() {
-		return !LokiClient.CONFIG.inventory.quickAccess.isEmpty() && WorldInfo.skyBlockSidebar();
+		return !LokiClient.CONFIG.inventory.quickButtons.isEmpty() && WorldInfo.skyBlockSidebar();
 	}
 
 	private static List<Spot> layout(InventoryScreen screen) {
 		if (!shown()) return List.of();
 		ContainerScreenAccessor acc = (ContainerScreenAccessor) screen;
 		int l = acc.loki$left(), t = acc.loki$top(), w = acc.loki$width(), h = acc.loki$height();
-		int perRow = Math.max(1, (w + 2) / STEP);
-		List<Button> buttons = LokiClient.CONFIG.inventory.quickAccess;
 		List<Spot> out = new java.util.ArrayList<>();
-		int below = Math.min(perRow, buttons.size());
-		row(buttons.subList(0, below), l + w / 2, t + h + 3, out);
-		if (buttons.size() > below) row(buttons.subList(below, Math.min(buttons.size(), below + perRow)), l + w / 2, t - 3 - SIZE, out);
-		return out;
-	}
-
-	private static void row(List<Button> buttons, int center, int y, List<Spot> out) {
-		int x = center - (buttons.size() * STEP - 2) / 2;
-		for (Button b : buttons) {
-			out.add(new Spot(b, x, y));
-			x += STEP;
+		for (QuickButton.Side side : QuickButton.Side.values()) {
+			List<Button> buttons = LokiClient.CONFIG.inventory.quickButtons.stream()
+					.filter(q -> q.side == side && q.button != null).map(q -> q.button).toList();
+			boolean row = side == QuickButton.Side.BELOW || side == QuickButton.Side.ABOVE;
+			int per = Math.max(1, ((row ? w : h) + 2) / STEP);
+			for (int i = 0, line = 0; i < buttons.size(); i += per, line++) {
+				List<Button> part = buttons.subList(i, Math.min(buttons.size(), i + per));
+				int off = line * STEP, start = (row ? l + w / 2 : t + h / 2) - (part.size() * STEP - 2) / 2;
+				for (int k = 0; k < part.size(); k++) {
+					int along = start + k * STEP;
+					out.add(switch (side) {
+						case BELOW -> new Spot(part.get(k), along, t + h + 3 + off);
+						case ABOVE -> new Spot(part.get(k), along, t - 3 - SIZE - off);
+						case LEFT -> new Spot(part.get(k), l - 3 - SIZE - off, along);
+						case RIGHT -> new Spot(part.get(k), l + w + 3 + off, along);
+					});
+				}
+			}
 		}
+		return out;
 	}
 
 	private static Spot at(InventoryScreen screen, double mx, double my) {
@@ -106,7 +112,8 @@ public final class QuickAccess {
 		for (Spot s : layout(screen)) {
 			boolean hover = mx >= s.x && mx < s.x + SIZE && my >= s.y && my < s.y + SIZE;
 			Theme.button(g, s.x, s.y, SIZE, SIZE, hover, false);
-			if (s.button.icon != null) Theme.glyph(g, s.button.icon, s.x + 2, s.y + 2, 16);
+			if (Theme.saga() && QuickIcons.has(s.button)) QuickIcons.draw(g, s.button, s.x + 4, s.y + 4, hover);
+			else if (s.button.icon != null) Theme.glyph(g, s.button.icon, s.x + 2, s.y + 2, 16);
 			else g.item(s.button.item.startsWith("minecraft:")
 					? new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(s.button.item))) : SkyItems.stack(s.button.item), s.x + 2, s.y + 2);
 			if (hover) label(g, screen, s);

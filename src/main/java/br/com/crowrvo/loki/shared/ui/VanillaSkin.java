@@ -17,7 +17,7 @@ final class VanillaSkin {
 			case PANEL -> tooltip(g, x, y, w, h, alpha);
 			case BUTTON -> blit(g, BUTTON, x, y, w, h, alpha);
 			case HOVER, ON -> blit(g, BUTTON_HOVER, x, y, w, h, alpha);
-			case WELL -> blit(g, FIELD, x, y, w, h, alpha);
+			case WELL, FIELD -> blit(g, FIELD, x, y, w, h, alpha);
 			case SLOT -> slot(g, x, y, w, h);
 			default -> {
 				return PlainSkin.draw(g, path, x, y, w, h, alpha);

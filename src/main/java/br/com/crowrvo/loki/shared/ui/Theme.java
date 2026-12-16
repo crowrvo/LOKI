@@ -72,6 +72,7 @@ public final class Theme {
 	}
 
 	public static void inset(GuiGraphicsExtractor g, int x, int y, int w, int h) {
+		if (saga()) return;
 		blit(g, CLOTH, x + 3, y + 3, w - 6, h - 6);
 		blit(g, INSET, x, y, w, h);
 	}
@@ -88,6 +89,20 @@ public final class Theme {
 	public static void button(GuiGraphicsExtractor g, int x, int y, int w, int h, boolean hover, boolean selected) {
 		if (hover) UiSounds.hovered();
 		blit(g, selected ? BUTTON_SELECTED : hover ? BUTTON_HOVER : BUTTON, x, y, w, h);
+	}
+
+	public static void handle(GuiGraphicsExtractor g, int x, int y, int w, int h, boolean openLeft, boolean pointRight, boolean hover) {
+		if (hover) UiSounds.hovered();
+		SagaSkin.handle(g, x, y, w, h, openLeft, pointRight, hover);
+	}
+
+	public static void tab(GuiGraphicsExtractor g, int x, int y, int w, int h, boolean hover, boolean on) {
+		if (!saga()) {
+			button(g, x, y, w, h, hover, on);
+			return;
+		}
+		if (hover) UiSounds.hovered();
+		SagaSkin.tab(g, x, y, w, h, hover, on);
 	}
 
 	public static void iconButton(GuiGraphicsExtractor g, Font font, int x, int y, String icon, int color, boolean hover) {
@@ -203,6 +218,42 @@ public final class Theme {
 		g.fill(x + w + 1, y - 2, x + w + 2, y + h + 2, 0xFF000000 | SagaSkin.GOLD);
 	}
 
+	public static void divider(GuiGraphicsExtractor g, int x, int y, int w) {
+		divider(g, x, y, w, false);
+	}
+
+	public static void divider(GuiGraphicsExtractor g, int x, int y, int w, boolean arcane) {
+		if (saga()) SagaSkin.divider(g, x, y, w, arcane);
+		else g.fill(x, y + 2, x + w, y + 3, vanilla() ? 0xFF555555 : PlainSkin.PANEL_EDGE);
+	}
+
+	public static final int DIVIDER_H = 5;
+
+	public enum Glow {
+		GOLD(0xF3D27A, 0xC99A2E, 0x7A5A1A), FIRE(0xFFE9B0, 0xFFB347, 0xB3260E), MAGIC(0xF0E4FF, 0xB57BFF, 0x3A1FB0);
+
+		final int text, mid, outer;
+
+		Glow(int text, int mid, int outer) {
+			this.text = text;
+			this.mid = mid;
+			this.outer = outer;
+		}
+	}
+
+	public static void neon(GuiGraphicsExtractor g, Font font, Component text, int x, int y, Glow glow) {
+		if (!saga()) {
+			g.text(font, text, x, y, 0xFF000000 | glow.text, true);
+			return;
+		}
+		Component plain = Component.empty().append(text.getString()).withStyle(text.getStyle().withColor((net.minecraft.network.chat.TextColor) null));
+		for (int dx = -1; dx <= 1; dx++)
+			for (int dy = -1; dy <= 1; dy++)
+				if (dx != 0 || dy != 0) g.text(font, plain, x + dx, y + dy, 0x30000000 | glow.outer, false);
+		for (int[] d : new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) g.text(font, plain, x + d[0], y + d[1], 0x55000000 | glow.mid, false);
+		g.text(font, plain, x, y, 0xFF000000 | glow.text, false);
+	}
+
 	public static void outlined(GuiGraphicsExtractor g, Font font, String text, int x, int y, int color) {
 		int shadow = color & 0xFF000000;
 		for (int[] d : new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) g.text(font, text, x + d[0], y + d[1], shadow, false);
@@ -269,8 +320,28 @@ public final class Theme {
 	public static final int SLOT = 18, RESULT_SLOT = 26, RUNE_ARROW_W = 22, RUNE_ARROW_H = 12;
 
 	public static void slot(GuiGraphicsExtractor g, int x, int y) {
-		blit(g, CLOTH, x + 2, y + 2, 12, 12);
+		if (!saga()) blit(g, CLOTH, x + 2, y + 2, 12, 12);
 		blit(g, sprite("inv_slot"), x - 1, y - 1, SLOT, SLOT);
+	}
+
+	public static final int LOCK_MARK = 0xFFFF5A1F;
+
+	private static final Identifier CORNERS = sprite("saga/corners");
+
+	public static void slotCorners(GuiGraphicsExtractor g, int x, int y, int rgb) {
+		corners(g, x - 1, y - 1, 0xFF000000 | rgb);
+	}
+
+	static void corners(GuiGraphicsExtractor g, int x, int y, int argb) {
+		g.blitSprite(GuiPipeline.TEXTURED, CORNERS, x, y, SLOT, SLOT, argb);
+	}
+
+	public static void slotMidpoints(GuiGraphicsExtractor g, int x, int y, int color) {
+		int l = x - 1, t = y - 1, r = x + 16, b = y + 16;
+		g.fill(x + 6, t, x + 10, t + 1, color);
+		g.fill(x + 6, b, x + 10, b + 1, color);
+		g.fill(l, y + 6, l + 1, y + 10, color);
+		g.fill(r, y + 6, r + 1, y + 10, color);
 	}
 
 	public static void markedSlot(GuiGraphicsExtractor g, String marker, int x, int y) {
@@ -379,7 +450,7 @@ public final class Theme {
 
 	public static void box(GuiGraphicsExtractor g, int x, int y, int w, int h, int edge) {
 		if (vanilla() && edge == 0) VanillaSkin.tooltip(g, x, y, w, h, 1);
-		else if (saga() && edge == 0) SagaSkin.band(g, x, y, w, h, 1);
+		else if (saga() && edge == 0) SagaSkin.surface(g, x, y, w, h, 1);
 		else PlainSkin.box(g, x, y, w, h, PlainSkin.PANEL, edge != 0 ? edge : PlainSkin.PANEL_EDGE);
 	}
 

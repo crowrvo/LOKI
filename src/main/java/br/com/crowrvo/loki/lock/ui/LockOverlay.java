@@ -5,6 +5,7 @@ import br.com.crowrvo.loki.hud.ui.MenuBar;
 import br.com.crowrvo.loki.lock.infra.LockStore;
 import br.com.crowrvo.loki.shared.text.RawText;
 import br.com.crowrvo.loki.shared.ui.UiSounds;
+import br.com.crowrvo.loki.shared.ui.Theme;
 import br.com.crowrvo.loki.shared.ui.mixin.ContainerScreenAccessor;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
@@ -22,7 +23,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.inventory.Slot;
 
 public final class LockOverlay {
-	private static final String[] PADLOCK = {".ooo.", "o...o", "o...o", "ooooo", "oGGGo", "oGoGo", "oGGGo", "ooooo"};
 	private static KeyMapping key;
 
 	public static void register() {
@@ -50,7 +50,7 @@ public final class LockOverlay {
 		ContainerScreenAccessor a = (ContainerScreenAccessor) screen;
 		for (Slot slot : screen.getMenu().slots) {
 			if (!slot.isActive() || !LockStore.locked(slot)) continue;
-			draw(g, a.loki$left() + slot.x + 11, a.loki$top() + slot.y - 1);
+			Theme.slotMidpoints(g, a.loki$left() + slot.x, a.loki$top() + slot.y, Theme.LOCK_MARK);
 		}
 	}
 
@@ -60,16 +60,7 @@ public final class LockOverlay {
 		int lift = MenuBar.lift(), dx = lift == 0 ? 0 : MenuBar.hotbarShift(), slots = lift == 0 ? 9 : MenuBar.hotbarSlots();
 		int x0 = g.guiWidth() / 2 - 90 + dx, y = g.guiHeight() - 19 - lift;
 		for (int i = 0; i < slots; i++)
-			if (LockStore.locked(player.getInventory().getItem(i), i)) draw(g, x0 + i * 20 + 2 + 11, y - 1);
-	}
-
-	public static void draw(GuiGraphicsExtractor g, int x, int y) {
-		for (int j = 0; j < PADLOCK.length; j++)
-			for (int i = 0; i < PADLOCK[j].length(); i++) {
-				char c = PADLOCK[j].charAt(i);
-				if (c == '.') continue;
-				g.fill(x + i, y + j, x + i + 1, y + j + 1, c == 'o' ? 0xFF2A1A0C : 0xFFE8C040);
-			}
+			if (LockStore.locked(player.getInventory().getItem(i), i)) Theme.slotMidpoints(g, x0 + i * 20 + 2, y, Theme.LOCK_MARK);
 	}
 
 	private LockOverlay() {}

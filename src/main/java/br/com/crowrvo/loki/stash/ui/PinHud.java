@@ -118,7 +118,7 @@ public final class PinHud {
 				continue;
 			}
 			if (row.color == Theme.GOLD) {
-				g.item(SkyItems.stack(row.id), x + PAD - 2, ty - 2);
+				g.item(SkyItems.shown(row.id), x + PAD - 2, ty - 2);
 				g.text(font, row.text, x + PAD + 16, ty + 2, Theme.GOLD, true);
 				ty += 14;
 				continue;

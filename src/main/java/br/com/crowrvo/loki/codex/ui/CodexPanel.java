@@ -17,6 +17,8 @@ import br.com.crowrvo.loki.codex.domain.PetStats;
 import br.com.crowrvo.loki.codex.infra.NeuRepo;
 import br.com.crowrvo.loki.codex.infra.SkyItems;
 import br.com.crowrvo.loki.codex.infra.WikiRepo;
+import br.com.crowrvo.loki.inventory.ui.RarityBackground;
+import br.com.crowrvo.loki.shared.skyblock.domain.Rarity;
 import br.com.crowrvo.loki.commands.ui.HypixelCommands;
 import br.com.crowrvo.loki.quests.ui.ChapterQuests;
 import br.com.crowrvo.loki.prices.domain.Prices;
@@ -70,8 +72,9 @@ import java.util.StringJoiner;
 public final class CodexPanel {
 	private static final int TAB = 20, CELL = 20;
 	private static final String[] PET_COLORS = {"§f", "§a", "§9", "§5", "§6", "§d"};
-	private static final int GAP = 6, PAD = 12, MAX_W = 220, MIN_LIST_W = 96, MIN_RECIPE_W = 150, BUTTON_H = 16, PIN_W = 54, CRAFT_W = 46;
-	private static final int HANDLE_W = 14, HANDLE_H = 36;
+	private static final int GAP = 6, PAD = 12, MAX_W = 220, MIN_LIST_W = 96, MIN_RECIPE_W = 150, BUTTON_H = 16;
+	private static final int HANDLE_W = 14, HANDLE_H = 72;
+	private static final int LIST_TABS = 34;
 	private static final String[] KIND_ICONS = {"menu_skyblock_menu", "menu_slayer", "menu_wardrobe", "menu_equipment", "menu_skills", "menu_pets", "codex_npc", "menu_storage"};
 	private static final String[] KIND_NAMES = {"All", "Weapons", "Armor", "Accessories", "Tools", "Pets", "NPCs", "Other"};
 	private static final int[] CODES = {0x000000, 0x0000AA, 0x00AA00, 0x00AAAA, 0xAA0000, 0xAA00AA, 0xFFAA00, 0xAAAAAA,
@@ -95,6 +98,7 @@ public final class CodexPanel {
 	private static final Deque<Focus> history = new ArrayDeque<>();
 	private static int petLevel = 100;
 	private static int boardTab;
+	private static boolean wikiTab;
 	private static boolean opening;
 	private static final int PIN_LINES = 6;
 
@@ -266,8 +270,11 @@ public final class CodexPanel {
 		private void handle(GuiGraphicsExtractor g, Font font, Box b, boolean hidden, boolean leftSide, String name, int mx, int my, Runnable toggle) {
 			if (b == null) return;
 			boolean hover = inside(b, mx, my);
-			Theme.button(g, b.x, b.y, b.w, b.h, hover, false);
-			Theme.glyph(g, hidden == leftSide ? "codex_next" : "codex_prev", b.x + (b.w - 12) / 2, b.y + (b.h - 10) / 2, 12, 10);
+			if (Theme.saga()) Theme.handle(g, b.x, b.y, b.w, b.h, leftSide, hidden == leftSide, hover);
+			else {
+				Theme.button(g, b.x, b.y, b.w, b.h, hover, false);
+				Theme.glyph(g, hidden == leftSide ? "codex_next" : "codex_prev", b.x + (b.w - 12) / 2, b.y + (b.h - 10) / 2, 12, 10);
+			}
 			hits.add(new Hit(b.x, b.y, b.w, b.h, toggle, null, null));
 			if (hover) g.setTooltipForNextFrame(font, Component.literal((hidden ? "Show " : "Hide ") + name), mx, my);
 		}
@@ -292,9 +299,9 @@ public final class CodexPanel {
 			int tabsX = ix + (iw - tabCount * (tabW + 2) + 2) / 2;
 			for (int i = 0; i < kinds.length; i++) {
 				Kind k = kinds[i];
-				int x = tabsX + i * (tabW + 2), y = b.y + 22;
+				int x = tabsX + i * (tabW + 2), y = b.y + LIST_TABS;
 				boolean hover = mx >= x && mx < x + tabW && my >= y && my < y + TAB;
-				Theme.button(g, x, y, tabW, TAB, hover, !favorites && k == kind);
+				Theme.tab(g, x, y, tabW, TAB, hover, !favorites && k == kind);
 				int ox = x + (tabW - icon) / 2, oy = y + (TAB - icon) / 2;
 				Theme.glyph(g, KIND_ICONS[i], ox, oy, icon, icon);
 				if ((favorites || k != kind) && !hover) g.fill(ox, oy, ox + icon, oy + icon, 0x70201008);
@@ -306,9 +313,9 @@ public final class CodexPanel {
 				}, null, null));
 				if (hover) g.setTooltipForNextFrame(font, Component.literal(KIND_NAMES[idx]), mx, my);
 			}
-			int fx = tabsX + kinds.length * (tabW + 2), fy0 = b.y + 22;
+			int fx = tabsX + kinds.length * (tabW + 2), fy0 = b.y + LIST_TABS;
 			boolean favHover = mx >= fx && mx < fx + tabW && my >= fy0 && my < fy0 + TAB;
-			Theme.button(g, fx, fy0, tabW, TAB, favHover, favorites);
+			Theme.tab(g, fx, fy0, tabW, TAB, favHover, favorites);
 			g.centeredText(font, "★", fx + tabW / 2 + 1, fy0 + (TAB - 8) / 2, favorites || favHover ? Theme.GOLD : Theme.DARK_GRAY_ON_WOOD);
 			hits.add(new Hit(fx, fy0, tabW, TAB, () -> {
 				favorites = true;
@@ -317,22 +324,28 @@ public final class CodexPanel {
 			if (favHover) g.setTooltipForNextFrame(font, Component.literal("Favorites (" + favoriteKey.getTranslatedKeyMessage().getString() + " over an item)"), mx, my);
 
 			int cols = Math.max(1, (iw - 6) / CELL), gridW = cols * CELL + 6;
-			int gx = b.x + (b.w - gridW) / 2, gy = b.y + 22 + TAB + 2;
-			int rows = Math.max(1, (b.y + b.h - 46 - gy - 6) / CELL);
+			int gx = b.x + (b.w - gridW) / 2, gy = b.y + LIST_TABS + TAB + 2;
+			int rows = Math.max(1, (b.y + b.h - 28 - gy - 6) / CELL);
 			int per = cols * rows;
 			pages = Math.max(1, (ids.size() + per - 1) / per);
 			page = Math.clamp(page, 0, pages - 1);
-			for (int i = 0; i < per; i++) {
+			boolean saga = Theme.saga();
+			int shown = Math.min(per, ids.size() - page * per);
+			if (saga && shown > 0) g.fill(gx + 3, gy + 3, gx + 3 + cols * CELL + 2, gy + 3 + ((shown + cols - 1) / cols) * CELL + 2, 0x40000000);
+			for (int i = 0; i < (saga ? shown : per); i++) {
 				int x = gx + 3 + i % cols * CELL + 2, y = gy + 3 + i / cols * CELL + 2;
-				Theme.slot(g, x, y);
+				if (!saga) Theme.slot(g, x, y);
 				if (page * per + i >= ids.size()) continue;
 				String id = ids.get(page * per + i);
-				g.item(SkyItems.stack(id), x, y);
+				ItemStack stack = SkyItems.shown(id);
+				g.item(stack, x, y);
+				Rarity rarity = RarityBackground.rarity(stack);
+				if (rarity != null) Theme.slotCorners(g, x, y, rarity.rgb);
 				itemHit(x, y, id);
 			}
 			if (ids.isEmpty()) g.centeredText(font, favorites && favorites().isEmpty() ? "No favorites yet" : "Nothing found", gx + gridW / 2, gy + 10, Theme.GRAY);
 
-			int fy = b.y + b.h - 44;
+			int fy = b.y + 10;
 			Theme.field(g, ix, fy, iw, 18);
 			search.setX(ix + 6);
 			search.setY(fy + 5);
@@ -346,7 +359,7 @@ public final class CodexPanel {
 			int py = b.y + b.h - 24;
 			pageButton(g, ix, py, "codex_prev", -1, mx, my);
 			pageButton(g, ix + iw - 16, py, "codex_next", 1, mx, my);
-			g.centeredText(font, (page + 1) + " / " + pages, ix + iw / 2, py + 4, Theme.GRAY);
+			g.centeredText(font, (page + 1) + " / " + pages, ix + iw / 2, py + 4, Theme.GOLD);
 		}
 
 		private void pageButton(GuiGraphicsExtractor g, int x, int y, String icon, int delta, int mx, int my) {
@@ -429,56 +442,63 @@ public final class CodexPanel {
 				return;
 			}
 
-			int y = b.y + 24;
-			boolean backHover = mx >= ix && mx < ix + 16 && my >= y && my < y + 16;
-			Theme.button(g, ix, y, 16, 16, backHover, false);
-			Theme.glyph(g, "codex_back", ix + 2, y + 3, 12, 11);
-			hits.add(new Hit(ix, y, 16, 16, CodexPanel::back, null, null));
+			int y = b.y + 8;
+			Component heading = Theme.title(Component.literal("CODEX"));
+			Theme.neon(g, font, heading, ix + (iw - font.width(heading)) / 2, y, Theme.Glow.GOLD);
+			y += 12;
+			Theme.divider(g, ix, y, iw);
+			y += Theme.DIVIDER_H + 5;
+
+			Item focused = codex.item(focus.id);
+			String wiki = focused == null ? "" : focused.wiki();
+			boolean hasWiki = !wiki.isEmpty() && (WikiRepo.obtaining(wiki) != null || !WikiRepo.fetched(wiki));
+			if (!hasWiki) wikiTab = false;
+			boolean backHover = mx >= ix && mx < ix + 14 && my >= y && my < y + 14;
+			Theme.button(g, ix, y, 14, 14, backHover, false);
+			Theme.glyph(g, "codex_back", ix + 1, y + 2, 12, 11);
+			hits.add(new Hit(ix, y, 14, 14, CodexPanel::back, null, null));
+			int tx = ix + 18;
+			tx = textTab(g, font, tx, y, "Recipe", !focus.uses && !wikiTab, mx, my, () -> {
+				wikiTab = false;
+				show(focus.id, false);
+			});
+			tx = textTab(g, font, tx, y, "Uses", focus.uses && !wikiTab, mx, my, () -> {
+				wikiTab = false;
+				show(focus.id, true);
+			});
+			if (hasWiki) tx = textTab(g, font, tx, y, "Wiki", wikiTab, mx, my, () -> wikiTab = true);
+			if (tx < ix + iw) Theme.tab(g, tx, y, ix + iw - tx, 14, false, false);
+			y += 20;
+
 			petBox = null;
 			levelBox = null;
-			if (!focus.uses && Codex.isPet(codex.item(focus.id))) {
-				petView(g, font, codex, ix, iw, y, b.y + b.h - 10, mx, my);
+			obtainMax = 0;
+			if (wikiTab) {
+				itemHeader(g, font, codex, ix, iw, y);
+				obtaining(g, font, wiki, ix, iw, y + 26, b.y + b.h - 10);
 				return;
 			}
-			if (!focus.uses && Codex.isNpc(focus.id) && codex.item(focus.id) != null) {
-				npcView(g, font, codex, ix, iw, y, b.y + b.h - 10, mx, my);
+			if (!focus.uses && Codex.isPet(focused)) {
+				petView(g, font, codex, ix, iw, y - 2, b.y + b.h - 10, mx, my);
+				return;
+			}
+			if (!focus.uses && Codex.isNpc(focus.id) && focused != null) {
+				npcView(g, font, codex, ix, iw, y - 2, b.y + b.h - 10, mx, my);
 				return;
 			}
 
+			y = itemHeader(g, font, codex, ix, iw, y);
 			List<Recipe> all = focus.uses ? codex.uses(focus.id) : codex.recipes(focus.id);
 			LinkedHashSet<Type> types = new LinkedHashSet<>();
 			all.forEach(r -> types.add(r.type()));
 			Type tab = focus.tab != null && types.contains(focus.tab) ? focus.tab : types.stream().findFirst().orElse(null);
-			int tx = ix + 20;
-			boolean pinnable = StashTracker.enabled() && !focus.uses, craftable = tab == Type.CRAFTING;
-			int pinX = ix + iw - PIN_W, craftX = pinnable ? pinX - CRAFT_W - 2 : ix + iw - CRAFT_W;
-			int tabsY = y, tabsEnd = craftable ? craftX - 2 : pinnable ? pinX - 2 : ix + iw;
-			for (Type t : types) {
-				boolean hover = mx >= tx && mx < tx + 20 && my >= y && my < y + 16;
-				Theme.button(g, tx, y - 1, 20, 18, hover, t == tab);
-				Theme.glyph(g, typeIcon(t), tx + 2, y, 16);
-				hits.add(new Hit(tx, y - 1, 20, 18, () -> focus = focus.with(t, 0), null, null));
-				if (hover) g.setTooltipForNextFrame(font, Component.literal(typeName(t)), mx, my);
-				tx += 22;
-				if (tx + 20 > tabsEnd) break;
-			}
-
-			y += 22;
-			Theme.nameplate(g, ix, y, iw, 1f);
-			String title = font.plainSubstrByWidth(codex.name(focus.id), iw - 10);
-			int color = nameColor(focus.id);
-			g.centeredText(font, Theme.title(Component.literal(title)), ix + iw / 2, y + 4, color);
-			y += 20;
-
+			List<Recipe> flat = new ArrayList<>();
+			for (Type t : types) all.stream().filter(r -> r.type() == t).forEach(flat::add);
 			List<Recipe> shown = all.stream().filter(r -> r.type() == tab).toList();
-			obtainMax = 0;
 			if (shown.isEmpty()) {
-				Item item = codex.item(focus.id);
-				String wiki = item == null ? "" : item.wiki();
-				if (!focus.uses && !wiki.isEmpty() && (WikiRepo.obtaining(wiki) != null || !WikiRepo.fetched(wiki))) obtaining(g, font, wiki, ix, iw, y, b.y + b.h - 50);
+				if (!focus.uses && hasWiki) obtaining(g, font, wiki, ix, iw, y, b.y + b.h - 30);
 				else g.centeredText(font, focus.uses ? "Not used in any recipe" : "No known recipe", ix + iw / 2, y + 10, Theme.GRAY);
 				if (PetStats.isPet(focus.id)) petLevels(g, font, ix, iw, y + 26, mx, my);
-				modeButtons(g, font, b, ix, iw, mx, my, null);
 				if (!focus.uses && !PetStats.isPet(focus.id)) {
 					String id = focus.id;
 					modeButton(g, font, ix, b.y + b.h - 26, iw, "§aRecipe on Hypixel", false, mx, my, () -> viewRecipe(id));
@@ -488,20 +508,55 @@ public final class CodexPanel {
 			int index = Math.clamp(focus.index, 0, shown.size() - 1);
 			Recipe r = shown.get(index);
 			shownRecipe = r;
+			int at = flat.indexOf(r);
+			if (flat.size() > 1) {
+				recipeStep(g, ix, y, "codex_prev", flat, at, -1, mx, my);
+				recipeStep(g, ix + iw - 16, y, "codex_next", flat, at, 1, mx, my);
+			}
+			Component type = Theme.title(Component.literal(typeName(tab).toUpperCase(Locale.ROOT)));
+			String count = flat.size() > 1 ? "  " + (at + 1) + " / " + flat.size() : "";
+			int lw = 14 + font.width(type) + font.width(count), lx = ix + (iw - lw) / 2;
+			Theme.glyph(g, typeIcon(tab), lx, y + 1, 12);
+			Theme.neon(g, font, type, lx + 14, y + 3, Theme.Glow.GOLD);
+			g.text(font, count, lx + 14 + font.width(type), y + 3, Theme.GRAY, false);
+			y += 18;
 			y = drawRecipe(g, font, r, ix, iw, y, mx, my);
-			if (pinnable && Codex.plannable(r)) pinButton(g, font, r, pinX, tabsY - 1, mx, my);
-			if (craftable) craftButton(g, font, r.output().id(), craftX, tabsY - 1, mx, my);
-			if (shown.size() > 1) {
-				pageButtonRecipe(g, ix, y, "codex_prev", -1, shown.size(), mx, my);
-				pageButtonRecipe(g, ix + iw - 16, y, "codex_next", 1, shown.size(), mx, my);
-				g.centeredText(font, (focus.uses ? "Use " : "Recipe ") + (index + 1) + " / " + shown.size(), ix + iw / 2, y + 4, Theme.YELLOW);
-				y += 18;
-			}
 			if (PetStats.isPet(r.output().id())) y = petLevels(g, font, ix, iw, y, mx, my);
-			if (Codex.plannable(r)) {
-				breakdown(g, font, codex, r, ix, iw, y, b.y + b.h - 50, mx, my);
-			}
-			modeButtons(g, font, b, ix, iw, mx, my, r);
+			if (Codex.plannable(r)) breakdown(g, font, codex, r, ix, iw, y, b.y + b.h - 10, mx, my);
+		}
+
+		private int textTab(GuiGraphicsExtractor g, Font font, int x, int y, String label, boolean on, int mx, int my, Runnable action) {
+			int w = font.width(label) + 12;
+			boolean hover = mx >= x && mx < x + w && my >= y && my < y + 14;
+			Theme.tab(g, x, y, w, 14, hover, on);
+			if (on) Theme.neon(g, font, Component.literal(label), x + 6, y + 3, Theme.Glow.FIRE);
+			else g.text(font, label, x + 6, y + 3, hover ? Theme.WHITE : Theme.GRAY, false);
+			hits.add(new Hit(x, y, w, 14, action, null, null));
+			return x + w + 2;
+		}
+
+		private int itemHeader(GuiGraphicsExtractor g, Font font, Codex codex, int ix, int iw, int y) {
+			ItemStack stack = SkyItems.shown(focus.id);
+			Theme.slot(g, ix + 1, y + 1);
+			g.item(stack, ix + 1, y + 1);
+			Rarity rarity = RarityBackground.rarity(stack);
+			if (rarity != null) Theme.slotCorners(g, ix + 1, y + 1, rarity.rgb);
+			itemHit(ix + 1, y + 1, focus.id);
+			int tx = ix + 24, tw = iw - 24, color = nameColor(focus.id);
+			g.text(font, Theme.title(Component.literal(font.plainSubstrByWidth(codex.name(focus.id), tw))), tx, y + 1, color, true);
+			if (rarity != null) g.text(font, rarity.name().replace('_', ' '), tx, y + 11, 0xFF000000 | rarity.rgb, false);
+			return y + 24;
+		}
+
+		private void recipeStep(GuiGraphicsExtractor g, int x, int y, String icon, List<Recipe> flat, int at, int delta, int mx, int my) {
+			boolean hover = mx >= x && mx < x + 16 && my >= y && my < y + 14;
+			Theme.button(g, x, y, 16, 14, hover, false);
+			Theme.glyph(g, icon, x + 2, y + 2, 12, 10);
+			hits.add(new Hit(x, y, 16, 14, () -> {
+				Recipe next = flat.get(Math.floorMod(at + delta, flat.size()));
+				List<Recipe> same = flat.stream().filter(o -> o.type() == next.type()).toList();
+				focus = focus.with(next.type(), same.indexOf(next));
+			}, null, null));
 		}
 
 		private void sideTab(GuiGraphicsExtractor g, Font font, int x, int y, int w, String label, boolean on, int mx, int my, Runnable action) {
@@ -606,7 +661,7 @@ public final class CodexPanel {
 			boolean hover = visible && !overX && mx >= x && mx < x + w && my >= y && my < y + h;
 			Theme.inset(g, x, y, w, h);
 			if (hover) g.fill(x + 3, y + 3, x + w - 3, y + h - 3, 0x20FFD24A);
-			g.item(SkyItems.stack(id), x + 6, y + 5);
+			g.item(SkyItems.shown(id), x + 6, y + 5);
 			long want = r != null ? StashTracker.wanted(key, r) : 1, step = r != null ? Math.max(1, (long) r.output().amount()) : 1;
 			String count = "§e×" + amount(want);
 						String name = font.plainSubstrByWidth(codex.name(id), w -  86 - font.width(count));
@@ -674,13 +729,6 @@ public final class CodexPanel {
 			}
 			g.disableScissor();
 			g.centeredText(font, "§8Hypixel SkyBlock Wiki · CC BY-NC-SA", ix + iw / 2, top + height + 1, Theme.DARK_GRAY);
-		}
-
-		private void pageButtonRecipe(GuiGraphicsExtractor g, int x, int y, String icon, int delta, int count, int mx, int my) {
-			boolean hover = mx >= x && mx < x + 16 && my >= y && my < y + 14;
-			Theme.button(g, x, y, 16, 14, hover, false);
-			Theme.glyph(g, icon, x + 2, y + 2, 12, 10);
-			hits.add(new Hit(x, y, 16, 14, () -> focus = focus.with(focus.tab, Math.floorMod(focus.index + delta, count)), null, null));
 		}
 
 		private void npcButton(GuiGraphicsExtractor g, Font font, String npc, int x, int y, int mx, int my) {
@@ -775,7 +823,7 @@ public final class CodexPanel {
 				boolean hover = whole && mx >= ix + 2 && mx < ix + iw - 2 && my >= ry && my < ry + row;
 				if (hover) g.fill(ix + 2, ry, ix + iw - 2, ry + row, 0x30FFD070);
 				Theme.slot(g, ix + 5, ry + 2);
-				ItemStack stack = SkyItems.stack(id);
+				ItemStack stack = SkyItems.shown(id);
 				g.item(stack, ix + 5, ry + 2);
 				if (r.output().amount() != 1) g.itemDecorations(Minecraft.getInstance().font, stack, ix + 5, ry + 2, amount(r.output().amount()));
 				int tx = ix + 26, tw = iw - 30;
@@ -838,6 +886,8 @@ public final class CodexPanel {
 				g.item(SkyItems.pet(out.id(), clampLevel(out.id())), rx, ry);
 				itemHit(rx, ry, out.id());
 			} else stackAt(g, font, out, rx, ry);
+			if (StashTracker.enabled() && !focus.uses && Codex.plannable(r)) pinButton(g, font, r, rx + 1, ry - 22, mx, my);
+			if (r.type() == Type.CRAFTING) craftButton(g, font, out.id(), rx + 1, ry + 24, mx, my);
 			y = gridY + 58;
 			String extra = switch (r.type()) {
 				case FORGE -> r.extra().isEmpty() ? "" : "§7Forge time: §e" + r.extra();
@@ -879,8 +929,7 @@ public final class CodexPanel {
 			Recipe craft = codex.recipes(focus.id).stream().filter(r -> r.type() != Type.KAT && Codex.plannable(r)).findFirst().orElse(null);
 			if (craft != null) {
 				y = drawRecipe(g, font, craft, ix, iw, y, mx, my);
-				bottom = recipe.y + recipe.h - 50;
-				modeButtons(g, font, recipe, ix, iw, mx, my, craft);
+				bottom = recipe.y + recipe.h - 10;
 			}
 
 			List<String> leveling = leveling(codex, type, rarity, level);
@@ -987,8 +1036,15 @@ public final class CodexPanel {
 			for (int i = 0; i < roots.size(); i++) flatten(roots.get(i), 0, base + "/" + i, counting, rows);
 
 			int h = Math.min(bottom - y, 18 + rows.size() * ROW);
-			Theme.frame(g, ix, y, iw, h);
-			g.text(font, "Breakdown", ix + 6, y + 5, Theme.GOLD);
+			if (Theme.saga()) {
+				Component label = Theme.title(Component.literal("BREAKDOWN"));
+				Theme.neon(g, font, label, ix, y + 5, Theme.Glow.GOLD);
+				int dx = ix + font.width(label) + 4;
+				Theme.divider(g, dx, y + 6, ix + iw - dx);
+			} else {
+				Theme.frame(g, ix, y, iw, h);
+				g.text(font, "Breakdown", ix + 6, y + 5, Theme.GOLD);
+			}
 			double finish = counting && costs() ? Plans.finish(codex, r, 1, true) : Codex.Choice.UNKNOWN;
 			if (finish > 0) g.text(font, RawText.fromLegacy("§8· §6" + Prices.coins(finish) + " §7to finish", '§'), ix + 10 + font.width("Breakdown"), y + 5, Theme.WHITE);
 			if (counting && !StashTracker.stash().sacksSynced) {
@@ -1059,27 +1115,33 @@ public final class CodexPanel {
 			return choice.buy() >= 0 ? "§8buy §6" + Prices.coins(choice.buy()) : "";
 		}
 
-		private void modeButtons(GuiGraphicsExtractor g, Font font, Box b, int ix, int iw, int mx, int my, Recipe r) {
-			int half = (iw - 4) / 2, y = b.y + b.h - 44;
-			modeButton(g, font, ix, y, half, "Recipe (R)", !focus.uses, mx, my, () -> show(focus.id, false));
-			modeButton(g, font, ix + half + 4, y, iw - half - 4, "Uses (U)", focus.uses, mx, my, () -> show(focus.id, true));
-		}
-
 		private void craftButton(GuiGraphicsExtractor g, Font font, String id, int x, int y, int mx, int my) {
-			boolean hover = mx >= x && mx < x + CRAFT_W && my >= y && my < y + 18;
-			Theme.button(g, x, y, CRAFT_W, 18, hover, false);
-			g.centeredText(font, RawText.fromLegacy("§a⚒ Craft", '§'), x + CRAFT_W / 2 + 1, y + 5, Theme.YELLOW);
-			hits.add(new Hit(x, y, CRAFT_W, 18, () -> viewRecipe(id), null, null));
+			boolean hover = mx >= x && mx < x + 14 && my >= y && my < y + 14;
+			Theme.button(g, x, y, 14, 14, hover, true);
+			int c = 0xFFFFF1C2;
+			g.fill(x + 6, y + 3, x + 8, y + 11, c);
+			g.fill(x + 3, y + 6, x + 11, y + 8, c);
+			hits.add(new Hit(x, y, 14, 14, () -> viewRecipe(id), null, null));
 			if (hover) g.setTooltipForNextFrame(font, Component.literal("Open " + NeuRepo.CODEX.name(id) + " on Hypixel"), mx, my);
 		}
 
 		private void pinButton(GuiGraphicsExtractor g, Font font, Recipe r, int x, int y, int mx, int my) {
 			String key = NeuRepo.CODEX.pinKey(r);
-			boolean on = StashTracker.pinned(key), hover = mx >= x && mx < x + PIN_W && my >= y && my < y + 18;
-			Theme.button(g, x, y, PIN_W, 18, hover, on);
-			g.centeredText(font, RawText.fromLegacy(on ? "§6★ Pinned" : "§e☆ Pin", '§'), x + PIN_W / 2 + 1, y + 5, Theme.YELLOW);
-			hits.add(new Hit(x, y, PIN_W, 18, () -> StashTracker.togglePin(key), null, null));
+			boolean on = StashTracker.pinned(key), hover = mx >= x && mx < x + 14 && my >= y && my < y + 14;
+			Theme.button(g, x, y, 14, 14, hover, on);
+			pinGlyph(g, x + 4, y + 2, on);
+			hits.add(new Hit(x, y, 14, 14, () -> StashTracker.togglePin(key), null, null));
 			if (hover) g.setTooltipForNextFrame(font, Component.literal((on ? "Remove from" : "Add to") + " the craft list (" + pinKey.getTranslatedKeyMessage().getString() + " over any item)"), mx, my);
+		}
+
+		private static void pinGlyph(GuiGraphicsExtractor g, int x, int y, boolean on) {
+			int gold = 0xFFE8C060, head = on ? 0xFFFF7A2A : 0xFFC99A2E;
+			g.fill(x + 1, y, x + 6, y + 1, gold);
+			g.fill(x + 2, y + 1, x + 5, y + 4, head);
+			g.fill(x + 2, y + 1, x + 3, y + 3, 0xFFFFF1C2);
+			g.fill(x, y + 4, x + 7, y + 5, gold);
+			g.fill(x + 3, y + 5, x + 4, y + 8, 0xFFC99A2E);
+			g.fill(x + 3, y + 8, x + 4, y + 9, 0xFF7A5A1A);
 		}
 
 		private void modeButton(GuiGraphicsExtractor g, Font font, int x, int y, int w, String label, boolean on, int mx, int my, Runnable action) {
@@ -1098,7 +1160,7 @@ public final class CodexPanel {
 		}
 
 		private void stackAt(GuiGraphicsExtractor g, Font font, Stack s, int x, int y) {
-			ItemStack stack = SkyItems.stack(s.id());
+			ItemStack stack = SkyItems.shown(s.id());
 			g.item(stack, x, y);
 			if (s.amount() != 1) g.itemDecorations(Minecraft.getInstance().font, stack, x, y, amount(s.amount()));
 			itemHit(x, y, s.id(), s.chance());
@@ -1279,6 +1341,7 @@ public final class CodexPanel {
 	}
 
 	private static void show(String id, boolean uses) {
+		wikiTab = false;
 		LokiClient.CONFIG.inventory.hideChronicle = false;
 		if (focus != null && focus.id.equals(id) && focus.uses == uses) return;
 		if (focus != null) history.push(focus);
@@ -1295,11 +1358,13 @@ public final class CodexPanel {
 		return petLevel;
 	}
 
+	private static final Map<ItemStack, Boolean> SUPERCRAFT = new java.util.WeakHashMap<>();
+
 	private static void supercraft(GuiGraphicsExtractor g, AbstractContainerScreen<?> screen) {
 		ContainerScreenAccessor acc = (ContainerScreenAccessor) screen;
 		for (Slot slot : screen.getMenu().slots) {
 			if (slot.container instanceof net.minecraft.world.entity.player.Inventory || slot.getItem().isEmpty()) continue;
-			if (!NeuData.strip(RawText.toLegacy(slot.getItem().getHoverName())).contains("Supercraft")) continue;
+			if (!SUPERCRAFT.computeIfAbsent(slot.getItem(), s -> NeuData.strip(RawText.toLegacy(s.getHoverName())).contains("Supercraft"))) continue;
 			int x = acc.loki$left() + slot.x, y = acc.loki$top() + slot.y;
 			int alpha = Theme.menuMotion() ? (int) (110 + 110 * Math.sin(System.currentTimeMillis() / 250.0)) : 180;
 			int gold = alpha << 24 | 0xFFC94C;
