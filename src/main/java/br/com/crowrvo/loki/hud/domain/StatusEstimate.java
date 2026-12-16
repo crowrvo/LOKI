@@ -74,9 +74,10 @@ public final class StatusEstimate {
 		int mana = real.mana(), overflow = real.overflowMana(), vitality = real.vitality();
 		if (real.hasMana()) {
 			double secs = Math.max(0, (now - manaAt) / 1000.0);
-			int fromOverflow = Math.min(overflow, spentMana);
-			overflow -= fromOverflow;
-			mana = Math.clamp(mana + (long) (real.maxMana() * MANA_REGEN * secs) - (spentMana - fromOverflow), 0, Math.max(mana, real.maxMana()));
+			long regen = mana + (long) (real.maxMana() * MANA_REGEN * secs);
+			int fromMana = (int) Math.min(regen, spentMana);
+			mana = (int) Math.clamp(regen - fromMana, 0, Math.max(mana, real.maxMana()));
+			overflow = Math.max(0, overflow - (spentMana - fromMana));
 		}
 		if (real.hasVitality()) {
 			double secs = Math.max(0, (now - vitalityAt) / 1000.0);

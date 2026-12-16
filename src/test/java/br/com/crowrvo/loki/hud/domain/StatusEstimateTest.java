@@ -92,13 +92,17 @@ class StatusEstimateTest {
 	}
 
 	@Test
-	void spendsOverflowFirstThenMana() {
+	void spendsManaFirstThenOverflow() {
 		var e = new StatusEstimate();
 		e.update(stats(500, 500, 100, 100), 0);
 		e.spend(new AbilityCost(150, 0), 0);
 		var now = e.current(0);
-		assertEquals(0, now.overflowMana());
-		assertEquals(450, now.mana());
+		assertEquals(100, now.overflowMana());
+		assertEquals(350, now.mana());
+		e.spend(new AbilityCost(400, 0), 0);
+		now = e.current(0);
+		assertEquals(0, now.mana());
+		assertEquals(50, now.overflowMana());
 	}
 
 	@Test

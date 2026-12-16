@@ -160,21 +160,40 @@ public final class StatusHud {
 			DEFENSE_W = 44, HEALTH_W = 2 * DRAWER_W + 2 * CHAIN_W + DEFENSE_W, MANA_W = 2 * DRAWER_W + 2 * CHAIN_W,
 			BAR_FROM_KNOT = 26, MANA_X = 12, DRAWER_BAR_W = DRAWER_W - BAR_FROM_KNOT - 13,
 			GAUGE_ROW = 10, GAUGE_TEXT_W = 34, GAUGES_W = 11 + BAR_W + 3 + GAUGE_TEXT_W,
-			GAUGES_H = 2 * GAUGE_ROW - 1, TEMP_H = Theme.THERMO_H + 10, SAGA_W = 120, SAGA_ROW = 24, SAGA_H = SAGA_ROW + 15, BADGE_W = 90, BADGE_H = 9;
+			GAUGES_H = 2 * GAUGE_ROW - 1, TEMP_H = Theme.THERMO_H + 10, SAGA_GAP = 182 - 2 * SagaBars.W, BADGE_W = 90, BADGE_H = 9;
 
-	private record Gauge(String glyph, float fraction, int fill, String text, int color) {}
+	private record Gauge(String glyph, float fraction, int fill, String text, int color, SagaBars.Look look, String name) {}
 
 	private static void drawGauges(GuiGraphicsExtractor g, Font font, HudConfig c, Player p, boolean sky, int sw, int sh) {
-		List<Gauge> gauges = new ArrayList<>(2);
+		List<Gauge> gauges = new ArrayList<>(3);
 		if (c.air && (p.isUnderWater() || p.getAirSupply() < p.getMaxAirSupply())) {
 			float air = Math.max(0, p.getAirSupply()) / (float) p.getMaxAirSupply();
-			gauges.add(new Gauge("air_small", air, Theme.AIR_FILL, Math.round(air * 100) + "%", Theme.AIR_FILL));
+			gauges.add(new Gauge("air_small", air, Theme.AIR_FILL, Math.round(air * 100) + "%", Theme.AIR_FILL, SagaBars.AIR, "Air"));
 		}
 		if (c.pressure && sky && stats.hasPressure()) {
-			gauges.add(new Gauge("pressure_small", stats.pressure() / 100f, Theme.PRESSURE_FILL, stats.pressure() + "%", Theme.PRESSURE_TEXT));
+			gauges.add(new Gauge("pressure_small", stats.pressure() / 100f, Theme.PRESSURE_FILL, stats.pressure() + "%", Theme.PRESSURE_TEXT, SagaBars.PRESSURE, "Pressure"));
+		}
+		if (Theme.saga() && c.temperature && sky) {
+			Sidebar side = WorldInfo.sidebar();
+			if (side.cold() != Sidebar.NONE)
+				gauges.add(new Gauge(null, Math.min(side.cold(), 100) / 100f, Theme.COLD_FILL, "-" + side.cold() + "❄", Theme.COLD_TEXT, SagaBars.COLD, "Cold"));
+			else if (side.heat() != Sidebar.NONE)
+				gauges.add(new Gauge(null, Math.min(side.heat(), 100) / 100f, Theme.HEAT_FILL, side.heat() + "♨", Theme.HEAT_TEXT, SagaBars.HEAT, "Heat"));
 		}
 		if (gauges.isEmpty()) {
 			HudLayouts.forget(HudElement.GAUGES);
+			return;
+		}
+		if (Theme.saga()) {
+			int[] box = HudPiece.begin(g, HudElement.GAUGES, 2 * SagaBars.W + SAGA_GAP, SagaBars.ROW);
+			for (int i = 0; i < Math.min(2, gauges.size()); i++) {
+				Gauge gauge = gauges.get(i);
+				int bw = sagaBarW(), x = i == 0 ? box[0] + SagaBars.W - bw : box[0] + SagaBars.W + SAGA_GAP;
+				SagaBars.draw(g, gauge.look, x, box[1], bw, gauge.fraction, 0, null, gauge.look.danger(gauge.fraction), Theme.hudMotion());
+				String text = gauge.name + " " + gauge.text;
+				Theme.outlined(g, font, text, x + bw - font.width(text), box[1] + 1, gauge.color);
+			}
+			HudPiece.end(g);
 			return;
 		}
 		int[] box = HudPiece.begin(g, HudElement.GAUGES, GAUGES_W, GAUGES_H);
@@ -188,9 +207,17 @@ public final class StatusHud {
 		HudPiece.end(g);
 	}
 
+	private static boolean riftClock(HudConfig c) {
+		return c.riftTime && rift() && RIFT.active(System.currentTimeMillis());
+	}
+
 	private static void drawRiftTime(GuiGraphicsExtractor g, Font font, HudConfig c) {
 		if (!rift()) RIFT.reset();
 		if (!c.riftTime || !rift() || !RIFT.active(System.currentTimeMillis())) {
+			HudLayouts.forget(HudElement.RIFT_TIME);
+			return;
+		}
+		if (Theme.saga()) {
 			HudLayouts.forget(HudElement.RIFT_TIME);
 			return;
 		}
@@ -206,7 +233,7 @@ public final class StatusHud {
 	private static void drawTemperature(GuiGraphicsExtractor g, Font font, HudConfig c, boolean sky, int sw, int sh) {
 		Sidebar side = WorldInfo.sidebar();
 		boolean cold = sky && side.cold() != Sidebar.NONE, heat = sky && side.heat() != Sidebar.NONE;
-		if (!c.temperature || !cold && !heat) {
+		if (!c.temperature || !cold && !heat || Theme.saga()) {
 			HudLayouts.forget(HudElement.TEMPERATURE);
 			return;
 		}
@@ -228,17 +255,23 @@ public final class StatusHud {
 		int sw = g.guiWidth(), sh = g.guiHeight();
 		stats = ESTIMATE.current(System.currentTimeMillis());
 		boolean sky = stats != null && onSkyBlock();
+		int push = Theme.saga() ? 2 * TRACK_ROOM : 0;
+		g.pose().pushMatrix();
+		g.pose().translate(0, -push);
 		if (Theme.saga()) {
 			if (c.health) {
-				int[] box = HudPiece.begin(g, HudElement.HEALTH, SAGA_W, SAGA_H);
-				drawHealth(g, font, c, p, sky, box[0], box[1] + SAGA_ROW, SAGA_W + 12);
-				if (c.vitality && sky && stats.hasVitality()) drawVitality(g, font, c, box[0], box[1] + 4, SAGA_W + 12);
+				int[] box = HudPiece.begin(g, HudElement.HEALTH, SagaBars.W, 2 * SagaBars.ROW);
+				int bw = sagaBarW(), bx = box[0] + SagaBars.W - bw;
+				drawHealth(g, font, c, p, sky, bx, box[1] + SagaBars.ROW, bw);
+				if (c.vitality && sky && stats.hasVitality() && !rift()) drawVitality(g, font, c, bx, box[1], bw);
 				HudPiece.end(g);
 			} else HudLayouts.forget(HudElement.HEALTH);
 			if (c.defense) {
+				g.pose().translate(0, push);
 				int[] box = HudPiece.begin(g, HudElement.DEFENSE, BADGE_W, BADGE_H);
 				drawDefenseBadge(g, font, c, p, sky, box[0], box[1]);
 				HudPiece.end(g);
+				g.pose().translate(0, -push);
 			} else HudLayouts.forget(HudElement.DEFENSE);
 		} else if (c.health || c.defense) {
 			HudLayouts.forget(HudElement.DEFENSE);
@@ -249,15 +282,16 @@ public final class StatusHud {
 			Theme.barWing(g, health, y, DRAWER_W, true);
 			if (c.defense) drawDefense(g, font, c, p, sky, link, y, 2 * CHAIN_W + DEFENSE_W);
 			if (c.health) drawHealth(g, font, c, p, sky, health + BAR_FROM_KNOT, y + DRAWER_BAR_Y, DRAWER_BAR_W);
-			if (c.health && c.vitality && sky && stats.hasVitality()) drawVitality(g, font, c, vitality + BAR_FROM_KNOT, y + DRAWER_BAR_Y, DRAWER_BAR_W);
+			if (c.health && c.vitality && sky && stats.hasVitality() && !rift()) drawVitality(g, font, c, vitality + BAR_FROM_KNOT, y + DRAWER_BAR_Y, DRAWER_BAR_W);
 			HudPiece.end(g);
 		} else HudLayouts.forget(HudElement.HEALTH);
 		if (c.mana && Theme.saga()) {
-			int[] box = HudPiece.begin(g, HudElement.MANA, SAGA_W, SAGA_H);
+			int[] box = HudPiece.begin(g, HudElement.MANA, SagaBars.W, 2 * SagaBars.ROW);
 			boolean drill = c.drillFuel && sky && stats.hasFuel(), water = c.water && sky && stats.hasWater();
-			drawMana(g, font, c, p, sky, box[0] - 12, box[1] + SAGA_ROW, SAGA_W + 12);
-			if (drill) drawTank(g, font, c, p, box[0] - 12, box[1] + 4, stats.fuel(), stats.maxFuel(), Theme.FUEL_FILL, "fuel_small", SAGA_W + 12);
-			else if (water) drawTank(g, font, c, p, box[0] - 12, box[1] + 4, stats.water(), stats.maxWater(), Theme.WATER_FILL, "water_small", SAGA_W + 12);
+			int bw = sagaBarW();
+			drawMana(g, font, c, p, sky, box[0], box[1] + SagaBars.ROW, bw);
+			if (drill) drawTank(g, font, c, p, box[0], box[1], stats.fuel(), stats.maxFuel(), Theme.FUEL_FILL, "fuel_small", bw);
+			else if (water) drawTank(g, font, c, p, box[0], box[1], stats.water(), stats.maxWater(), Theme.WATER_FILL, "water_small", bw);
 			else fuelAt = 0;
 			HudPiece.end(g);
 		} else if (c.mana) {
@@ -274,6 +308,7 @@ public final class StatusHud {
 			} else fuelAt = 0;
 			HudPiece.end(g);
 		} else HudLayouts.forget(HudElement.MANA);
+		g.pose().popMatrix();
 	}
 
 	private static void render(GuiGraphicsExtractor g) {
@@ -286,17 +321,22 @@ public final class StatusHud {
 		int sw = g.guiWidth(), sh = g.guiHeight(), cx = sw / 2, h = sh - MenuBar.lift();
 		stats = ESTIMATE.current(System.currentTimeMillis());
 		boolean sky = stats != null && onSkyBlock();
+		int push = Theme.saga() ? 2 * TRACK_ROOM : 0;
+		g.pose().pushMatrix();
+		g.pose().translate(0, -push);
 		drawGauges(g, font, c, p, sky, sw, sh);
+		g.pose().popMatrix();
 		drawRiftTime(g, font, c);
 		drawTemperature(g, font, c, sky, sw, sh);
 		int[] xp = HudPiece.begin(g, HudElement.EXPERIENCE, 182, Theme.SOCKET);
-		if (c.experience && !p.isPassenger()) drawExperience(g, font, p, xp[0], xp[1]);
+		if (Theme.saga() && riftClock(c)) drawRiftBar(g, font, xp[0], xp[1]);
+		else if (c.experience && !p.isPassenger()) drawExperience(g, font, p, xp[0], xp[1]);
 		HudPiece.end(g);
 		int bottom = xp[1] - 2, mid = xp[0] + Math.round(91 * HudLayouts.scale(HudElement.EXPERIENCE));
 		if (Theme.saga()) {
 			mid = cx;
-			if (c.health) bottom = Math.min(bottom, HudLayouts.box(HudElement.HEALTH, sw, sh)[1] - 2);
-			if (c.mana) bottom = Math.min(bottom, HudLayouts.box(HudElement.MANA, sw, sh)[1] - 2);
+			if (c.health) bottom = Math.min(bottom, HudLayouts.box(HudElement.HEALTH, sw, sh)[1] - 2 - push);
+			if (c.mana) bottom = Math.min(bottom, HudLayouts.box(HudElement.MANA, sw, sh)[1] - 2 - push);
 		}
 		if (c.heldItem) bottom = drawHeldItem(g, font, mid, bottom);
 		drawAlerts(g, font, mid, bottom);
@@ -366,6 +406,13 @@ public final class StatusHud {
 			extra = p.getAbsorptionAmount();
 		}
 		shownHealth = ease(shownHealth, max > 0 ? cur / max : 0);
+		if (Theme.saga()) {
+			float total = max + extra;
+			SagaBars.draw(g, SagaBars.HEALTH, x, y, w, total > 0 ? shownHealth * max / total : 0, total > 0 ? extra / total : 0,
+					SagaBars.ABSORPTION, SagaBars.HEALTH.danger(max > 0 ? cur / max : 0), Theme.hudMotion());
+			if (c.numbers) sagaLabel(g, font, x, y, w, num(cur), num(max), extra > 0 ? "+" + num(extra) : null, Theme.GOLD);
+			return;
+		}
 		Theme.hudBar(g, x, y, w, shownHealth, Theme.HEALTH_FILL, max > 0 ? Math.min(1, extra / max) : 0, Theme.GOLD_FILL, Theme.hudMotion());
 		medallion(g, c, "health", x - 6, y - 4, Theme.HEALTH_FILL);
 		if (c.numbers) label(g, font, x + 15, x + w - 12, y, num(cur + extra) + "/" + num(max), extra > 0 ? Theme.GOLD : Theme.WHITE);
@@ -374,12 +421,21 @@ public final class StatusHud {
 	private static void drawVitality(GuiGraphicsExtractor g, Font font, HudConfig c, int x, int y, int w) {
 		float max = stats.maxVitality();
 		shownVitality = ease(shownVitality, max > 0 ? stats.vitality() / max : 0);
+		if (Theme.saga()) {
+			SagaBars.draw(g, SagaBars.VITALITY, x, y, w, shownVitality, 0, null, 0, Theme.hudMotion());
+			if (c.numbers) sagaLabel(g, font, x, y, w, num(stats.vitality()), num(max), null, 0);
+			return;
+		}
 		Theme.hudBar(g, x, y, w, shownVitality, Theme.VITALITY_FILL, 0, 0, Theme.hudMotion());
 		medallion(g, c, "vitality", x - 6, y - 4, Theme.VITALITY_FILL);
 		if (c.numbers) label(g, font, x + 15, x + w - 12, y, num(stats.vitality()) + "/" + num(max), Theme.WHITE);
 	}
 
 	private static void drawMana(GuiGraphicsExtractor g, Font font, HudConfig c, Player p, boolean sky, int x, int y, int w) {
+		if (Theme.saga()) {
+			drawSagaMana(g, font, c, p, sky, x, y, w);
+			return;
+		}
 		int iconX = x + w - Theme.ICON + 6;
 		if (sky && stats.hasMana()) {
 			float max = stats.maxMana(), total = stats.mana() + stats.overflowMana(), scale = Math.max(max, total);
@@ -403,12 +459,60 @@ public final class StatusHud {
 		}
 	}
 
+	private static void drawSagaMana(GuiGraphicsExtractor g, Font font, HudConfig c, Player p, boolean sky, int x, int y, int w) {
+		boolean motion = Theme.hudMotion();
+		if (sky && stats.hasMana()) {
+			float max = stats.maxMana(), total = stats.mana() + stats.overflowMana(), scale = Math.max(max, total);
+			shownMana = ease(shownMana, scale > 0 ? total / scale : 0);
+			float manaPart = total > 0 ? shownMana * stats.mana() / total : 0;
+			SagaBars.draw(g, SagaBars.MANA, x, y, w, manaPart, shownMana - manaPart, SagaBars.OVERFLOW, 0, motion);
+			if (c.numbers) sagaLabel(g, font, x, y, w, num(stats.mana()), num(max),
+					stats.overflowMana() > 0 ? "+" + num(stats.overflowMana()) : null, 0xFFB57BFF);
+		} else if (sky) {
+			SagaBars.draw(g, SagaBars.MANA, x, y, w, 0, 0, null, 0, false);
+			if (c.numbers) sagaLabel(g, font, x, y, w, "?", null, null, 0);
+		} else {
+			int food = p.getFoodData().getFoodLevel();
+			shownMana = ease(shownMana, food / 20f);
+			SagaBars.draw(g, SagaBars.FOOD, x, y, w, shownMana, 0, null, 0, motion);
+			if (c.numbers) sagaLabel(g, font, x, y, w, String.valueOf(food), "20", null, 0);
+		}
+	}
+
+	private static final int MUTED = 0xFFA99A80;
+
+	private static void sagaLabel(GuiGraphicsExtractor g, Font font, int x, int y, int w, String value, String max, String extra, int extraColor) {
+		for (int pass = 0; pass < 3; pass++) {
+			if (pass == 1) {
+				value = value.replace(",", "");
+				if (max != null) max = max.replace(",", "");
+				if (extra != null) extra = extra.replace(",", "");
+			}
+			if (pass == 2) max = null;
+			String rest = max == null ? "" : " / " + max, tail = extra == null ? "" : " " + extra;
+			int width = font.width(value + rest + tail);
+			if (width > w - 9 && pass < 2) continue;
+			int tx = x + w - width;
+			Theme.outlined(g, font, value, tx, y + 1, Theme.WHITE);
+			tx += font.width(value);
+			if (!rest.isEmpty()) Theme.outlined(g, font, rest, tx, y + 1, MUTED);
+			tx += font.width(rest);
+			if (!tail.isEmpty()) Theme.outlined(g, font, tail, tx, y + 1, extraColor);
+			return;
+		}
+	}
+
 	private static float fuelLevel, fuelSpeed, fuelTilt, fuelTiltSpeed, lastYaw;
 	private static double lastVx, lastVz;
 	private static long fuelAt;
 
 	private static void drawTank(GuiGraphicsExtractor g, Font font, HudConfig c, Player p, int x, int y, int amount, int max, int fill, String glyph, int w) {
 		slosh(p, max > 0 ? Math.min(1, amount / (float) max) : 0);
+		if (Theme.saga()) {
+			SagaBars.draw(g, fill == Theme.FUEL_FILL ? SagaBars.FUEL : SagaBars.WATER, x, y, w, fuelLevel, 0, null, 0, Theme.hudMotion());
+			if (c.numbers) sagaLabel(g, font, x, y, w, num(amount), num(max), null, 0);
+			return;
+		}
 		Theme.fuelBar(g, x, y, w, fuelLevel, fuelTilt, fill, Theme.hudMotion());
 		int iconX = x + w - Theme.ICON + 6;
 		if (Theme.saga()) medallion(g, c, glyph.replace("_small", ""), iconX, y - 4, fill);
@@ -471,17 +575,31 @@ public final class StatusHud {
 		Theme.outlined(g, font, speed, x + 11, y + 1, Theme.WHITE);
 	}
 
+	private static final int TRACK_ROOM = 4;
+
+	private static int sagaBarW() {
+		return (MenuBar.hotbarSlots() * 20 + 2 - SAGA_GAP) / 2;
+	}
+
+	private static void sagaTrack(GuiGraphicsExtractor g, Font font, int x, int y, SagaBars.Look look, float value, String text, int color) {
+		int span = MenuBar.hotbarSlots() * 20 + 2, x0 = x + (182 - span) / 2, top = y + Theme.SOCKET - SagaBars.ROW, tw = font.width(text) + 3;
+		Theme.outlined(g, font, text, x0, top + SagaBars.LINE - 3, color);
+		SagaBars.draw(g, look, x0 + tw, top, span - tw, value, 0, null, look.danger(value), Theme.hudMotion());
+	}
+
 	private static float shownXp = -1;
 	private static int shownLevel = -1;
+
+	private static void drawRiftBar(GuiGraphicsExtractor g, Font font, int x, int y) {
+		sagaTrack(g, font, x, y - TRACK_ROOM, RIFT.paused() ? SagaBars.PAUSED : SagaBars.RIFT, RIFT.fraction(), RIFT.text(), RIFT.paused() ? Theme.GRAY : RIFT_TEXT);
+	}
 
 	private static void drawExperience(GuiGraphicsExtractor g, Font font, Player p, int x, int y) {
 		if (Theme.saga()) {
 			if (p.experienceLevel != shownLevel) shownXp = p.experienceProgress;
 			shownLevel = p.experienceLevel;
 			shownXp = Theme.hudMotion() ? ease(shownXp, p.experienceProgress) : p.experienceProgress;
-			Theme.hudBarThin(g, x, y + Theme.SOCKET - Theme.HUD_THIN_H - 1, 182, shownXp, Theme.XP_FILL, Theme.hudMotion());
-			String level = String.valueOf(p.experienceLevel);
-			Theme.outlined(g, font, level, x + 91 - font.width(level) / 2, y + 3, 0xFF80FF20);
+			sagaTrack(g, font, x, y - TRACK_ROOM, SagaBars.XP, shownXp, String.valueOf(p.experienceLevel), 0xFF80FF20);
 			return;
 		}
 		Theme.hudBarThin(g, x, y + (Theme.SOCKET - Theme.HUD_THIN_H) / 2, 182, p.experienceProgress, Theme.XP_FILL);

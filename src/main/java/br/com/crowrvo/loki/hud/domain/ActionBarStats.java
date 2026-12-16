@@ -17,7 +17,7 @@ public record ActionBarStats(int health, int maxHealth, int defense, int mana, i
 		PRESSURE("Pressure:?\\s*\\D?\\s*(\\d+)%"),
 		FUEL("([\\d,.]+[kKmM]?)/([\\d,.]+[kKmM]?) Drill Fuel"),
 		WATER("([\\d,.]+[kKmM]?)/([\\d,.]+[kKmM]?) Water"),
-		RIFT_TIME("(?:\\d+m)?\\d+s Left"),
+		RIFT_TIME("(?:\\d+m)?\\d+s[\\uE000-\\uF8FF\\u23F3]? Left"),
 		PLACE("^[\\u23E3\\u0444\\uE000-\\uF8FF] \\S.*");
 
 		final Pattern pattern;

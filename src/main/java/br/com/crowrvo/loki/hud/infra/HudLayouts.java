@@ -34,7 +34,7 @@ public final class HudLayouts {
 	private static final Type POSITIONS = new TypeToken<LinkedHashMap<String, Pos>>() {}.getType();
 	private static final List<String> BUILT_IN = List.of("default", "compact", "classic");
 	private static final int COMPACT_BELOW = 930;
-	private static final int LAYOUT_VERSION = 15;
+	private static final int LAYOUT_VERSION = 17;
 	private static final Map<String, Map<String, Pos>> builtIn = new LinkedHashMap<>();
 	private static final Map<HudElement, int[]> drawn = new EnumMap<>(HudElement.class);
 

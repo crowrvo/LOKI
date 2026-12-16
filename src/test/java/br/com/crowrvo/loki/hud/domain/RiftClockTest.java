@@ -24,4 +24,9 @@ class RiftClockTest {
 		assertEquals(42, RiftClock.seconds("§a42s Left"));
 		assertEquals(-1, RiftClock.seconds("§b100/100 Mana"));
 	}
+
+	@Test
+	void hourglassGlyphBeforeLeft() {
+		assertEquals(3534, RiftClock.seconds("§a58m54s\uE020 Left     §b173/173\uE003 Mana     "));
+	}
 }
