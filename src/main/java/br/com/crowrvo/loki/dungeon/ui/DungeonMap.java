@@ -24,6 +24,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.MapItem;
 import net.minecraft.world.level.saveddata.maps.MapDecoration;
+import net.minecraft.world.level.saveddata.maps.MapDecorationTypes;
 import net.minecraft.world.level.saveddata.maps.MapId;
 import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
 import org.slf4j.Logger;
@@ -152,9 +153,27 @@ public final class DungeonMap {
 			g.text(font, mark, Math.round(m.x(sx / n)) - font.width(mark) / 2, Math.round(m.y(sy / n)) - 4, markColor, true);
 		}
 		double px = l.mapX(mc.player.getX()), py = l.mapY(mc.player.getZ());
+		MapDecoration self = null;
+		double best = Double.MAX_VALUE;
 		for (MapDecoration dec : data.getDecorations()) {
+			if (dec.type().is(MapDecorationTypes.FRAME)) {
+				self = dec;
+				break;
+			}
+			double d = Math.hypot((dec.x() + 128) / 2.0 - px, (dec.y() + 128) / 2.0 - py);
+			if (d < best) {
+				best = d;
+				self = dec;
+			}
+		}
+		if (self != null) {
+			px = (self.x() + 128) / 2.0;
+			py = (self.y() + 128) / 2.0;
+		}
+		for (MapDecoration dec : data.getDecorations()) {
+			if (dec == self) continue;
 			double dx = (dec.x() + 128) / 2.0, dy = (dec.y() + 128) / 2.0;
-			if (Math.abs(dx - px) < 3 && Math.abs(dy - py) < 3) continue;
+			if (self == null && Math.abs(dx - px) < 3 && Math.abs(dy - py) < 3) continue;
 			arrow(g, m.x((float) dx), m.y((float) dy), dec.rot() * 22.5f, Theme.AQUA);
 		}
 		float fx = m.x((float) px), fy = m.y((float) py);
