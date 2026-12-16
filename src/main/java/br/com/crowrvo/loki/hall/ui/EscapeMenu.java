@@ -27,7 +27,7 @@ public final class EscapeMenu {
 		if (shift || !c.escapeMenu || !c.skyblockMenu || mc.player == null
 				|| mc.gui.screen() != null || !WorldInfo.skyBlockSidebar() || now - sentAt < RETRY_MS) return false;
 		sentAt = now;
-		if (mc.player.isUsingItem()) mc.player.cancelUsingItem();
+		if (mc.player.isUsingItem()) mc.player.stopUsingItem();
 		mc.player.connection.sendCommand("sbmenu");
 		return true;
 	}

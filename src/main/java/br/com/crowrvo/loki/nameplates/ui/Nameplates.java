@@ -41,7 +41,7 @@ public final class Nameplates {
 	public static void register() {
 		ClientTickEvents.END_CLIENT_TICK.register(Nameplates::collect);
 		HudElementRegistry.attachElementBefore(VanillaHudElements.CROSSHAIR, Identifier.fromNamespaceAndPath("loki", "nameplates"),
-				g -> render(g, g.deltaTracker().getGameTimeDeltaPartialTick(true)));
+				(g, delta) -> render(g, delta.getGameTimeDeltaPartialTick(true)));
 	}
 
 	public static boolean replaces(Entity entity) {

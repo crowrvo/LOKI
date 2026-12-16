@@ -33,7 +33,7 @@ public final class SearchField {
 		box.setX(x + 6);
 		box.setY(y + 5);
 		box.setWidth(w - 12);
-		box.extractRenderState(g);
+		box.extractRenderState(g, Mouse.x(), Mouse.y(), 0f);
 	}
 
 	public boolean click(double mx, double my) {

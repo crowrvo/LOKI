@@ -14,16 +14,15 @@ import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(EquipmentLayerRenderer.class)
 public class EquipmentLayerMixin {
-	@Inject(method = "renderLayers(Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lnet/minecraft/world/item/ItemStack;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/resources/Identifier;II)I",
+	@Inject(method = "renderLayers(Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lnet/minecraft/world/item/ItemStack;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/resources/Identifier;II)V",
 			at = @At("HEAD"), cancellable = true)
 	private <S> void loki$packArmor(EquipmentClientInfo.LayerType layerType, ResourceKey<EquipmentAsset> asset, Model<? super S> model, S state,
 			ItemStack stack, PoseStack pose, SubmitNodeCollector nodes, int light, @Nullable Identifier playerTexture, int outline, int order,
-			CallbackInfoReturnable<Integer> cir) {
-		Integer next = PackArmor.render(layerType, model, state, stack, pose, nodes, light, outline, order);
-		if (next != null) cir.setReturnValue(next);
+			CallbackInfo ci) {
+		if (PackArmor.render(layerType, model, state, stack, pose, nodes, light, outline, order)) ci.cancel();
 	}
 }

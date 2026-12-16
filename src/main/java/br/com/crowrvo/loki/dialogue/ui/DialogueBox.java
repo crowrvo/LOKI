@@ -1,15 +1,16 @@
 package br.com.crowrvo.loki.dialogue.ui;
 
-import br.com.crowrvo.loki.LokiClient;
-import br.com.crowrvo.loki.chat.tabs.infra.TabManager;
-import br.com.crowrvo.loki.commands.ui.HypixelCommands;
-import br.com.crowrvo.loki.dialogue.domain.Conversation;
-import br.com.crowrvo.loki.dialogue.infra.Speakers;
-import br.com.crowrvo.loki.hud.domain.HudElement;
-import br.com.crowrvo.loki.hud.infra.HudLayouts;
+import br.com.crowrvo.loki.shared.ui.Mouse;
 import br.com.crowrvo.loki.hud.ui.HudPiece;
-import br.com.crowrvo.loki.shared.skyblock.domain.TabWidgets;
+import br.com.crowrvo.loki.dialogue.domain.Conversation;
 import br.com.crowrvo.loki.shared.text.RawText;
+import br.com.crowrvo.loki.chat.tabs.infra.TabManager;
+import br.com.crowrvo.loki.shared.skyblock.domain.TabWidgets;
+import br.com.crowrvo.loki.hud.domain.HudElement;
+import br.com.crowrvo.loki.LokiClient;
+import br.com.crowrvo.loki.dialogue.infra.Speakers;
+import br.com.crowrvo.loki.commands.ui.HypixelCommands;
+import br.com.crowrvo.loki.hud.infra.HudLayouts;
 import br.com.crowrvo.loki.shared.ui.Theme;
 import br.com.crowrvo.loki.shared.ui.UiSounds;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -72,9 +73,9 @@ public final class DialogueBox {
 		ClientTickEvents.START_CLIENT_TICK.register(DialogueBox::keys);
 		ClientTickEvents.END_CLIENT_TICK.register(DialogueBox::tick);
 		TabManager.quietInAll(text -> carded != null && carded.text().equals(text) && System.currentTimeMillis() - carded.at() < 1_000);
-		HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT, Identifier.fromNamespaceAndPath("loki", "dialogue"), g -> render(g));
+		HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT, Identifier.fromNamespaceAndPath("loki", "dialogue"), (g, delta) -> render(g));
 		ScreenEvents.AFTER_INIT.register((mc, screen, w, h) -> {
-			if (screen instanceof ChatScreen) ScreenMouseEvents.allowMouseClick(screen).register((s, e) -> !e.isLeftMouse() || !click(e.x(), e.y()));
+			if (screen instanceof ChatScreen) ScreenMouseEvents.allowMouseClick(screen).register((s, e) -> !Mouse.left(e) || !click(e.x(), e.y()));
 		});
 	}
 
@@ -118,7 +119,7 @@ public final class DialogueBox {
 		List<Conversation.Option> out = new ArrayList<>();
 		CUSTOM.clear();
 		boolean[] open = {false};
-		message.visitUnbounded((Style style, String text) -> {
+		message.visit((Style style, String text) -> {
 			String command = switch (style.getClickEvent()) {
 				case ClickEvent.RunCommand run -> run.command();
 				case ClickEvent.SuggestCommand suggest -> suggest.command();
@@ -245,7 +246,7 @@ public final class DialogueBox {
 
 	private static void options(GuiGraphicsExtractor g, Font font, List<Conversation.Option> options, int x, int y, boolean chat, int[] origin) {
 		float s = HudLayouts.scale(HudElement.DIALOGUE);
-		double mx = g.mouseX(), my = g.mouseY();
+		double mx = Mouse.x(), my = Mouse.y();
 		int bx = x + 8, bw = W - 16, by = y;
 		for (int i = 0; i < options.size(); i++) {
 			Conversation.Option o = options.get(i);

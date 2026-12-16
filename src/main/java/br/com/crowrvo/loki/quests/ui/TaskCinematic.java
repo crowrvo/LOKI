@@ -43,7 +43,7 @@ public final class TaskCinematic {
 		});
 		ChatLog.block(line -> line.equals("TASK COMPLETE") || line.equals("CHAPTER COMPLETE"), TaskCinematic::on);
 		ClientTickEvents.END_CLIENT_TICK.register(mc -> queue(NEWS.flush(System.currentTimeMillis())));
-		HudElementRegistry.attachElementAfter(VanillaHudElements.BOSS_BAR, Identifier.fromNamespaceAndPath("loki", "task_complete"), TaskCinematic::render);
+		HudElementRegistry.attachElementAfter(VanillaHudElements.BOSS_BAR, Identifier.fromNamespaceAndPath("loki", "task_complete"), (g, delta) -> TaskCinematic.render(g));
 	}
 
 	private static boolean on() {

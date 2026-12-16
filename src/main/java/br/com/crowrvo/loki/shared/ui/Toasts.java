@@ -29,7 +29,7 @@ public final class Toasts {
 	private static final Deque<Pending> QUEUE = new ArrayDeque<>();
 
 	public static void register() {
-		HudElementRegistry.attachElementAfter(VanillaHudElements.BOSS_BAR, Identifier.fromNamespaceAndPath("loki", "toasts"), g -> render(g));
+		HudElementRegistry.attachElementAfter(VanillaHudElements.BOSS_BAR, Identifier.fromNamespaceAndPath("loki", "toasts"), (g, delta) -> render(g));
 	}
 
 	public static void show(String legacy, boolean sound) {

@@ -21,7 +21,7 @@ public final class DamageNumbers {
 	private static final int[] CRIT = {0xFFFFF3B0, 0xFFFFD24A, 0xFFFFAA00, 0xFFFF7A2A};
 
 	public static void register() {
-		HudElementRegistry.attachElementBefore(VanillaHudElements.CROSSHAIR, Identifier.fromNamespaceAndPath("loki", "damage"), g -> render(g));
+		HudElementRegistry.attachElementBefore(VanillaHudElements.CROSSHAIR, Identifier.fromNamespaceAndPath("loki", "damage"), (g, delta) -> render(g));
 	}
 
 	private static void render(GuiGraphicsExtractor g) {

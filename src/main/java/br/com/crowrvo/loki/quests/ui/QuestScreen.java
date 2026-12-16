@@ -1,16 +1,17 @@
 package br.com.crowrvo.loki.quests.ui;
 
-import br.com.crowrvo.loki.codex.domain.Codex;
-import br.com.crowrvo.loki.codex.infra.NeuRepo;
-import br.com.crowrvo.loki.codex.infra.SkyItems;
-import br.com.crowrvo.loki.quests.domain.Goals;
-import br.com.crowrvo.loki.quests.infra.BestiaryTracker;
-import br.com.crowrvo.loki.quests.infra.GoalBook;
-import br.com.crowrvo.loki.quests.infra.MobBook;
+import br.com.crowrvo.loki.shared.ui.Mouse;
 import br.com.crowrvo.loki.shared.text.RawText;
+import br.com.crowrvo.loki.quests.domain.Goals;
+import br.com.crowrvo.loki.codex.infra.NeuRepo;
+import br.com.crowrvo.loki.quests.infra.GoalBook;
+import br.com.crowrvo.loki.codex.domain.Codex;
+import br.com.crowrvo.loki.quests.infra.BestiaryTracker;
+import br.com.crowrvo.loki.codex.infra.SkyItems;
+import br.com.crowrvo.loki.quests.infra.MobBook;
 import br.com.crowrvo.loki.shared.ui.Theme;
-import br.com.crowrvo.loki.viewer.domain.Bestiary;
 import br.com.crowrvo.loki.viewer.domain.Collections;
+import br.com.crowrvo.loki.viewer.domain.Bestiary;
 import br.com.crowrvo.loki.viewer.infra.CollectionsRepo;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -207,15 +208,15 @@ public final class QuestScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor g) {
-		int mx = g.mouseX(), my = g.mouseY();
+	public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
+		int mx = mouseX, my = mouseY;
 		hits.clear();
 		Theme.panel(g, x0, y0, x1 - x0, y1 - y0);
 		g.text(font, Theme.title("§6§lMy Quests"), x0 + Theme.PANEL_BORDER + 4, y0 + (Theme.PANEL_EDGE + TOP) / 2 - 6, Theme.WHITE, true);
 		Theme.inset(g, x0 + SIDE, y0 + TOP, split - x0 - SIDE, y1 - BOTTOM - y0 - TOP);
 		drawLog(g, mx, my);
 		drawComposer(g, mx, my);
-		super.extractRenderState(g);
+		super.extractRenderState(g, mouseX, mouseY, a);
 		if (hovered != null && !hovered.isEmpty()) g.setTooltipForNextFrame(Minecraft.getInstance().font, hovered, mx, my);
 		hovered = null;
 	}
@@ -434,7 +435,7 @@ public final class QuestScreen extends Screen {
 
 	@Override
 	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-		if (event.isLeftMouse())
+		if (Mouse.left(event))
 			for (Hit h : List.copyOf(hits))
 				if (h.over(event.x(), event.y())) {
 					h.action().run();

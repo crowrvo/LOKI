@@ -45,8 +45,7 @@ public class PresetScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor g) {
-		int mouseX = g.mouseX(), mouseY = g.mouseY();
+	public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
 		int pw = CARDS.size() * CARD_W + (CARDS.size() - 1) * GAP + 2 * Theme.PANEL_BORDER;
 		Theme.panel(g, x0 - Theme.PANEL_BORDER, y0 - 58, pw, CARD_H + 58 + 40);
 		Component title = Theme.title("§6How should LOKI move?");
@@ -65,13 +64,13 @@ public class PresetScreen extends Screen {
 				ly += font.lineHeight + 1;
 			}
 		}
-		super.extractRenderState(g);
+		super.extractRenderState(g, mouseX, mouseY, a);
 	}
 
 	@Override
 	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
 		int i = at(event.x(), event.y());
-		if (i < 0 || !event.isLeftMouse()) return super.mouseClicked(event, doubleClick);
+		if (i < 0 || !Mouse.left(event)) return super.mouseClicked(event, doubleClick);
 		choose(CARDS.get(i).preset);
 		return true;
 	}

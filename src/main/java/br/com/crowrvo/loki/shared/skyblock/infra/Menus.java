@@ -1,5 +1,6 @@
 package br.com.crowrvo.loki.shared.skyblock.infra;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import br.com.crowrvo.loki.shared.skyblock.domain.MenuSlot;
 import br.com.crowrvo.loki.shared.skyblock.domain.TabWidgets;
 import br.com.crowrvo.loki.shared.text.RawText;
@@ -96,7 +97,7 @@ public final class Menus {
 	}
 
 	public static int button(MouseButtonEvent event) {
-		return event.isLeftMouse() ? 0 : event.isRightMouse() ? 1 : event.button();
+		return event.button() == InputConstants.MOUSE_BUTTON_LEFT ? 0 : event.button() == InputConstants.MOUSE_BUTTON_RIGHT ? 1 : event.button();
 	}
 
 	public static void click(AbstractContainerScreen<?> screen, int slot, int button, ContainerInput input) {

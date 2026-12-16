@@ -44,7 +44,7 @@ public final class DungeonMap {
 	private static String status = "";
 
 	public static void register() {
-		HudElementRegistry.attachElementAfter(VanillaHudElements.SCOREBOARD, Identifier.fromNamespaceAndPath("loki", "dungeon_map"), DungeonMap::render);
+		HudElementRegistry.attachElementAfter(VanillaHudElements.SCOREBOARD, Identifier.fromNamespaceAndPath("loki", "dungeon_map"), (g, delta) -> DungeonMap.render(g));
 	}
 
 	private static void render(GuiGraphicsExtractor g) {

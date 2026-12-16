@@ -15,7 +15,7 @@ public final class RawText {
 
 	public static String toLegacy(Component component) {
 		StringBuilder sb = new StringBuilder();
-		component.visitUnbounded((style, text) -> {
+		component.visit((style, text) -> {
 			if (text.isEmpty()) return Optional.empty();
 			sb.append(S).append('r');
 			appendColor(sb, style.getColor());

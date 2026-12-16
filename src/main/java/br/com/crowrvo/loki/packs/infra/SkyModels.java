@@ -19,8 +19,10 @@ import net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemMode
 import net.minecraft.client.renderer.item.properties.select.SelectItemModelProperty;
 import net.minecraft.client.resources.model.ModelManager;
 import net.minecraft.client.resources.model.ResolvableModel;
-import net.minecraft.core.Registry;
-import net.minecraft.core.WritableRegistry;
+import net.minecraft.client.renderer.item.ItemModels;
+import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperties;
+import net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperties;
+import net.minecraft.client.renderer.item.properties.select.SelectItemModelProperties;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackType;
@@ -45,6 +47,7 @@ public final class SkyModels {
 	private SkyModels() {}
 
 	public static void register() {
+		bootstrap();
 		ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloadListener(Identifier.fromNamespaceAndPath("loki", "sky_models"),
 				(ResourceManagerReloadListener) resources -> loaded = resources.getNamespaces().contains("skyblock"));
 		WorldInfo.listen(r -> {
@@ -80,26 +83,16 @@ public final class SkyModels {
 		return Identifier.fromNamespaceAndPath("catharsis", path);
 	}
 
-	public static void bootstrapModels(WritableRegistry<MapCodec<? extends ItemModel.Unbaked>> registry) {
-		if (!CATHARSIS) Registry.register(registry, id("fallthrough"), Fallthrough.Unbaked.CODEC);
-	}
-
-	public static void bootstrapConditions(WritableRegistry<MapCodec<? extends ConditionalItemModelProperty>> registry) {
+	static void bootstrap() {
 		if (CATHARSIS) return;
-		Registry.register(registry, id("data_type"), DataTypeTest.CODEC);
-		Registry.register(registry, id("is_data_type_present"), DataTypePresent.CODEC);
-		Registry.register(registry, id("has_gemstones"), HasGems.CODEC);
-	}
-
-	public static void bootstrapSelects(WritableRegistry<SelectItemModelProperty.Type<?, ?>> registry) {
-		if (CATHARSIS) return;
-		Registry.register(registry, id("data_type"), DataTypeSelect.TYPE);
-		Registry.register(registry, id("skyblock_island"), IslandSelect.TYPE);
-		Registry.register(registry, id("dungeon_class"), ClassSelect.TYPE);
-	}
-
-	public static void bootstrapRanges(WritableRegistry<MapCodec<? extends RangeSelectItemModelProperty>> registry) {
-		if (!CATHARSIS) Registry.register(registry, id("data_type"), DataTypeRange.CODEC);
+		ItemModels.ID_MAPPER.put(id("fallthrough"), Fallthrough.Unbaked.CODEC);
+		ConditionalItemModelProperties.ID_MAPPER.put(id("data_type"), DataTypeTest.CODEC)
+				.put(id("is_data_type_present"), DataTypePresent.CODEC)
+				.put(id("has_gemstones"), HasGems.CODEC);
+		SelectItemModelProperties.ID_MAPPER.put(id("data_type"), DataTypeSelect.TYPE)
+				.put(id("skyblock_island"), IslandSelect.TYPE)
+				.put(id("dungeon_class"), ClassSelect.TYPE);
+		RangeSelectItemModelProperties.ID_MAPPER.put(id("data_type"), DataTypeRange.CODEC);
 	}
 
 	public static String island() {

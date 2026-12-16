@@ -12,12 +12,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(AbstractContainerScreen.class)
 public abstract class MenuRedesignScreenMixin {
 	@Inject(method = "extractRenderState", at = @At("HEAD"), cancellable = true)
-	private void loki$redesigned(GuiGraphicsExtractor g, CallbackInfo ci) {
-		if (MenuRedesigns.render((AbstractContainerScreen<?>) (Object) this, g, g.mouseX(), g.mouseY())) ci.cancel();
+	private void loki$redesigned(GuiGraphicsExtractor g, int mouseX, int mouseY, float a, CallbackInfo ci) {
+		if (MenuRedesigns.render((AbstractContainerScreen<?>) (Object) this, g, mouseX, mouseY)) ci.cancel();
 	}
 
 	@Inject(method = "hasClickedOutside", at = @At("HEAD"), cancellable = true)
-	private void loki$movedSlots(double mx, double my, CallbackInfoReturnable<Boolean> cir) {
+	private void loki$movedSlots(double mx, double my, int xo, int yo, CallbackInfoReturnable<Boolean> cir) {
 		if (MenuRedesigns.owns((AbstractContainerScreen<?>) (Object) this)) cir.setReturnValue(false);
 	}
 }

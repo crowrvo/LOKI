@@ -27,7 +27,7 @@ public final class NpcBeacon {
 	private static Target target;
 
 	public static void register() {
-		HudElementRegistry.attachElementBefore(VanillaHudElements.CROSSHAIR, Identifier.fromNamespaceAndPath("loki", "npc_beacon"), NpcBeacon::render);
+		HudElementRegistry.attachElementBefore(VanillaHudElements.CROSSHAIR, Identifier.fromNamespaceAndPath("loki", "npc_beacon"), (g, delta) -> NpcBeacon.render(g));
 	}
 
 	public static void attach(LiteralArgumentBuilder<FabricClientCommandSource> root) {

@@ -67,7 +67,7 @@ public final class LootCelebration {
 	private static long lastFrame;
 
 	public static void register() {
-		HudElementRegistry.attachElementAfter(VanillaHudElements.BOSS_BAR, Identifier.fromNamespaceAndPath("loki", "loot_celebration"), g -> render(g));
+		HudElementRegistry.attachElementAfter(VanillaHudElements.BOSS_BAR, Identifier.fromNamespaceAndPath("loki", "loot_celebration"), (g, delta) -> render(g));
 	}
 
 	public static void show(Tier tier, String title, String subtitle, ItemStack icon, int accent, boolean rainbow, boolean sound) {

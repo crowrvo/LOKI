@@ -26,7 +26,7 @@ public final class DmToast {
 
 	public static void register() {
 		HudElementRegistry.attachElementAfter(VanillaHudElements.CHAT, Identifier.fromNamespaceAndPath("loki", "dm_toast"),
-				g -> render(g));
+				(g, delta) -> render(g));
 	}
 
 	public static void show(String from, String text) {

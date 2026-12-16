@@ -37,7 +37,7 @@ public final class StorageSearch {
 	public static void register() {
 		ScreenEvents.AFTER_INIT.register((mc, screen, w, h) -> {
 			if (screen instanceof AbstractContainerScreen<?> container)
-				ScreenEvents.afterForeground(screen).register((s, g) -> glow(container, g));
+				ScreenEvents.afterForeground(screen).register((s, g, mx, my, delta) -> glow(container, g));
 		});
 	}
 

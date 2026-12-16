@@ -1,14 +1,11 @@
 package br.com.crowrvo.loki.shared.ui.mixin;
 
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.world.inventory.Slot;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 import org.spongepowered.asm.mixin.gen.Invoker;
-import net.minecraft.client.gui.components.inventory.SlotWidget;
-import net.minecraft.client.gui.components.inventory.SlotGroup;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
-
-import java.util.List;
 
 @Mixin(AbstractContainerScreen.class)
 public interface ContainerScreenAccessor {
@@ -25,12 +22,8 @@ public interface ContainerScreenAccessor {
 	int loki$height();
 
 	@Invoker("getHoveredSlot")
-	SlotWidget loki$hoveredWidget();
-
-	@Accessor("slotGroups")
-	List<SlotGroup> loki$slotGroups();
+	Slot loki$slotAt(double x, double y);
 
 	@Invoker("extractSlots")
-	void loki$extractSlots(GuiGraphicsExtractor g);
-
+	void loki$extractSlots(GuiGraphicsExtractor g, int mouseX, int mouseY);
 }

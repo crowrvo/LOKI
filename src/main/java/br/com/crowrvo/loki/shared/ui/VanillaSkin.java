@@ -1,7 +1,7 @@
 package br.com.crowrvo.loki.shared.ui;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 
 final class VanillaSkin {
@@ -42,8 +42,8 @@ final class VanillaSkin {
 
 	static void blit(GuiGraphicsExtractor g, Identifier sprite, int x, int y, int w, int h, float alpha) {
 		if (w <= 0 || h <= 0) return;
-		if (alpha >= 1) g.blitSprite(GuiPipeline.TEXTURED, sprite, x, y, w, h);
-		else g.blitSprite(GuiPipeline.TEXTURED, sprite, x, y, w, h, alpha);
+		if (alpha >= 1) g.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x, y, w, h);
+		else g.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x, y, w, h, alpha);
 	}
 
 	static Identifier mc(String path) {

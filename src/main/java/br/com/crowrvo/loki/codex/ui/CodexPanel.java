@@ -1,5 +1,6 @@
 package br.com.crowrvo.loki.codex.ui;
 
+import br.com.crowrvo.loki.shared.ui.Mouse;
 import br.com.crowrvo.loki.LokiClient;
 import br.com.crowrvo.loki.chronicle.domain.Chronicle;
 import br.com.crowrvo.loki.chronicle.infra.ChronicleTracker;
@@ -27,12 +28,12 @@ import br.com.crowrvo.loki.shared.skyblock.ui.MenuRedesigns;
 import br.com.crowrvo.loki.shared.skyblock.infra.Menus;
 import br.com.crowrvo.loki.shared.text.RawText;
 import br.com.crowrvo.loki.shared.ui.Theme;
-import br.com.crowrvo.loki.shared.ui.Toasts;
 import br.com.crowrvo.loki.shared.ui.mixin.ContainerScreenAccessor;
-import br.com.crowrvo.loki.stash.domain.Stash;
-import br.com.crowrvo.loki.stash.infra.Plans;
-import br.com.crowrvo.loki.stash.infra.StashTracker;
+import br.com.crowrvo.loki.shared.ui.Toasts;
 import br.com.crowrvo.loki.waypoints.ui.NpcBeacon;
+import br.com.crowrvo.loki.stash.infra.StashTracker;
+import br.com.crowrvo.loki.stash.infra.Plans;
+import br.com.crowrvo.loki.stash.domain.Stash;
 import com.google.gson.JsonParser;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
@@ -114,8 +115,7 @@ public final class CodexPanel {
 			if (!(screen instanceof AbstractContainerScreen<?> container) || screen instanceof CreativeModeInventoryScreen) return;
 			View v = new View(container);
 			view = v;
-			ScreenEvents.afterBackground(screen).register((s, g) -> {
-				int mx = g.mouseX(), my = g.mouseY();
+			ScreenEvents.afterBackground(screen).register((s, g, mx, my, delta) -> {
 				if (v.active()) v.render(g, mx, my);
 				supercraft(g, container);
 			});
@@ -350,7 +350,7 @@ public final class CodexPanel {
 			search.setX(ix + 6);
 			search.setY(fy + 5);
 			search.setWidth(iw - 12);
-			search.extractRenderState(g);
+			search.extractRenderState(g, Mouse.x(), Mouse.y(), 0f);
 			hits.add(new Hit(ix, fy, iw, 18, () -> search.setFocused(true), () -> {
 				search.setValue("");
 				search.setFocused(true);
@@ -1201,8 +1201,7 @@ public final class CodexPanel {
 
 		private String hoveredItem(double mx, double my) {
 			for (Hit h : hits) if (h.item != null && h.contains(mx, my)) return h.item.split("\u0000")[0];
-			var widget = acc().loki$hoveredWidget();
-			Slot slot = widget == null ? null : widget.slot();
+			Slot slot = acc().loki$slotAt(mx, my);
 			if (slot == null || slot.getItem().isEmpty()) return null;
 			ItemStack stack = slot.getItem();
 			String id = SkyItems.idOf(stack);
@@ -1227,15 +1226,15 @@ public final class CodexPanel {
 		boolean click(MouseButtonEvent e) {
 			double mx = e.x(), my = e.y();
 			if (prompt != null) {
-				if (e.isLeftMouse()) for (Hit h : promptHits) if (h.contains(mx, my)) h.left.run();
+				if (Mouse.left(e)) for (Hit h : promptHits) if (h.contains(mx, my)) h.left.run();
 				return false;
 			}
 			boolean onField = list != null && search.isMouseOver(mx, my);
 			if (!onField) search.setFocused(false);
 			for (Hit h : hits) {
 				if (!h.contains(mx, my)) continue;
-				Runnable action = e.isRightMouse() && h.right != null ? h.right : h.left;
-				if (action != null && (e.isLeftMouse() || e.isRightMouse())) action.run();
+				Runnable action = Mouse.right(e) && h.right != null ? h.right : h.left;
+				if (action != null && (Mouse.left(e) || Mouse.right(e))) action.run();
 				return false;
 			}
 			return !inside(list, mx, my) && !inside(recipe, mx, my);

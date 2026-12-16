@@ -1,28 +1,28 @@
 package br.com.crowrvo.loki.viewer.ui;
 
-import br.com.crowrvo.loki.LokiClient;
-import br.com.crowrvo.loki.codex.domain.PetLeveling;
-import br.com.crowrvo.loki.codex.infra.SkyItems;
-import br.com.crowrvo.loki.codex.domain.Codex;
-import br.com.crowrvo.loki.codex.infra.NeuRepo;
-import br.com.crowrvo.loki.viewer.domain.MissingAccessories;
-import br.com.crowrvo.loki.viewer.domain.Collections;
-import br.com.crowrvo.loki.viewer.domain.Bestiary;
-import br.com.crowrvo.loki.prices.domain.Prices;
-import br.com.crowrvo.loki.prices.infra.PriceRepo;
-import br.com.crowrvo.loki.profiles.ui.ProfilesScreen;
 import br.com.crowrvo.loki.shared.text.RawText;
+import br.com.crowrvo.loki.prices.domain.Prices;
+import br.com.crowrvo.loki.codex.domain.Codex;
+import br.com.crowrvo.loki.prices.infra.PriceRepo;
+import br.com.crowrvo.loki.codex.domain.PetLeveling;
+import br.com.crowrvo.loki.profiles.ui.ProfilesScreen;
+import br.com.crowrvo.loki.codex.infra.NeuRepo;
+import br.com.crowrvo.loki.LokiClient;
+import br.com.crowrvo.loki.codex.infra.SkyItems;
+import br.com.crowrvo.loki.viewer.domain.Bestiary;
+import br.com.crowrvo.loki.viewer.domain.Collections;
+import br.com.crowrvo.loki.viewer.domain.MissingAccessories;
 import br.com.crowrvo.loki.shared.ui.Theme;
-import br.com.crowrvo.loki.viewer.domain.PvWorth;
 import br.com.crowrvo.loki.viewer.domain.SkyLevels.Level;
-import br.com.crowrvo.loki.viewer.domain.SkyPlayer;
+import br.com.crowrvo.loki.viewer.domain.PvWorth;
 import br.com.crowrvo.loki.viewer.domain.SkyPlayer.Floor;
-import br.com.crowrvo.loki.viewer.domain.SkyPlayer.Pet;
-import br.com.crowrvo.loki.viewer.domain.SkyPlayer.Profile;
-import br.com.crowrvo.loki.viewer.domain.SkyPlayer.Stat;
-import br.com.crowrvo.loki.viewer.infra.CollectionsRepo;
-import br.com.crowrvo.loki.viewer.infra.PvApi;
+import br.com.crowrvo.loki.viewer.domain.SkyPlayer;
 import br.com.crowrvo.loki.viewer.infra.PvItems;
+import br.com.crowrvo.loki.viewer.infra.PvApi;
+import br.com.crowrvo.loki.viewer.infra.CollectionsRepo;
+import br.com.crowrvo.loki.viewer.domain.SkyPlayer.Stat;
+import br.com.crowrvo.loki.viewer.domain.SkyPlayer.Profile;
+import br.com.crowrvo.loki.viewer.domain.SkyPlayer.Pet;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -175,8 +175,8 @@ public final class ViewerScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor g) {
-		int mx = g.mouseX(), my = g.mouseY();
+	public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
+		int mx = mouseX, my = mouseY;
 		hits.clear();
 		Font font = Theme.font();
 		int sw = g.guiWidth(), sh = g.guiHeight();
@@ -202,7 +202,7 @@ public final class ViewerScreen extends Screen {
 		Theme.inset(g, rx - 4, contentTop - 4, rw + 8, contentBottom - contentTop + 4);
 		if (p == null) {
 			g.text(font, legacy("§7No SkyBlock profiles."), rx + 4, contentTop + 4, Theme.WHITE, true);
-			super.extractRenderState(g);
+			super.extractRenderState(g, mouseX, mouseY, a);
 			return;
 		}
 		int scroll = scrolls.getOrDefault(page, 0);
@@ -234,7 +234,7 @@ public final class ViewerScreen extends Screen {
 			int barY = contentTop + (int) ((long) (view - barH) * scroll / Math.max(1, contentH - view));
 			g.fill(rx + rw + 1, barY, rx + rw + 3, barY + barH, Theme.GOLD_FILL);
 		}
-		super.extractRenderState(g);
+		super.extractRenderState(g, mouseX, mouseY, a);
 	}
 
 	private void hit(Hit hit) {

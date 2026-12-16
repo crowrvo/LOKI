@@ -12,7 +12,7 @@ import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
 import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.core.HolderGetter;
+import net.minecraft.resources.RegistryOps;
 import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
@@ -50,7 +50,7 @@ public final class PackSettings {
 		}
 
 		@Override
-		public boolean test(HolderGetter.@Nullable Provider registries) {
+		public boolean test(RegistryOps.@Nullable RegistryInfoLookup registries) {
 			return options().test(pack, id, value.orElse(null));
 		}
 	}

@@ -1,13 +1,14 @@
 package br.com.crowrvo.loki.sacks.ui;
 
-import br.com.crowrvo.loki.codex.infra.SkyItems;
-import br.com.crowrvo.loki.sacks.domain.Sacks;
-import br.com.crowrvo.loki.sacks.infra.SackBook;
-import br.com.crowrvo.loki.shared.skyblock.domain.TextSearch;
-import br.com.crowrvo.loki.shared.skyblock.infra.Menus;
+import br.com.crowrvo.loki.shared.ui.Mouse;
 import br.com.crowrvo.loki.shared.skyblock.ui.LiveSlots;
-import br.com.crowrvo.loki.shared.skyblock.ui.MenuRedesigns;
+import br.com.crowrvo.loki.shared.skyblock.domain.TextSearch;
 import br.com.crowrvo.loki.shared.text.RawText;
+import br.com.crowrvo.loki.sacks.domain.Sacks;
+import br.com.crowrvo.loki.shared.skyblock.ui.MenuRedesigns;
+import br.com.crowrvo.loki.shared.skyblock.infra.Menus;
+import br.com.crowrvo.loki.codex.infra.SkyItems;
+import br.com.crowrvo.loki.sacks.infra.SackBook;
 import br.com.crowrvo.loki.shared.ui.SearchField;
 import br.com.crowrvo.loki.shared.ui.Theme;
 import com.mojang.blaze3d.platform.InputConstants;
@@ -281,7 +282,7 @@ final class RackView implements MenuRedesigns.View {
 		if (search.click(x, y)) return false;
 		for (Click h : hits) {
 			if (!h.contains(x, y)) continue;
-			if (event.isRightMouse()) h.right().run();
+			if (Mouse.right(event)) h.right().run();
 			else if (event.hasShiftDown()) h.shift().run();
 			else h.left().run();
 			return false;

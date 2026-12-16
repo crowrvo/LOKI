@@ -1,20 +1,21 @@
 package br.com.crowrvo.loki.chat.ui;
 
-import br.com.crowrvo.loki.LokiClient;
-import br.com.crowrvo.loki.LokiConfig;
-import br.com.crowrvo.loki.chat.dm.ui.DmToast;
-import br.com.crowrvo.loki.chat.domain.MessageClassifier;
-import br.com.crowrvo.loki.chat.image.infra.ImageCache;
-import br.com.crowrvo.loki.chat.image.infra.ImageMarkers;
-import br.com.crowrvo.loki.chat.infra.LineFinder;
+import br.com.crowrvo.loki.shared.ui.Mouse;
 import br.com.crowrvo.loki.chat.infra.MessageMeta;
-import br.com.crowrvo.loki.chat.mixin.ChatScreenAccessor;
-import br.com.crowrvo.loki.chat.mixin.CommandSuggestionsAccessor;
-import br.com.crowrvo.loki.chat.mixin.SuggestionsListAccessor;
+import br.com.crowrvo.loki.chat.domain.MessageClassifier;
 import br.com.crowrvo.loki.chat.tabs.domain.ChatTab;
+import br.com.crowrvo.loki.LokiConfig;
+import br.com.crowrvo.loki.chat.mixin.CommandSuggestionsAccessor;
+import br.com.crowrvo.loki.chat.image.infra.ImageMarkers;
 import br.com.crowrvo.loki.shared.text.RawText;
-import br.com.crowrvo.loki.shared.ui.Theme;
+import br.com.crowrvo.loki.LokiClient;
+import br.com.crowrvo.loki.chat.mixin.ChatScreenAccessor;
+import br.com.crowrvo.loki.chat.image.infra.ImageCache;
+import br.com.crowrvo.loki.chat.mixin.SuggestionsListAccessor;
+import br.com.crowrvo.loki.chat.dm.ui.DmToast;
+import br.com.crowrvo.loki.chat.infra.LineFinder;
 import br.com.crowrvo.loki.viewer.ui.ViewerScreen;
+import br.com.crowrvo.loki.shared.ui.Theme;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents;
 import net.minecraft.client.Minecraft;
@@ -25,7 +26,7 @@ import net.minecraft.client.gui.components.ChatComponent;
 import net.minecraft.client.gui.screens.ChatScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.multiplayer.chat.GuiMessage;
-import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
@@ -49,8 +50,7 @@ public final class ChatOverlay {
 
 	public static void attach(ChatScreen screen) {
 		closeMenu();
-		ScreenEvents.afterExtract(screen).register((s, g) -> {
-			int mouseX = g.mouseX(), mouseY = g.mouseY();
+		ScreenEvents.afterExtract(screen).register((s, g, mouseX, mouseY, delta) -> {
 			Minecraft mc = Minecraft.getInstance();
 			if (menu != null) {
 				drawSelection(g);
@@ -66,12 +66,12 @@ public final class ChatOverlay {
 
 			if (menu != null) {
 				int idx = menuItemAt(mx, my);
-				if (idx >= 0 && event.isLeftMouse()) menu.get(idx).action().run();
+				if (idx >= 0 && Mouse.left(event)) menu.get(idx).action().run();
 				closeMenu();
 				return false;
 			}
-			if (event.isLeftMouse() && DmToast.click(mx, my)) return false;
-			if (event.isLeftMouse()) {
+			if (Mouse.left(event) && DmToast.click(mx, my)) return false;
+			if (Mouse.left(event)) {
 				int idx = tabAt(font, s.height, mx, my);
 				if (idx < 0) return true;
 				TabButton b = buttons().get(idx);
@@ -79,7 +79,7 @@ public final class ChatOverlay {
 				else LokiClient.TABS.select(b.tab());
 				return false;
 			}
-			if (event.isRightMouse() && LokiClient.CONFIG.chat.menu.enabled) {
+			if (Mouse.right(event) && LokiClient.CONFIG.chat.menu.enabled) {
 				GuiMessage msg = LineFinder.find(mx, my);
 				if (msg == null) return true;
 				openMenu(font, msg, mx, my, s.width, s.height);
@@ -207,8 +207,8 @@ public final class ChatOverlay {
 		return -1;
 	}
 
-	public static void drawTabs(ChatScreen screen, GuiGraphicsExtractor g) {
-		drawTabs(g, Theme.font(), screen.height, g.mouseX(), g.mouseY());
+	public static void drawTabs(ChatScreen screen, GuiGraphicsExtractor g, int mouseX, int mouseY) {
+		drawTabs(g, Theme.font(), screen.height, mouseX, mouseY);
 	}
 
 	private static boolean overSuggestions(Screen screen, int mx, int my) {
@@ -269,7 +269,7 @@ public final class ChatOverlay {
 		int x = Math.min(mx + 10, g.guiWidth() - w - 4);
 		int y = Math.max(4, my - h - 10);
 		Theme.frame(g, x - 3, y - 3, w + 6, h + 6);
-		g.blit(GuiPipeline.TEXTURED, entry.texture, x, y, 0f, 0f, w, h, entry.width, entry.height, entry.width, entry.height);
+		g.blit(RenderPipelines.GUI_TEXTURED, entry.texture, x, y, 0f, 0f, w, h, entry.width, entry.height, entry.width, entry.height);
 	}
 
 	private ChatOverlay() {}

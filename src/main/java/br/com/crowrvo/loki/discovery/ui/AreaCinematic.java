@@ -59,7 +59,7 @@ public final class AreaCinematic {
 			if (tip != null && latest != null && System.currentTimeMillis() - latest.at < TIPS_MS && latest.tips.size() < MAX_TIPS) latest.tips.add(tip);
 		});
 		ChatLog.block(line -> line.equals("NEW AREA DISCOVERED!"), AreaCinematic::on);
-		HudElementRegistry.attachElementAfter(VanillaHudElements.BOSS_BAR, Identifier.fromNamespaceAndPath("loki", "area_discovery"), AreaCinematic::render);
+		HudElementRegistry.attachElementAfter(VanillaHudElements.BOSS_BAR, Identifier.fromNamespaceAndPath("loki", "area_discovery"), (g, delta) -> AreaCinematic.render(g));
 	}
 
 	private static boolean on() {

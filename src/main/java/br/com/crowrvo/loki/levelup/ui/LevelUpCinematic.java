@@ -57,7 +57,7 @@ public final class LevelUpCinematic {
 		ChatLog.block(line -> line.startsWith("COLLECTION LEVEL UP "), () -> LokiClient.CONFIG.levelUp.collections);
 		ChatLog.block(line -> line.startsWith("GARDEN MILESTONE "), () -> LokiClient.CONFIG.levelUp.garden);
 		ChatLog.block(line -> line.equals("BESTIARY MILESTONE"), () -> LokiClient.CONFIG.levelUp.bestiary);
-		HudElementRegistry.attachElementAfter(VanillaHudElements.BOSS_BAR, Identifier.fromNamespaceAndPath("loki", "level_up"), g -> render(g));
+		HudElementRegistry.attachElementAfter(VanillaHudElements.BOSS_BAR, Identifier.fromNamespaceAndPath("loki", "level_up"), (g, delta) -> render(g));
 	}
 
 	public static LevelUp read(String legacy) {

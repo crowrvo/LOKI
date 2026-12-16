@@ -9,7 +9,7 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GlyphSource;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.font.glyphs.EffectGlyph;
-import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FontDescription;
 import net.minecraft.resources.Identifier;
@@ -333,7 +333,7 @@ public final class Theme {
 	}
 
 	static void corners(GuiGraphicsExtractor g, int x, int y, int argb) {
-		g.blitSprite(GuiPipeline.TEXTURED, CORNERS, x, y, SLOT, SLOT, argb);
+		g.blitSprite(RenderPipelines.GUI_TEXTURED, CORNERS, x, y, SLOT, SLOT, argb);
 	}
 
 	public static void slotMidpoints(GuiGraphicsExtractor g, int x, int y, int color) {
@@ -391,8 +391,8 @@ public final class Theme {
 	public static void hotbar(GuiGraphicsExtractor g, int x, int y, int slots) {
 		if (vanilla() || saga()) {
 			int w = VanillaSkin.HOTBAR_W, h = VanillaSkin.HOTBAR_H, body = Math.min(slots, 9) * 20 + 1;
-			g.blitSprite(GuiPipeline.TEXTURED, VanillaSkin.HOTBAR, w, h, 0, 0, x, y, body, h);
-			g.blitSprite(GuiPipeline.TEXTURED, VanillaSkin.HOTBAR, w, h, w - 1, 0, x + body, y, 1, h);
+			g.blitSprite(RenderPipelines.GUI_TEXTURED, VanillaSkin.HOTBAR, w, h, 0, 0, x, y, body, h);
+			g.blitSprite(RenderPipelines.GUI_TEXTURED, VanillaSkin.HOTBAR, w, h, w - 1, 0, x + body, y, 1, h);
 			return;
 		}
 		for (int i = 0; i < slots; i++) blit(g, sprite("hotbar_slot"), x - 1 + i * 20, y, 23, 22);
@@ -402,7 +402,7 @@ public final class Theme {
 
 	public static void hotbarSelection(GuiGraphicsExtractor g, int x, int y) {
 		if (vanilla() || saga()) {
-			g.blitSprite(GuiPipeline.TEXTURED, VanillaSkin.HOTBAR_SELECTION, x, y, 24, 23);
+			g.blitSprite(RenderPipelines.GUI_TEXTURED, VanillaSkin.HOTBAR_SELECTION, x, y, 24, 23);
 			return;
 		}
 		blit(g, sprite("hotbar_selected"), x + 1, y - 3, 22, 24);
@@ -618,8 +618,8 @@ public final class Theme {
 	private static void blit(GuiGraphicsExtractor g, Identifier sprite, int x, int y, int w, int h, float alpha) {
 		String path = sprite.getPath();
 		if (vanilla() ? VanillaSkin.draw(g, path, x, y, w, h, alpha) : saga() ? SagaSkin.draw(g, path, x, y, w, h, alpha) : PlainSkin.draw(g, path, x, y, w, h, alpha)) return;
-		if (alpha >= 1) g.blitSprite(GuiPipeline.TEXTURED, sprite, x, y, w, h);
-		else g.blitSprite(GuiPipeline.TEXTURED, sprite, x, y, w, h, alpha);
+		if (alpha >= 1) g.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x, y, w, h);
+		else g.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x, y, w, h, alpha);
 	}
 
 	private static Identifier sprite(String name) {

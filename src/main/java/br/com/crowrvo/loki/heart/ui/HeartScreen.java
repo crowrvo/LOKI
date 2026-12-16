@@ -1,5 +1,6 @@
 package br.com.crowrvo.loki.heart.ui;
 
+import br.com.crowrvo.loki.shared.ui.Mouse;
 import br.com.crowrvo.loki.LokiClient;
 import br.com.crowrvo.loki.codex.infra.NeuRepo;
 import br.com.crowrvo.loki.heart.domain.HeartArt;
@@ -27,7 +28,7 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.renderer.RenderPipelines;
 import br.com.crowrvo.loki.shared.render.Textures;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -164,7 +165,7 @@ public final class HeartScreen {
 			cx = x0 + (x1 - x0 - l.width()) / 2;
 			cy = top + (bottom - top - l.height()) / 2;
 			Theme.frame(g, cx - 5, cy - 5, l.width() + 10, l.height() + 10);
-			g.blit(GuiPipeline.TEXTURED, texture, cx, cy, 0f, 0f, l.width(), l.height(), l.width(), l.height(), l.width(), l.height());
+			g.blit(RenderPipelines.GUI_TEXTURED, texture, cx, cy, 0f, 0f, l.width(), l.height(), l.width(), l.height(), l.width(), l.height());
 
 			double t = Theme.menuMotion() ? (System.currentTimeMillis() % 1_000_000) / 1000.0 : 0;
 			if (Theme.menuMotion()) ambient(g, t);
@@ -470,7 +471,7 @@ public final class HeartScreen {
 					int x = cx + layout.x(p.tier(), p.col()), y = cy + layout.y(p.tier(), p.col()), r = layout.radius() + (p.core() ? 3 : 0);
 					if (Math.hypot(mx - x, my - y) > r + 1) continue;
 					int step = event.hasShiftDown() ? 10 : 1;
-					replan(p, event.isRightMouse() ? -step : step);
+					replan(p, Mouse.right(event) ? -step : step);
 					return false;
 				}
 				return false;
@@ -480,7 +481,7 @@ public final class HeartScreen {
 				if (row < 0) continue;
 				int x = cx + layout.x(p.tier(), p.col()), y = cy + layout.y(p.tier(), p.col()), r = layout.radius() + (p.core() ? 3 : 0);
 				if (Math.hypot(mx - x, my - y) > r + 1) continue;
-				boolean shift = event.isLeftMouse() && event.hasShiftDown();
+				boolean shift = Mouse.left(event) && event.hasShiftDown();
 				click(row * 9 + p.col(), shift ? 0 : Menus.button(event), shift ? ContainerInput.QUICK_MOVE : ContainerInput.PICKUP);
 				return false;
 			}
@@ -510,7 +511,7 @@ public final class HeartScreen {
 
 	private static void sprite(GuiGraphicsExtractor g, HeartNodes.Art art, int x, int y, double k) {
 		Identifier id = Identifier.fromNamespaceAndPath("loki", "heart/" + art.name());
-		g.blitSprite(GuiPipeline.TEXTURED, id, x, y, (int) Math.round(art.w() * k), (int) Math.round(art.h() * k));
+		g.blitSprite(RenderPipelines.GUI_TEXTURED, id, x, y, (int) Math.round(art.w() * k), (int) Math.round(art.h() * k));
 	}
 
 	private static void ring(GuiGraphicsExtractor g, int cx, int cy, int r, int rgb, float alpha) {

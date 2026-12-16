@@ -18,7 +18,7 @@ import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.PlayerInfo;
-import net.minecraft.commands.suggestions.SuggestionContext;
+import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.network.protocol.game.ServerboundChatCommandPacket;
 
 import java.util.List;
@@ -140,7 +140,7 @@ public final class HypixelCommands {
 	}
 
 	private static CompletableFuture<Suggestions> suggest(SuggestionsBuilder b, Iterable<String> options) {
-		return SuggestionContext.suggest(options, b);
+		return SharedSuggestionProvider.suggest(options, b);
 	}
 
 	private static CompletableFuture<Suggestions> prefixed(SuggestionsBuilder b, List<String> options) {

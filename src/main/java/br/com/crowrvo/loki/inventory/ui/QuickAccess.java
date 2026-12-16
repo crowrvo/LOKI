@@ -1,9 +1,10 @@
 package br.com.crowrvo.loki.inventory.ui;
 
-import br.com.crowrvo.loki.LokiClient;
-import br.com.crowrvo.loki.inventory.QuickButton;
-import br.com.crowrvo.loki.codex.infra.SkyItems;
+import br.com.crowrvo.loki.shared.ui.Mouse;
 import br.com.crowrvo.loki.shared.skyblock.infra.WorldInfo;
+import br.com.crowrvo.loki.inventory.QuickButton;
+import br.com.crowrvo.loki.LokiClient;
+import br.com.crowrvo.loki.codex.infra.SkyItems;
 import br.com.crowrvo.loki.shared.ui.Theme;
 import br.com.crowrvo.loki.shared.ui.mixin.ContainerScreenAccessor;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
@@ -59,10 +60,10 @@ public final class QuickAccess {
 	public static void register() {
 		ScreenEvents.AFTER_INIT.register((mc, screen, w, h) -> {
 			if (!(screen instanceof InventoryScreen inv) || !InventoryScreens.trimmed(screen)) return;
-			ScreenEvents.afterBackground(screen).register((s, g) -> render(g, inv, g.mouseX(), g.mouseY()));
+			ScreenEvents.afterBackground(screen).register((s, g, mx, my, delta) -> render(g, inv, mx, my));
 			ScreenMouseEvents.allowMouseClick(screen).register((s, e) -> {
 				Spot spot = at(inv, e.x(), e.y());
-				if (spot == null || !e.isLeftMouse()) return true;
+				if (spot == null || !Mouse.left(e)) return true;
 				var player = Minecraft.getInstance().player;
 				if (player != null) player.connection.sendCommand(spot.button.command);
 				return false;

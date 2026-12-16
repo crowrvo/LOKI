@@ -24,7 +24,7 @@ public final class TargetFrame {
 	private static long lastFrame;
 
 	public static void register() {
-		HudElementRegistry.attachElementBefore(VanillaHudElements.CROSSHAIR, Identifier.fromNamespaceAndPath("loki", "target"), g -> render(g));
+		HudElementRegistry.attachElementBefore(VanillaHudElements.CROSSHAIR, Identifier.fromNamespaceAndPath("loki", "target"), (g, delta) -> render(g));
 	}
 
 	private static void render(GuiGraphicsExtractor g) {

@@ -1,12 +1,13 @@
 package br.com.crowrvo.loki.lock.ui;
 
-import br.com.crowrvo.loki.LokiClient;
-import br.com.crowrvo.loki.hud.ui.MenuBar;
-import br.com.crowrvo.loki.lock.infra.LockStore;
+import br.com.crowrvo.loki.shared.ui.Mouse;
 import br.com.crowrvo.loki.shared.text.RawText;
+import br.com.crowrvo.loki.hud.ui.MenuBar;
+import br.com.crowrvo.loki.LokiClient;
+import br.com.crowrvo.loki.lock.infra.LockStore;
 import br.com.crowrvo.loki.shared.ui.UiSounds;
-import br.com.crowrvo.loki.shared.ui.Theme;
 import br.com.crowrvo.loki.shared.ui.mixin.ContainerScreenAccessor;
+import br.com.crowrvo.loki.shared.ui.Theme;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
@@ -27,13 +28,12 @@ public final class LockOverlay {
 
 	public static void register() {
 		key = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.loki.lock_item", InputConstants.Type.KEYBOARD, InputConstants.KEY_L, LokiClient.KEYS));
-		HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, Identifier.fromNamespaceAndPath("loki", "hotbar_locks"), g -> hotbar(g));
+		HudElementRegistry.attachElementAfter(VanillaHudElements.HOTBAR, Identifier.fromNamespaceAndPath("loki", "hotbar_locks"), (g, delta) -> hotbar(g));
 		ScreenEvents.AFTER_INIT.register((mc, screen, w, h) -> {
 			if (!(screen instanceof AbstractContainerScreen<?> container)) return;
 			ScreenKeyboardEvents.allowKeyPress(screen).register((s, event) -> {
 				if (!LockStore.enabled() || !key.matches(event) || s.getFocused() instanceof EditBox box && box.isFocused()) return true;
-				var widget = ((ContainerScreenAccessor) container).loki$hoveredWidget();
-				Slot hovered = widget == null ? null : widget.slot();
+				Slot hovered = ((ContainerScreenAccessor) container).loki$slotAt(Mouse.x(), Mouse.y());
 				Boolean locked = LockStore.toggle(hovered);
 				if (locked == null) return true;
 				UiSounds.play(locked ? SoundEvents.IRON_TRAPDOOR_CLOSE : SoundEvents.IRON_TRAPDOOR_OPEN, 1.4f, 0.25f);
@@ -41,7 +41,7 @@ public final class LockOverlay {
 						: "§7🔓 Unlocked " + hovered.getItem().getHoverName().getString(), '§'));
 				return false;
 			});
-			ScreenEvents.afterForeground(screen).register((s, g) -> padlocks(container, g));
+			ScreenEvents.afterForeground(screen).register((s, g, mx, my, delta) -> padlocks(container, g));
 		});
 	}
 

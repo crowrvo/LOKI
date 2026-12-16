@@ -22,7 +22,7 @@ final class EffigyWaypoints {
 	private static final int COLOR = 0xFFE03030;
 
 	static void register() {
-		HudElementRegistry.attachElementBefore(VanillaHudElements.CROSSHAIR, Identifier.fromNamespaceAndPath("loki", "effigies"), g -> render(g));
+		HudElementRegistry.attachElementBefore(VanillaHudElements.CROSSHAIR, Identifier.fromNamespaceAndPath("loki", "effigies"), (g, delta) -> render(g));
 	}
 
 	private static void render(GuiGraphicsExtractor g) {

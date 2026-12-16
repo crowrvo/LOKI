@@ -8,7 +8,6 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
-import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.ContainerInput;
@@ -66,7 +65,7 @@ public final class LockGuard {
 		if (mc.player == null || now - warnedAt < 800) return;
 		warnedAt = now;
 		mc.player.sendOverlayMessage(RawText.fromLegacy("§c🔒 §7This item is locked §8(§7L over it to unlock§8)", '§'));
-		mc.getSoundManager().play(SimpleSoundInstance.forUI(Holder.direct(SoundEvents.CHEST_LOCKED), 1.2f, 1f));
+		mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.CHEST_LOCKED, 1.2f, 1f));
 	}
 
 	private LockGuard() {}

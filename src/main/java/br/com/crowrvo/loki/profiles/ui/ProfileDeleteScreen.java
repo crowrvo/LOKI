@@ -1,10 +1,11 @@
 package br.com.crowrvo.loki.profiles.ui;
 
-import br.com.crowrvo.loki.shared.skyblock.domain.MenuSlot;
-import br.com.crowrvo.loki.shared.skyblock.domain.TabWidgets;
-import br.com.crowrvo.loki.shared.skyblock.infra.Menus;
+import br.com.crowrvo.loki.shared.ui.Mouse;
 import br.com.crowrvo.loki.shared.skyblock.ui.MenuRedesigns;
+import br.com.crowrvo.loki.shared.skyblock.domain.TabWidgets;
 import br.com.crowrvo.loki.shared.text.RawText;
+import br.com.crowrvo.loki.shared.skyblock.domain.MenuSlot;
+import br.com.crowrvo.loki.shared.skyblock.infra.Menus;
 import br.com.crowrvo.loki.shared.ui.Theme;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenMouseEvents;
 import net.minecraft.client.Minecraft;
@@ -90,7 +91,7 @@ final class ProfileDeleteScreen implements MenuRedesigns.View {
 
 	@Override
 	public boolean allowClick(MouseButtonEvent event) {
-		if (event.isLeftMouse()) holding = true;
+		if (Mouse.left(event)) holding = true;
 		if (cancel != null && event.x() >= cancelX && event.x() < cancelX + bw && event.y() >= by && event.y() < by + ProfilesScreen.BUTTON_H) {
 			Menus.click(screen, cancel.slot(), 0, ContainerInput.PICKUP);
 		}

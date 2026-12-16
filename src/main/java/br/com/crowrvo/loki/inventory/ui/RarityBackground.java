@@ -26,7 +26,7 @@ public final class RarityBackground {
 	public static void register() {
 		ScreenEvents.AFTER_INIT.register((mc, screen, w, h) -> {
 			if (screen instanceof AbstractContainerScreen<?> container)
-				ScreenEvents.afterForeground(screen).register((s, g) -> draw(container, g));
+				ScreenEvents.afterForeground(screen).register((s, g, mx, my, delta) -> draw(container, g));
 		});
 	}
 

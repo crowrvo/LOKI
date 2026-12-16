@@ -40,11 +40,11 @@ public final class UiSounds {
 		if (LokiClient.CONFIG.sounds.interfaceSounds) play(SoundEvents.BOOK_PAGE_TURN, 0.9f + (float) Math.random() * 0.2f, 0.9f);
 	}
 
-	public static void play(SoundEvent sound, float pitch, float volume) {
-		play(Holder.direct(sound), pitch, volume);
+	public static void play(Holder<SoundEvent> sound, float pitch, float volume) {
+		play(sound.value(), pitch, volume);
 	}
 
-	public static void play(Holder<SoundEvent> sound, float pitch, float volume) {
+	public static void play(SoundEvent sound, float pitch, float volume) {
 		float v = volume * LokiClient.CONFIG.sounds.volume / 100f;
 		if (v > 0.001f) Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(sound, pitch, v));
 	}
