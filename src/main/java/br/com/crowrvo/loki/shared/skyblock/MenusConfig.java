@@ -27,6 +27,9 @@ public class MenusConfig {
 	@Option(name = "Calendar and Events", desc = "The calendar menu as a timeline: each upcoming event with a live countdown and a bar showing when it starts and how long it lasts; the mayor, rewards and the full calendar on the side. Tab switches to the Hypixel menu.")
 	public boolean calendar = true;
 
+	@Option(name = "Stats", desc = "Stats & Equipment as a character sheet: armor, equipment and pet on the left and a card per stat group with every stat, click a group for its breakdown; the breakdown pages become a grid of stats. Tab switches to the Hypixel menu.")
+	public boolean stats = true;
+
 	@Option(name = "Wardrobe / Equipment Sets", desc = "The wardrobe and the equipment sets as a rack of outfits: each set in a column with its pieces, the worn one framed in gold; click a set to wear or take it off. Tab switches to the Hypixel menu to move pieces in or out.")
 	public boolean wardrobe = true;
 

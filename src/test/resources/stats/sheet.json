@@ -1,0 +1,620 @@
+{
+  "title": "Stats & Equipment",
+  "type": "ContainerScreen",
+  "size": 54,
+  "slots": [
+    {
+      "slot": 0,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 1,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 2,
+      "item": "light_gray_stained_glass_pane",
+      "name": "§7Empty Hand Slot"
+    },
+    {
+      "slot": 3,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 4,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 5,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 6,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 7,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 8,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 9,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 10,
+      "item": "paper",
+      "name": "§9Menacing Balloon Snake §r§6✪✪✪",
+      "lore": [
+        "§7Health: §r§c+10.6 §r§8(+39.9)",
+        "§7Crit Chance: §r§9+1% §r§9(+1%) §r§8(+1.34%)",
+        "§7Crit Damage: §r§9+3% §r§9(+3%) §r§8(+11.97%)",
+        "§7Intelligence: §r§b+10.6 §r§8(+39.9)",
+        "",
+        "§7Grants §r§bJump Boost II §r§7while equipped.",
+        "",
+        "§8§l* §r§8Co-op Soulbound §r§8§l*",
+        "§9§lRARE DUNGEON NECKLACE"
+      ],
+      "id": "BALLOON_SNAKE"
+    },
+    {
+      "slot": 11,
+      "item": "player_head",
+      "name": "§6Fierce Frozen Blaze Helmet §r§6✪✪✪✪✪",
+      "lore": [
+        "§7Gear Score: §r§d827 §r§8(3255)",
+        "§7Health: §r§c+217 §r§e(+80) §r§8(+909.23)",
+        "§7Defense: §r§a+245.7 §r§e(+40) §r§8(+967.89)",
+        "§7Strength: §r§c+75.6 §r§9(+10) §r§8(+293.3)",
+        "§7Crit Chance: §r§9+8.4% §r§9(+6%) §r§8(+12.94%)",
+        "§7Crit Damage: §r§9+25.2% §r§9(+18%) §r§8(+105.59%)",
+        "§7Health Regen: §r§c+5.6 §r§8(+5.6)",
+        "§7Speed: §r§f+3.08 §r§8(+11.73)",
+        "§7Gemstones: §r§8[§r§8§r§8] §r§8[§r§8⚔§r§8]",
+        "",
+        "§9Aqua Affinity I, §r§9Growth V, §r§9Protection V",
+        "§9Rejuvenate IV, §r§9Thorns III",
+        "",
+        "§6Full Set Bonus: Frozen Blazing Aura (4/4)",
+        "§7Damages mobs in a §r§a5§r§7 block range for",
+        "§a420 §r§7base damage + §r§a4.2%§r§7 of their max",
+        "§c Health §r§7every second and applies",
+        "§bSlowness I §r§7for §r§e4 §r§7seconds.",
+        "",
+        "§7Max §r§c7,000 §r§7damage/s",
+        "§7Blaze Rod Collection: §r§64.7M",
+        "§a§lMAXED OUT!",
+        "",
+        "§6§lLEGENDARY DUNGEON HELMET"
+      ],
+      "id": "FROZEN_BLAZE_HELMET"
+    },
+    {
+      "slot": 12,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 13,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 14,
+      "item": "stone_sword",
+      "name": "§cCombat Stats",
+      "lore": [
+        "§7Stats that influence how much",
+        "§7damage you take and deal when in",
+        "§7combat.",
+        "",
+        " §r§c Health §r§f3,641",
+        " §r§a Defense §r§f1,526.31",
+        " §r§f True Defense §r§f30.5",
+        " §r§c Strength §r§f734.75",
+        " §r§9 Crit Chance §r§f120.6%",
+        " §r§9 Crit Damage §r§f551.19%",
+        " §r§e Attack Speed §r§f96.34%",
+        " §r§c Ferocity §r§f2",
+        " §r§e Swing Range §r§f3",
+        " §r§b Intelligence §r§f450.6",
+        " §r§c Ability Damage §r§f33%",
+        " §r§c Health Regen §r§f184.95",
+        " §r§4 Vitality §r§f118",
+        " §r§a Mending §r§f100",
+        "",
+        "§eClick for details!"
+      ]
+    },
+    {
+      "slot": 15,
+      "item": "stone_pickaxe",
+      "name": "§6Mining Stats",
+      "lore": [
+        "§7Stats that influence what you can",
+        "§7break, how quickly you can break it,",
+        "§7and how many drops you receive",
+        "§7when mining.",
+        "",
+        " §r§6 Mining Speed §r§f3,077",
+        " §r§7§m Mining Spread 300",
+        " §r§7§m Gemstone Spread 0.5",
+        " §r§7§m Mining Fortune 660.62",
+        " §r§7§m Ore Fortune 20",
+        " §r§7§m Block Fortune 10",
+        " §r§7§m Gemstone Fortune 134",
+        "",
+        "§eClick for details!"
+      ]
+    },
+    {
+      "slot": 16,
+      "item": "golden_hoe",
+      "name": "§aFarming Stats",
+      "lore": [
+        "§7Stats that influence how many drops",
+        "§7you receive and how many pests",
+        "§7spawn when farming.",
+        "",
+        " §r§2 Bonus Pest Chance §r§f160%",
+        " §r§7§m Overbloom 42",
+        " §r§7§m Farming Fortune 326.4",
+        " §r§7§m Wheat Fortune 19",
+        " §r§7§m Carrot Fortune 7.65",
+        " §r§7§m Potato Fortune 24.31",
+        " §r§7§m Pumpkin Fortune 32.08",
+        " §r§7§m Sugar Cane Fortune 26.22",
+        " §r§7§m Melon Slice Fortune 22.8",
+        " §r§7§m Cactus Fortune 9.27",
+        " §r§7§m Cocoa Beans Fortune 59.12",
+        " §r§7§m Mushroom Fortune 27.01",
+        " §r§7§m Nether Wart Fortune 18.31",
+        " §r§7§m Sunflower Fortune 5.64",
+        " §r§7§m Moonflower Fortune 1.66",
+        " §r§7§m Wild Rose Fortune 0.28",
+        "",
+        "§eClick for details!"
+      ]
+    },
+    {
+      "slot": 17,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 18,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 19,
+      "item": "paper",
+      "name": "§6 Shadow Assassin Cloak",
+      "lore": [
+        "§7Strength: §r§c+25 §r§8(+92.25)",
+        "§7Speed: §r§f+5 §r§8(+18.45)",
+        "",
+        "§6Piece Bonus: Bloodrush",
+        "§7On teleport: Your next melee hit",
+        "§7within §r§a5s §r§7deals §r§c10% §r§7more damage.",
+        "§8Cooldown: §r§a3s",
+        "",
+        "§6§lLEGENDARY DUNGEON CLOAK"
+      ],
+      "id": "STARRED_SHADOW_ASSASSIN_CLOAK"
+    },
+    {
+      "slot": 20,
+      "item": "leather_chestplate",
+      "name": "§6Fierce Frozen Blaze Chestplate §r§6✪✪✪✪✪",
+      "lore": [
+        "§7Gear Score: §r§d1103 §r§8(4322)",
+        "§7Health: §r§c+239.4 §r§e(+96) §r§8(+1,003.09)",
+        "§7Defense: §r§a+372.4 §r§e(+48) §r§8(+1,454.77)",
+        "§7Strength: §r§c+75.6 §r§9(+10) §r§8(+293.3)",
+        "§7Crit Chance: §r§9+8.4% §r§9(+6%) §r§8(+12.94%)",
+        "§7Crit Damage: §r§9+25.2% §r§9(+18%) §r§8(+105.59%)",
+        "§7Health Regen: §r§c+5.6 §r§8(+5.6)",
+        "§7Speed: §r§f+3.08 §r§8(+11.73)",
+        "§7Gemstones: §r§8[§r§8§r§8] §r§8[§r§8⚔§r§8]",
+        "",
+        "§9Growth V, §r§9Protection V, §r§9Rejuvenate IV",
+        "§9Thorns III",
+        "",
+        "§6Full Set Bonus: Frozen Blazing Aura (4/4)",
+        "§7Damages mobs in a §r§a5§r§7 block range for",
+        "§a420 §r§7base damage + §r§a4.2%§r§7 of their max",
+        "§c Health §r§7every second and applies",
+        "§bSlowness I §r§7for §r§e4 §r§7seconds.",
+        "",
+        "§7Max §r§c7,000 §r§7damage/s",
+        "§7Blaze Rod Collection: §r§64.7M",
+        "§a§lMAXED OUT!",
+        "",
+        "§6§lLEGENDARY DUNGEON CHESTPLATE"
+      ],
+      "id": "FROZEN_BLAZE_CHESTPLATE"
+    },
+    {
+      "slot": 21,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 22,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 23,
+      "item": "jungle_sapling",
+      "name": "§2Foraging Stats",
+      "lore": [
+        "§7Stat that includes how many drops",
+        "§7you receive when foraging.",
+        "",
+        " §r§7§m Sweep 151.59",
+        " §r§7§m Foraging Fortune 444.04",
+        " §r§7§m Fig Fortune 100",
+        " §r§7§m Mangrove Fortune 145",
+        " §r§7§m Helix Fortune 65",
+        "",
+        "§eClick for details!"
+      ]
+    },
+    {
+      "slot": 24,
+      "item": "fishing_rod",
+      "name": "§bFishing Stats",
+      "lore": [
+        "§7Stats that influence what you catch",
+        "§7and how quickly you catch it while",
+        "§7fishing.",
+        "",
+        " §r§b Fishing Speed §r§f86",
+        " §r§3 Sea Creature Chance §r§f26.8%",
+        " §r§6 Trophy Chance §r§f5%",
+        "",
+        "§eClick for details!"
+      ]
+    },
+    {
+      "slot": 25,
+      "item": "clock",
+      "name": "§dMiscellaneous Stats",
+      "lore": [
+        "§7Stats that augment various aspects",
+        "§7of your gameplay.",
+        "",
+        " §r§f Speed §r§f389.32",
+        " §r§b Magic Find §r§f69",
+        " §r§d Pet Growth §r§f69.4",
+        " §r§c Heat Resistance §r§f10.4",
+        " §r§b Cold Resistance §r§f6.3",
+        " §r§3 Respiration §r§f54",
+        " §r§9 Pressure Resistance §r§f24",
+        " §r§5 Fear §r§f6",
+        " §r§d Tracking §r§f2",
+        "",
+        "§eClick for details!"
+      ]
+    },
+    {
+      "slot": 26,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 27,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 28,
+      "item": "paper",
+      "name": "§5 Menacing Adaptive Belt §r§6✪✪✪✪✪",
+      "lore": [
+        "§7Health: §r§c+16.5 §r§8(+62.85)",
+        "§7Defense: §r§a+11 §r§8(+41.9)",
+        "§7Strength: §r§c+11 §r§8(+41.9)",
+        "§7Crit Chance: §r§9+1% §r§9(+1%) §r§8(+1.54%)",
+        "§7Crit Damage: §r§9+4% §r§9(+4%) §r§8(+16.76%)",
+        "",
+        "§7Grants additional bonuses based on your",
+        "§7selected dungeon class!",
+        "",
+        "§bBerserk§r§7: §r§7+§r§c10 Strength",
+        "§bHealer§r§7: §r§7+§r§c10 Health§r§7, +§r§a5 Mending",
+        "§bMage§r§7: §r§7+§r§b25 Intelligence",
+        "§bTank§r§7: §r§7+§r§c5 Health§r§7, +§r§a10 Defense",
+        "§bArcher§r§7: §r§7+§r§92 Crit Chance§r§7, +§r§95 Crit Damage",
+        "",
+        "§5§lEPIC DUNGEON BELT"
+      ],
+      "id": "STARRED_ADAPTIVE_BELT"
+    },
+    {
+      "slot": 29,
+      "item": "leather_leggings",
+      "name": "§6Fierce Frozen Blaze Leggings §r§6✪✪✪✪✪",
+      "lore": [
+        "§7Gear Score: §r§d935 §r§8(3665)",
+        "§7Health: §r§c+217 §r§e(+80) §r§8(+909.23)",
+        "§7Defense: §r§a+299.6 §r§e(+40) §r§8(+1,173.2)",
+        "§7Strength: §r§c+75.6 §r§9(+10) §r§8(+293.3)",
+        "§7Crit Chance: §r§9+8.4% §r§9(+6%) §r§8(+12.94%)",
+        "§7Crit Damage: §r§9+25.2% §r§9(+18%) §r§8(+105.59%)",
+        "§7Health Regen: §r§c+4.2 §r§8(+4.2)",
+        "§7Speed: §r§f+3.08 §r§8(+11.73)",
+        "§7Gemstones: §r§8[§r§8§r§8] §r§8[§r§8⚔§r§8]",
+        "",
+        "§9Growth V, §r§9Protection V, §r§9Rejuvenate III",
+        "§9Strong Vitality II, §r§9Thorns III",
+        "",
+        "§6Full Set Bonus: Frozen Blazing Aura (4/4)",
+        "§7Damages mobs in a §r§a5§r§7 block range for",
+        "§a420 §r§7base damage + §r§a4.2%§r§7 of their max",
+        "§c Health §r§7every second and applies",
+        "§bSlowness I §r§7for §r§e4 §r§7seconds.",
+        "",
+        "§7Max §r§c7,000 §r§7damage/s",
+        "§7Blaze Rod Collection: §r§64.7M",
+        "§a§lMAXED OUT!",
+        "",
+        "§6§lLEGENDARY DUNGEON LEGGINGS"
+      ],
+      "id": "FROZEN_BLAZE_LEGGINGS"
+    },
+    {
+      "slot": 30,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 31,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 32,
+      "item": "lead",
+      "name": "§eHunting Stats",
+      "lore": [
+        "§7Stats that influence how quickly you",
+        "§7hunt mobs and how many shards you",
+        "§7get for doing so.",
+        "",
+        " §r§d Hunting Fortune §r§f69.22",
+        " §r§b❣ Charm Chance §r§f1.04%",
+        "",
+        "§eClick for details!"
+      ]
+    },
+    {
+      "slot": 33,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 34,
+      "item": "book",
+      "name": "§3Wisdom Stats",
+      "lore": [
+        "§7Stats that influence how much §r§3Skill",
+        "§3XP §r§7you gain.",
+        "",
+        " §r§3☯ Combat Wisdom §r§f60",
+        " §r§3☯ Farming Wisdom §r§f27",
+        " §r§3☯ Fishing Wisdom §r§f25.5",
+        " §r§3☯ Mining Wisdom §r§f48",
+        " §r§3☯ Foraging Wisdom §r§f20",
+        " §r§3☯ Enchanting Wisdom §r§f20",
+        " §r§3☯ Alchemy Wisdom §r§f20.5",
+        " §r§3☯ Carpentry Wisdom §r§f0.5",
+        " §r§3☯ Runecrafting Wisdom §r§f3",
+        " §r§3☯ Taming Wisdom §r§f3.05",
+        " §r§3☯ Social Wisdom §r§f1",
+        "",
+        "§eClick for details!"
+      ]
+    },
+    {
+      "slot": 35,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 36,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 37,
+      "item": "light_gray_stained_glass_pane",
+      "name": "§7Empty Equipment Slot",
+      "lore": [
+        " §r§8> Gloves",
+        " §r§8> Bracelet"
+      ]
+    },
+    {
+      "slot": 38,
+      "item": "leather_boots",
+      "name": "§6Fierce Frozen Blaze Boots §r§6✪✪✪✪✪",
+      "lore": [
+        "§7Gear Score: §r§d808 §r§8(3149)",
+        "§7Health: §r§c+217 §r§e(+80) §r§8(+909.23)",
+        "§7Defense: §r§a+230.3 §r§e(+40) §r§8(+909.23)",
+        "§7Strength: §r§c+75.6 §r§9(+10) §r§8(+293.3)",
+        "§7Crit Chance: §r§9+8.4% §r§9(+6%) §r§8(+12.94%)",
+        "§7Crit Damage: §r§9+25.2% §r§9(+18%) §r§8(+105.59%)",
+        "§7Health Regen: §r§c+2.8 §r§8(+2.8)",
+        "§7Speed: §r§f+3.08 §r§8(+11.73)",
+        "§7Gemstones: §r§8[§r§8§r§8] §r§8[§r§8⚔§r§8]",
+        "",
+        "§9Feather Falling IX, §r§9Growth V, §r§9Protection V",
+        "§9Rejuvenate II, §r§9Vivacious Vitality III",
+        "",
+        "§6Full Set Bonus: Frozen Blazing Aura (4/4)",
+        "§7Damages mobs in a §r§a5§r§7 block range for",
+        "§a420 §r§7base damage + §r§a4.2%§r§7 of their max",
+        "§c Health §r§7every second and applies",
+        "§bSlowness I §r§7for §r§e4 §r§7seconds.",
+        "",
+        "§7Max §r§c7,000 §r§7damage/s",
+        "§7Blaze Rod Collection: §r§64.7M",
+        "§a§lMAXED OUT!",
+        "",
+        "§6§lLEGENDARY DUNGEON BOOTS"
+      ],
+      "id": "FROZEN_BLAZE_BOOTS"
+    },
+    {
+      "slot": 39,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 40,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 41,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 42,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 43,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 44,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 45,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 46,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 47,
+      "item": "player_head",
+      "name": "§7[Lvl 100] §r§6Blaze",
+      "lore": [
+        "§8Combat Pet",
+        "",
+        "§7Defense: §r§a+30",
+        "§7Strength: §r§c+30",
+        "§7Intelligence: §r§b+100",
+        "§7Speed: §r§f+20",
+        "",
+        "§6Nether Embodiment",
+        "§7Increases §r§cCombat §r§7stats by §r§a10% §r§7while",
+        "§7on the §r§7 §r§cCrimson Isle§r§7.",
+        "",
+        "§6Bling Armor",
+        "§7Upgrades §r§cBlaze Armor §r§7stats and",
+        "§7ability by §r§a40%§r§7.",
+        "",
+        "§6Fusion-Style Potato",
+        "§7Double effects of hot potato books",
+        "",
+        "§6Held Item: §r§aSpooky Cupcake",
+        "§7Grants §r§c+30 Strength§r§7 and §r§f+20",
+        "§fSpeed§r§7.",
+        "",
+        "§b§lMAX LEVEL",
+        "§8▸ 33,126,681 XP",
+        "",
+        "§6§lLEGENDARY PET"
+      ],
+      "id": "PET"
+    },
+    {
+      "slot": 48,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 49,
+      "item": "barrier",
+      "name": "§cClose"
+    },
+    {
+      "slot": 50,
+      "item": "potion",
+      "name": "§aActive Effects",
+      "lore": [
+        "§7View and manage all of your active",
+        "§7potion effects and buffs.",
+        "",
+        "§7Drink Potions or splash them on the",
+        "§7ground to buff yourself!",
+        "",
+        "§7Currently Active: §r§e37",
+        "",
+        "§8Also accessible via /effects.",
+        "",
+        "§eClick to view!"
+      ]
+    },
+    {
+      "slot": 51,
+      "item": "diamond",
+      "name": "§aSkyBlock Achievements",
+      "lore": [
+        "§7View the available §r§eHypixel",
+        "§7achievements for SkyBlock.",
+        "",
+        "§7These achievements reward",
+        "§eAchievement Points§r§7, which let you",
+        "§7unlock rewards on the Hypixel",
+        "§7Network.",
+        "",
+        "§7Unlocked: §r§b276§r§7/§r§b341 §r§8(80%§r§8)",
+        "§7Points: §r§e2,580§r§7/§r§e3,165 §r§8(81%§r§8)",
+        "",
+        "§7Legacy Unlocked: §r§b1",
+        "§7Legacy Points: §r§e5",
+        "",
+        "§eClick to view achievements!"
+      ]
+    },
+    {
+      "slot": 52,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 53,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    }
+  ]
+}

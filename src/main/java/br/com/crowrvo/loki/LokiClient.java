@@ -54,6 +54,7 @@ import br.com.crowrvo.loki.sacks.ui.SackMenus;
 import br.com.crowrvo.loki.storage.ui.StorageMenus;
 import br.com.crowrvo.loki.calendar.ui.CalendarView;
 import br.com.crowrvo.loki.pets.ui.PetsView;
+import br.com.crowrvo.loki.stats.ui.StatsView;
 import br.com.crowrvo.loki.travel.ui.TravelView;
 import br.com.crowrvo.loki.wardrobe.ui.Wardrobes;
 import br.com.crowrvo.loki.inventory.ui.RarityBackground;
@@ -159,6 +160,7 @@ public class LokiClient implements ClientModInitializer {
 		TravelView.register();
 		PetsView.register();
 		CalendarView.register();
+		StatsView.register();
 		SackMenus.register();
 		StorageMenus.register();
 		Shops.register();

@@ -1,0 +1,307 @@
+{
+  "title": "Your Stats Breakdown",
+  "type": "ContainerScreen",
+  "size": 54,
+  "slots": [
+    {
+      "slot": 0,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 1,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 2,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 3,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 4,
+      "item": "stone_sword",
+      "name": "§cCombat Stats",
+      "lore": [
+        "§7Stats that influence how much",
+        "§7damage you take and deal when in",
+        "§7combat.",
+        "",
+        " §r§c Health §r§f110",
+        " §r§a Defense §r§f117.25",
+        " §r§c Strength §r§f4.62",
+        " §r§9 Crit Chance §r§f31.5%",
+        " §r§9 Crit Damage §r§f50%",
+        " §r§e Swing Range §r§f3",
+        " §r§b Intelligence §r§f4",
+        " §r§c Ability Damage §r§f2%",
+        " §r§c Health Regen §r§f100",
+        " §r§4 Vitality §r§f100",
+        " §r§a Mending §r§f100"
+      ]
+    },
+    {
+      "slot": 5,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 6,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 7,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 8,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 9,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 10,
+      "item": "golden_apple",
+      "name": "§c Health §r§f110",
+      "lore": [
+        "§7Your Health stat increases your",
+        "§7maximum health.",
+        "",
+        "§eClick to view!"
+      ]
+    },
+    {
+      "slot": 11,
+      "item": "iron_chestplate",
+      "name": "§a Defense §r§f117.2",
+      "lore": [
+        "§7Your Defense stat reduces the",
+        "§7damage that you take from enemies.",
+        "",
+        "§7Damage Reduction: §r§a54%",
+        "§7Effective Health: §r§c239❤",
+        "",
+        "§eClick to view!"
+      ]
+    },
+    {
+      "slot": 12,
+      "item": "blaze_powder",
+      "name": "§c Strength §r§f4.6",
+      "lore": [
+        "§7Strength increases the damage you",
+        "§7deal.",
+        "",
+        "§7Damage Multiplier: §r§c1x",
+        "",
+        "§eClick to view!"
+      ]
+    },
+    {
+      "slot": 13,
+      "item": "player_head",
+      "name": "§9 Crit Chance §r§f31.5",
+      "lore": [
+        "§7Critical Chance is the percent",
+        "§7chance that you land a Critical Hit",
+        "§7when damaging an enemy.",
+        "",
+        "§eClick to view!"
+      ]
+    },
+    {
+      "slot": 14,
+      "item": "player_head",
+      "name": "§9 Crit Damage §r§f50",
+      "lore": [
+        "§7Critical Damage multiplies the damage",
+        "§7that you deal when you land a",
+        "§7Critical Hit.",
+        "",
+        "§7Damage Multiplier: §r§91.5x",
+        "§7Critical Chance: §r§931.5%",
+        "",
+        "§eClick to view!"
+      ]
+    },
+    {
+      "slot": 15,
+      "item": "stone_sword",
+      "name": "§e Swing Range §r§f3",
+      "lore": [
+        "§7Increases your melee hit range.",
+        "",
+        "§7Flat: §r§e+3",
+        "§7Stat Cap: §r§e15 Swing Range",
+        "",
+        "§8Your swing range isn't modified.",
+        "",
+        "§eClick to view!"
+      ]
+    },
+    {
+      "slot": 16,
+      "item": "enchanted_book",
+      "name": "§b Intelligence §r§f4",
+      "lore": [
+        "§7Intelligence increases the damage of",
+        "§7your magical items and your mana",
+        "§7pool.",
+        "",
+        "§7Magic Damage: §r§b+§r§b4%",
+        "§7Mana Pool: §r§b104",
+        "",
+        "§eClick to view!"
+      ]
+    },
+    {
+      "slot": 17,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 18,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 19,
+      "item": "beacon",
+      "name": "§c Ability Damage §r§f2",
+      "lore": [
+        "§7Ability Damage increases the damage",
+        "§7applied by certain spells and item",
+        "§7abilities.",
+        "",
+        "§7Damage Multiplier: §r§c1x",
+        "",
+        "§eClick to view!"
+      ]
+    },
+    {
+      "slot": 20,
+      "item": "potion",
+      "name": "§c Health Regen §r§f100",
+      "lore": [
+        "§7Health Regen increases the amount",
+        "§7of health that you naturally",
+        "§7regenerate over time.",
+        "",
+        "§7Base regen ticks: §r§c1% §r§7of Max §r§c❤ §r§7+ §r§c1.5❤",
+        "§7Regen interval: §r§aEvery 1 seconds",
+        "§7Health Regen: §r§41x",
+        "",
+        "§7Max Health: §r§c110❤",
+        "§7Avg HP/s: §r§a+2.6❤",
+        "",
+        "§eClick to view!"
+      ]
+    },
+    {
+      "slot": 22,
+      "item": "ghast_tear",
+      "name": "§a Mending §r§f100",
+      "lore": [
+        "§7Mending increases your outgoing",
+        "§7healing.",
+        "",
+        "§8Your heals aren't modified.",
+        "",
+        "§eClick to view!"
+      ]
+    },
+    {
+      "slot": 26,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 27,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 35,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 36,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 44,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 45,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 46,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 47,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 48,
+      "item": "arrow",
+      "name": "§aGo Back",
+      "lore": [
+        "§7To Stats & Equipment"
+      ]
+    },
+    {
+      "slot": 49,
+      "item": "barrier",
+      "name": "§cClose"
+    },
+    {
+      "slot": 50,
+      "item": "pufferfish",
+      "name": "§aToggle Show All Stats",
+      "lore": [
+        "§7Toggle whether you want to see",
+        "§aALL §r§7SkyBlock statistics, or just",
+        "§7the ones you have.",
+        "",
+        "§7Show all stats: §r§cNope",
+        "",
+        "§eClick to toggle!"
+      ]
+    },
+    {
+      "slot": 51,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 52,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 53,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    }
+  ]
+}
