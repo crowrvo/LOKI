@@ -21,6 +21,9 @@ public class MenusConfig {
 	@Option(name = "Fast Travel", desc = "The Fast Travel menu as a board of island cards: where you are, the spawn, main skill and tier, and what locks the rest. Click warps (or opens the spots, as in the Hypixel menu); right-click warps. Tab switches to the Hypixel menu.")
 	public boolean fastTravel = true;
 
+	@Option(name = "Pets", desc = "The pets menu as a stable: a card per pet with the rarity color, level, type and a bar to the next level, the active one framed. Click summons or despawns, shift-click favorites, right-click turns it into an item, as in the Hypixel menu. Tab switches to the Hypixel menu.")
+	public boolean pets = true;
+
 	@Option(name = "Wardrobe / Equipment Sets", desc = "The wardrobe and the equipment sets as a rack of outfits: each set in a column with its pieces, the worn one framed in gold; click a set to wear or take it off. Tab switches to the Hypixel menu to move pieces in or out.")
 	public boolean wardrobe = true;
 

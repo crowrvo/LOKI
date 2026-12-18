@@ -1,0 +1,272 @@
+{
+  "title": "Pets",
+  "type": "ContainerScreen",
+  "size": 54,
+  "slots": [
+    {
+      "slot": 0,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 1,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 2,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 3,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 4,
+      "item": "bone",
+      "name": "§aPets",
+      "lore": [
+        "§7View and manage all of your Pets.",
+        "",
+        "§7Level up your pets faster by gaining",
+        "§7XP in their favorite skill!",
+        "",
+        "§7Selected pet: §r§fCopper Golem",
+        "",
+        "§7Progress to Level 27: §r§e60.9%",
+        "§2§l§m                §r§f§l§m         §r §r§e639.6§r§6/§r§e1.1k",
+        "",
+        "§8Also accessible via /pets."
+      ]
+    },
+    {
+      "slot": 5,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 6,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 7,
+      "item": "yellow_dye",
+      "name": "§6Exp Sharing",
+      "lore": [
+        "§7Let your pets gain §r§aPet Exp §r§7without",
+        "§7them being actively deployed!",
+        "",
+        "§eClick to view!"
+      ]
+    },
+    {
+      "slot": 8,
+      "item": "diamond",
+      "name": "§a+28 Pet Slots",
+      "lore": [
+        "§7Unlock a new page of pets.",
+        "",
+        "§7Current Max Pets: §r§a112",
+        "",
+        "§7Cost",
+        "§b5,000 Bits",
+        "",
+        "§cYou don't have enough Bits!"
+      ]
+    },
+    {
+      "slot": 9,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 10,
+      "item": "player_head",
+      "name": "§7[Lvl 26] §r§fCopper Golem",
+      "lore": [
+        "§8Mining Pet",
+        "",
+        "§7Mining Speed: §r§6+26",
+        "",
+        "§6Metallic Affinity",
+        "§7Grants §r§6+13 Mining Fortune §r§7towards",
+        "§6Copper§r§7, §r§6Iron§r§7, and §r§6Gold Ore§r§7.",
+        "",
+        "§7Progress to Level 27: §r§e60.9%",
+        "§2§l§m                §r§f§l§m         §r §r§e639.6§r§6/§r§e1.1k",
+        "",
+        "§8Can be upgraded at Kat in The Hub!",
+        "",
+        "§cClick to despawn!",
+        "§eShift Left-click to toggle as favorite!",
+        "§eRight-click to convert to an item!"
+      ],
+      "id": "PET"
+    },
+    {
+      "slot": 11,
+      "item": "player_head",
+      "name": "§7[Lvl 13] §r§fSilverfish",
+      "lore": [
+        "§8Mining Pet",
+        "",
+        "§7Defense: §r§a+13",
+        "§7Mining Fortune: §r§6+2.6",
+        "",
+        "§6Experienced Burrower",
+        "§7Grants §r§3+1.3☯ Mining Wisdom§r§7.",
+        "",
+        "§7Progress to Level 14: §r§e12%",
+        "§2§l§m   §r§f§l§m                      §r §r§e36§r§6/§r§e300",
+        "",
+        "§8Can be upgraded at Kat in The Hub!",
+        "",
+        "§eLeft-click to summon!",
+        "§eShift Left-click to toggle as favorite!",
+        "§eRight-click to convert to an item!"
+      ],
+      "id": "PET"
+    },
+    {
+      "slot": 17,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 18,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 26,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 27,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 35,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 36,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 44,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 45,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 46,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 47,
+      "item": "diamond",
+      "name": "§dPet Score Rewards",
+      "lore": [
+        "§dPet Score §r§7is calculated based on",
+        "§7how many §r§aunique §r§7pets you have and",
+        "§7their §r§6rarity§r§7.",
+        "",
+        "§8SPECIAL and VERY SPECIAL Pets do",
+        "§8not contribute towards your Pet",
+        "§8Score.",
+        "",
+        "§7You gain an additional score for",
+        "§7each max level pet you have!",
+        "",
+        "§610 Score§r§8: +§r§b1 Magic Find",
+        "§625 Score§r§8: +§r§b2 Magic Find",
+        "§650 Score§r§8: +§r§b3 Magic Find",
+        "§675 Score§r§8: +§r§b4 Magic Find",
+        "§6100 Score§r§8: +§r§b5 Magic Find",
+        "§6130 Score§r§8: +§r§b6 Magic Find",
+        "§6175 Score§r§8: +§r§b7 Magic Find",
+        "§6225 Score§r§8: +§r§b8 Magic Find",
+        "§6275 Score§r§8: +§r§b9 Magic Find",
+        "§6325 Score§r§8: +§r§b10 Magic Find",
+        "§6375 Score§r§8: +§r§b11 Magic Find",
+        "§6450 Score§r§8: +§r§b12 Magic Find",
+        "§6500 Score§r§8: +§r§b13 Magic Find",
+        "",
+        "§9Your Pet Score: §r§f3"
+      ]
+    },
+    {
+      "slot": 48,
+      "item": "arrow",
+      "name": "§aGo Back",
+      "lore": [
+        "§7To SkyBlock Menu"
+      ]
+    },
+    {
+      "slot": 49,
+      "item": "barrier",
+      "name": "§cClose"
+    },
+    {
+      "slot": 50,
+      "item": "oak_sign",
+      "name": "§aSearch",
+      "lore": [
+        "§7Find pets by name!",
+        "",
+        "§eClick to search!"
+      ]
+    },
+    {
+      "slot": 51,
+      "item": "stone_button",
+      "name": "§aPet visibility",
+      "lore": [
+        "",
+        "§7  Show all pets",
+        "§7  Hide all pets",
+        "§3▶ Only your pet",
+        "",
+        "§7Pet name tags: §r§cDisabled",
+        "",
+        "§bRight-click to toggle name tags!",
+        "§eLeft-click to switch visibility!"
+      ]
+    },
+    {
+      "slot": 52,
+      "item": "hopper",
+      "name": "§aSort",
+      "lore": [
+        "",
+        "§b▶ Rarity",
+        "§7  A to Z",
+        "§7  Z to A",
+        "§7  Pet Exp",
+        "§7  Skill",
+        "",
+        "§eClick to switch sort!",
+        "§bRight-Click to go backwards!"
+      ]
+    },
+    {
+      "slot": 53,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    }
+  ]
+}
