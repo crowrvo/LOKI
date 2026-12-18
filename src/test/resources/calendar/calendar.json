@@ -1,0 +1,404 @@
+{
+  "title": "Calendar and Events",
+  "type": "ContainerScreen",
+  "size": 45,
+  "slots": [
+    {
+      "slot": 0,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 1,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 2,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 3,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 4,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 5,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 6,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 7,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 8,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 9,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 10,
+      "item": "jack_o_lantern",
+      "name": "§6535th Spooky Festival",
+      "lore": [
+        "§7Starts in: §r§e6h 32m 41s",
+        "§7Event lasts for §r§e1h§r§7!",
+        "",
+        "§7Autumn is in full swing and the air is",
+        "§7full of fright. Mob drops have a",
+        "§7chance to contain Candy, which can",
+        "§7be traded with the Fear Mongerer",
+        "§7for rare items!"
+      ]
+    },
+    {
+      "slot": 11,
+      "item": "fishing_rod",
+      "name": "§bBonus Fishing Festival",
+      "lore": [
+        "§7Starts in: §r§e7h 32m 41s",
+        "§7Event lasts for §r§e1h§r§7!",
+        "",
+        "§7A fishing extravaganza started by",
+        "§7Mayor Marina. Watch out for sharks!"
+      ]
+    },
+    {
+      "slot": 12,
+      "item": "player_head",
+      "name": "§aTraveling Zoo",
+      "lore": [
+        "§7Starts in: §r§e17h 52m 41s",
+        "§7Event lasts for §r§e1h§r§7!",
+        "",
+        "§7Oringo the Traveling Zookeeper is",
+        "§7visiting SkyBlock with pets to trade!"
+      ]
+    },
+    {
+      "slot": 13,
+      "item": "fishing_rod",
+      "name": "§bBonus Fishing Festival",
+      "lore": [
+        "§7Starts in: §r§e17h 52m 41s",
+        "§7Event lasts for §r§e1h§r§7!",
+        "",
+        "§7A fishing extravaganza started by",
+        "§7Mayor Marina. Watch out for sharks!"
+      ]
+    },
+    {
+      "slot": 14,
+      "item": "fishing_rod",
+      "name": "§bBonus Fishing Festival",
+      "lore": [
+        "§7Starts in: §r§e1d 4h 12m 41s",
+        "§7Event lasts for §r§e1h§r§7!",
+        "",
+        "§7A fishing extravaganza started by",
+        "§7Mayor Marina. Watch out for sharks!"
+      ]
+    },
+    {
+      "slot": 15,
+      "item": "fishing_rod",
+      "name": "§bBonus Fishing Festival",
+      "lore": [
+        "§7Starts in: §r§e1d 14h 32m 41s",
+        "§7Event lasts for §r§e1h§r§7!",
+        "",
+        "§7A fishing extravaganza started by",
+        "§7Mayor Marina. Watch out for sharks!"
+      ]
+    },
+    {
+      "slot": 16,
+      "item": "snowball",
+      "name": "§c499th Season of Jerry",
+      "lore": [
+        "§7Starts in: §r§e1d 22h 12m 41s",
+        "§7Event lasts for §r§e1h§r§7!",
+        "",
+        "§7The Jerrys are hard at work trying",
+        "§7to craft enough Gifts for all of",
+        "§7SkyBlock, but an army of enemies are",
+        "§7on the attack! Help protect Jerry's",
+        "§7Workshop so that everyone can go",
+        "§7home with Gifts!"
+      ]
+    },
+    {
+      "slot": 17,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 18,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 19,
+      "item": "cake",
+      "name": "§d531st New Year Celebration",
+      "lore": [
+        "§7Starts in: §r§e1d 23h 52m 41s",
+        "§7Event lasts for §r§e1h§r§7!",
+        "",
+        "§7To celebrate the SkyBlock New Year,",
+        "§7the Baker is giving out free Cake!"
+      ]
+    },
+    {
+      "slot": 20,
+      "item": "player_head",
+      "name": "§d187th Hoppity's Hunt",
+      "lore": [
+        "§7Starts in: §r§e2d 52m 41s",
+        "§7Event lasts for §r§e1d 7h§r§7!",
+        "",
+        "§7Help §r§aHoppity §r§7find his §r§6Chocolate",
+        "§6Rabbits §r§7across SkyBlock."
+      ]
+    },
+    {
+      "slot": 21,
+      "item": "fishing_rod",
+      "name": "§bBonus Fishing Festival",
+      "lore": [
+        "§7Starts in: §r§e2d 52m 41s",
+        "§7Event lasts for §r§e1h§r§7!",
+        "",
+        "§7A fishing extravaganza started by",
+        "§7Mayor Marina. Watch out for sharks!"
+      ]
+    },
+    {
+      "slot": 22,
+      "item": "fishing_rod",
+      "name": "§bBonus Fishing Festival",
+      "lore": [
+        "§7Starts in: §r§e2d 11h 12m 41s",
+        "§7Event lasts for §r§e1h§r§7!",
+        "",
+        "§7A fishing extravaganza started by",
+        "§7Mayor Marina. Watch out for sharks!"
+      ]
+    },
+    {
+      "slot": 23,
+      "item": "fishing_rod",
+      "name": "§bBonus Fishing Festival",
+      "lore": [
+        "§7Starts in: §r§e2d 21h 32m 41s",
+        "§7Event lasts for §r§e1h§r§7!",
+        "",
+        "§7A fishing extravaganza started by",
+        "§7Mayor Marina. Watch out for sharks!"
+      ]
+    },
+    {
+      "slot": 24,
+      "item": "jukebox",
+      "name": "§b444th Election Over!",
+      "lore": [
+        "§7Starts in: §r§e3d 6h 12m 41s",
+        "",
+        "§7The Mayor is selected until the next",
+        "§7election ends!"
+      ]
+    },
+    {
+      "slot": 25,
+      "item": "player_head",
+      "name": "§aTraveling Zoo",
+      "lore": [
+        "§7Starts in: §r§e3d 7h 52m 41s",
+        "§7Event lasts for §r§e1h§r§7!",
+        "",
+        "§7Oringo the Traveling Zookeeper is",
+        "§7visiting SkyBlock with pets to trade!"
+      ]
+    },
+    {
+      "slot": 26,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 27,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 28,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 29,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 30,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 31,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 32,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 33,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 34,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 35,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 36,
+      "item": "gold_block",
+      "name": "§aEvent Rewards",
+      "lore": [
+        "§7View and claim rewards obtained",
+        "§7through participating in Events!",
+        "",
+        "§8§oYou have no rewards! Place atop",
+        "§8§oEvent Leaderboards to obtain cool",
+        "§8§orewards!",
+        "",
+        "§eClick to view!"
+      ]
+    },
+    {
+      "slot": 37,
+      "item": "player_head",
+      "name": "§aMayor Marina",
+      "lore": [
+        "§7The mayor has been elected for",
+        "§7year 531 by the whole SkyBlock",
+        "§7community.",
+        "",
+        "§8§m                                      ",
+        "§aFishing Festival",
+        "§7Start a special fishing event the",
+        "§7first §r§b3 §r§7days of each month!",
+        "",
+        "§7Fish and fight dangerous",
+        "§9Sharks §r§7and earn unique Shark",
+        "§7loot.",
+        "",
+        "§aDouble Trouble",
+        "§7For every §r§31 Sea Creature",
+        "§3Chance§r§7, gain §r§9+0.1 Double Hook",
+        "§9Chance§r§7.",
+        "§8§m                                      ",
+        "",
+        "§7The listed perks are available to",
+        "§7all players until the closing of",
+        "§7the next elections."
+      ]
+    },
+    {
+      "slot": 38,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 39,
+      "item": "arrow",
+      "name": "§aGo Back",
+      "lore": [
+        "§7To SkyBlock Menu"
+      ]
+    },
+    {
+      "slot": 40,
+      "item": "barrier",
+      "name": "§cClose"
+    },
+    {
+      "slot": 41,
+      "item": "clock",
+      "name": "§aCalendar",
+      "lore": [
+        "§7Opens the full SkyBlock Calendar.",
+        "",
+        "§eClick to view!"
+      ]
+    },
+    {
+      "slot": 42,
+      "item": "player_head",
+      "name": "§6Chocolate Factory",
+      "lore": [
+        "§aHoppity the Rabbit §r§7needs help finding",
+        "§7all of his chocolate friends during",
+        "§7the §r§aSpring §r§7season.",
+        "",
+        "§7Meanwhile, he has granted you",
+        "§7access to his §r§6Chocolate Factory §r§7all",
+        "§7year round!",
+        "",
+        "§8In the future, everything is §r§fchrome",
+        "§8and everything is §r§aautomated§r§8. For this",
+        "§8little old factory, that future is §r§dnow§r§8!",
+        "§8This is what that guy was singing",
+        "§8about in that §r§5musical§r§8.",
+        "",
+        "§eClick to click more!"
+      ]
+    },
+    {
+      "slot": 43,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 44,
+      "item": "player_head",
+      "name": "§bAdvent Calendar 2026",
+      "lore": [
+        "§7Unlock cool rewards every day",
+        "§7throughout the holidays! Each day is",
+        "§7claimable once per account.",
+        "",
+        "§7Days until Christmas: §r§e12",
+        "",
+        "§eClick to view!"
+      ]
+    }
+  ]
+}
