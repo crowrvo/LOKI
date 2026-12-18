@@ -69,7 +69,6 @@ import br.com.crowrvo.loki.dialogue.ui.DialogueBox;
 import br.com.crowrvo.loki.shop.ui.Shops;
 import br.com.crowrvo.loki.stash.ui.CraftWatch;
 import br.com.crowrvo.loki.stash.ui.PinHud;
-import br.com.crowrvo.loki.shared.ui.PresetScreen;
 import br.com.crowrvo.loki.shared.ui.Toasts;
 import br.com.crowrvo.loki.viewer.ui.ViewerCommands;
 import net.fabricmc.api.ClientModInitializer;
@@ -170,7 +169,7 @@ public class LokiClient implements ClientModInitializer {
 
 		ScreenEvents.AFTER_INIT.register((client, screen, w, h) -> {
 			if (screen instanceof ChatScreen chat) ChatOverlay.attach(chat);
-			if (screen instanceof TitleScreen && !CONFIG.performance.chosen) nextTick = () -> client.gui.setScreen(new PresetScreen(screen));
+			if (screen instanceof TitleScreen && Intro.pending()) nextTick = () -> client.gui.setScreen(Intro.screen(screen));
 		});
 
 		ClientCommandRegistrationCallback.EVENT.register((dispatcher, registry) -> {

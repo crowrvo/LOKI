@@ -26,6 +26,8 @@ public class PerformanceConfig implements Watched {
 
 	public boolean chosen;
 
+	public boolean introduced;
+
 	public void apply(Preset p) {
 		preset = p;
 		if (p == Preset.CUSTOM) return;
