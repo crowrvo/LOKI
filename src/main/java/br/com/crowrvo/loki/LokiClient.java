@@ -42,6 +42,7 @@ import br.com.crowrvo.loki.combat.ui.Combat;
 import br.com.crowrvo.loki.party.infra.PartyTracker;
 import br.com.crowrvo.loki.slayer.infra.SlayerTracker;
 import br.com.crowrvo.loki.slayer.ui.SlayerHud;
+import br.com.crowrvo.loki.etherwarp.ui.EtherwarpHelper;
 import br.com.crowrvo.loki.garden.ui.GardenHud;
 import br.com.crowrvo.loki.fishing.ui.SeaCreatureAlert;
 import br.com.crowrvo.loki.mining.ui.CommissionQuests;
@@ -105,6 +106,7 @@ public class LokiClient implements ClientModInitializer {
 		Equipment.register();
 		QuickAccess.register();
 		EquipmentColumn.register();
+		EtherwarpHelper.register();
 		SkyLooks.register();
 		LearnedRecipes.register();
 		StashTracker.register();

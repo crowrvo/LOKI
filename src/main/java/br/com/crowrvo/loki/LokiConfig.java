@@ -6,6 +6,7 @@ import br.com.crowrvo.loki.dev.DevConfig;
 import br.com.crowrvo.loki.hud.HudConfig;
 import br.com.crowrvo.loki.inventory.InventoryConfig;
 import br.com.crowrvo.loki.lock.LockConfig;
+import br.com.crowrvo.loki.etherwarp.EtherwarpConfig;
 import br.com.crowrvo.loki.garden.GardenConfig;
 import br.com.crowrvo.loki.fishing.FishingConfig;
 import br.com.crowrvo.loki.dungeon.DungeonConfig;
@@ -69,6 +70,9 @@ public class LokiConfig {
 
 	@Category(name = "Dungeons", group = "Islands", desc = "A clean screen inside dungeons and the dungeon map.")
 	public DungeonConfig dungeon = new DungeonConfig();
+
+	@Category(name = "Etherwarp", group = "Tools", desc = "Where an etherwarp will land, and a note when it does.")
+	public EtherwarpConfig etherwarp = new EtherwarpConfig();
 
 	@Category(name = "Item lock", group = "Tools", desc = "Lock items against dropping, selling and salvaging.")
 	public LockConfig lock = new LockConfig();
