@@ -1,0 +1,509 @@
+{
+  "title": "Fast Travel",
+  "type": "ContainerScreen",
+  "size": 54,
+  "slots": [
+    {
+      "slot": 0,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 1,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 2,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 3,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 4,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 5,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 6,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 7,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 8,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 9,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 10,
+      "item": "player_head",
+      "name": "§bPrivate Island",
+      "lore": [
+        "§8/warp home",
+        "",
+        "§7Your very own chunk of SkyBlock. Nice",
+        "§7housing for your minions.",
+        "",
+        "§aYou are here!"
+      ]
+    },
+    {
+      "slot": 11,
+      "item": "player_head",
+      "name": "§bSkyBlock Hub",
+      "lore": [
+        "§8/warp hub",
+        "",
+        "§7Where everything happens and",
+        "§7anything is possible.",
+        "",
+        "§8Right-Click to warp!",
+        "§eLeft-Click to open!"
+      ]
+    },
+    {
+      "slot": 12,
+      "item": "player_head",
+      "name": "§aDungeon Hub§r§7 - §r§bSpawn",
+      "lore": [
+        "§8/warp dungeon_hub",
+        "",
+        "§7Group up with friends and take on",
+        "§7challenging Dungeons.",
+        "",
+        "§eClick to warp!"
+      ]
+    },
+    {
+      "slot": 13,
+      "item": "player_head",
+      "name": "§aThe Barn§r§7 - §r§bSpawn",
+      "lore": [
+        "§8/warp barn",
+        "",
+        "§7Collect basic farming resources from",
+        "§7plentiful crops or the local animal",
+        "§7population.",
+        "",
+        "§7Main skill: §r§bFarming",
+        "§7Island tier: §r§e1",
+        "",
+        "§8Right-Click to warp!",
+        "§eLeft-Click to open!"
+      ]
+    },
+    {
+      "slot": 14,
+      "item": "player_head",
+      "name": "§aThe Park§r§7 - §r§bSpawn",
+      "lore": [
+        "§8/warp park",
+        "",
+        "§7Chop down trees and explore to meet",
+        "§7various characters across different",
+        "§7biome layers.",
+        "",
+        "§7Main skill: §r§bForaging",
+        "§7Island tier: §r§e1",
+        "",
+        "§8Right-Click to warp!",
+        "§eLeft-Click to open!"
+      ]
+    },
+    {
+      "slot": 15,
+      "item": "player_head",
+      "name": "§aMoonglade Marsh§r§7 - §r§bSpawn",
+      "lore": [
+        "§8/warp moonglade",
+        "",
+        "§7Learn about Hunting, chop down rare",
+        "§7trees, and compete in Agatha's",
+        "§7Contests!",
+        "",
+        "§7Main skill: §r§bForaging",
+        "§7Island tier: §r§e2",
+        "",
+        "§8Right-Click to warp!",
+        "§eLeft-Click to open!"
+      ]
+    },
+    {
+      "slot": 16,
+      "item": "player_head",
+      "name": "§aTorrhus Canyon§r§7 - §r§bSpawn",
+      "lore": [
+        "§8/warp torrhus",
+        "",
+        "§7Discover new creatures to hunt, rare",
+        "§7trees, and compete in Miria's Contests!",
+        "",
+        "§7Main skill: §r§bForaging",
+        "§7Island tier: §r§e3",
+        "",
+        "§cScroll crafted from recipe!",
+        "§7Collection: §r§aHelix Log 1",
+        "",
+        "§cWarp not unlocked!"
+      ]
+    },
+    {
+      "slot": 17,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 18,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 19,
+      "item": "player_head",
+      "name": "§aGold Mine§r§7 - §r§bSpawn",
+      "lore": [
+        "§8/warp gold",
+        "",
+        "§7Your first stop for extended mining",
+        "§7related activities and home to",
+        "§7SkyBlock's local janitor Rusty.",
+        "",
+        "§7Main skill: §r§bMining",
+        "§7Island tier: §r§e1",
+        "",
+        "§eClick to warp!"
+      ]
+    },
+    {
+      "slot": 20,
+      "item": "player_head",
+      "name": "§aDeep Caverns§r§7 - §r§bSpawn",
+      "lore": [
+        "§8/warp deep",
+        "",
+        "§7An island that gets progressively",
+        "§7deeper and contains 6 layers of",
+        "§7dangerous mobs and new resources.",
+        "",
+        "§7Main skill: §r§bMining",
+        "§7Island tier: §r§e2",
+        "",
+        "§eClick to warp!"
+      ]
+    },
+    {
+      "slot": 21,
+      "item": "player_head",
+      "name": "§aDwarven Mines§r§7 - §r§bSpawn",
+      "lore": [
+        "§8/warp dwarves",
+        "",
+        "§7Discover new ores and minerals and",
+        "§7level up your Heart of the Mountain",
+        "§7whilst completing commissions from the",
+        "§7Dwarven King himself.",
+        "",
+        "§7Main skill: §r§bMining",
+        "§7Island tier: §r§e3",
+        "",
+        "§8Right-Click to warp!",
+        "§eLeft-Click to open!"
+      ]
+    },
+    {
+      "slot": 22,
+      "item": "player_head",
+      "name": "§aCrystal Hollows§r§7 - §r§bEntrance",
+      "lore": [
+        "§8/warp crystals",
+        "",
+        "§7A vast series of caves and random",
+        "§7structures with tougher Stone and",
+        "§7special gems!",
+        "",
+        "§7Main skill: §r§bMining",
+        "§7Island tier: §r§e4",
+        "",
+        "§7You have a free pass to the Crystal",
+        "§7Hollows for helping §r§6Dulin§r§7!",
+        "",
+        "§8Right-Click to warp!",
+        "§eLeft-Click to open!"
+      ]
+    },
+    {
+      "slot": 23,
+      "item": "player_head",
+      "name": "§aSpider's Den§r§7 - §r§bSpawn",
+      "lore": [
+        "§8/warp spider",
+        "",
+        "§7Explore a dangerous nest, discover",
+        "§7the Bestiary, hunt for Relics, and fight",
+        "§7all kinds of Spiders!",
+        "",
+        "§7Main skill: §r§bCombat",
+        "§7Island tier: §r§e1",
+        "",
+        "§cScroll crafted from recipe!",
+        "§7Collection: §r§aGravel 8",
+        "",
+        "§cWarp not unlocked!"
+      ]
+    },
+    {
+      "slot": 24,
+      "item": "player_head",
+      "name": "§aThe End§r§7 - §r§bSpawn",
+      "lore": [
+        "§8/warp end",
+        "",
+        "§7Fight Zealots, mine End Stone, and",
+        "§7defeat ancient Dragons!",
+        "",
+        "§7Main skill: §r§bCombat",
+        "§7Island tier: §r§e3",
+        "",
+        "§8Right-Click to warp!",
+        "§eLeft-Click to open!"
+      ]
+    },
+    {
+      "slot": 25,
+      "item": "player_head",
+      "name": "§aCrimson Isle§r§7 - §r§bSpawn",
+      "lore": [
+        "§8/warp nether",
+        "",
+        "§7Fight challenging bosses, discover new",
+        "§7Sea Creatures, complete epic quests,",
+        "§7and join your favorite faction!",
+        "",
+        "§7Main skill: §r§bCombat",
+        "§7Island tier: §r§e4",
+        "",
+        "§8Right-Click to warp!",
+        "§eLeft-Click to open!"
+      ]
+    },
+    {
+      "slot": 26,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 27,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 28,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 29,
+      "item": "player_head",
+      "name": "§aThe Garden",
+      "lore": [
+        "§8/warp garden",
+        "",
+        "§7Spawn on your very own §r§aGarden§r§7.",
+        "",
+        "§eClick to warp!"
+      ]
+    },
+    {
+      "slot": 30,
+      "item": "player_head",
+      "name": "§aThe Rift§r§7 - §r§bWizard Tower",
+      "lore": [
+        "§8/warp rift",
+        "",
+        "§7A world at the intersection of",
+        "§7multiple dimensions, where time holds",
+        "§7a different meaning.",
+        "",
+        "§cScroll bought from NPC!",
+        "§7Purchase the scroll from Roger in",
+        "§7the Rift.",
+        "",
+        "§cWarp not unlocked!"
+      ]
+    },
+    {
+      "slot": 31,
+      "item": "player_head",
+      "name": "§aBackwater Bayou§r§7 - §r§bSpawn",
+      "lore": [
+        "§8/warp bayou",
+        "",
+        "§7Spawn in the §r§2Backwater Bayou§r§7!",
+        "",
+        "§eClick to warp!"
+      ]
+    },
+    {
+      "slot": 32,
+      "item": "player_head",
+      "name": "§aLotus Atoll§r§7 - §r§bSpawn",
+      "lore": [
+        "§8/warp lotus",
+        "",
+        "§7Spawn in the §r§3Lotus Atoll§r§7!",
+        "",
+        "§eClick to warp!"
+      ]
+    },
+    {
+      "slot": 33,
+      "item": "player_head",
+      "name": "§bWarp to: §r§cJerry's Workshop",
+      "lore": [
+        "§7Teleports you to §r§cJerry's Workshop§r§7.",
+        "§7Available for a limited time!",
+        "",
+        "§eClick to warp!"
+      ]
+    },
+    {
+      "slot": 34,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 35,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 36,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 37,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 38,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 39,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 40,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 41,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 42,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 43,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 44,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 45,
+      "item": "blaze_powder",
+      "name": "§aIsland Browser",
+      "lore": [
+        "§7Check out the most popular islands",
+        "§7in SkyBlock! Filter by category tags",
+        "§7to explore various types of islands.",
+        "",
+        "§eClick to open!"
+      ]
+    },
+    {
+      "slot": 46,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 47,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 48,
+      "item": "arrow",
+      "name": "§aGo Back",
+      "lore": [
+        "§7To SkyBlock Menu"
+      ]
+    },
+    {
+      "slot": 49,
+      "item": "barrier",
+      "name": "§cClose"
+    },
+    {
+      "slot": 50,
+      "item": "lime_dye",
+      "name": "§aAdvanced Mode",
+      "lore": [
+        "§7Show additional convenient fast",
+        "§7travel options such as quick",
+        "§7Right-Click warping and extra warps",
+        "§7obtained from §r§5§lEPIC §r§7scrolls.",
+        "",
+        "§7Enabled: §r§aON",
+        "",
+        "§eClick to toggle!"
+      ]
+    },
+    {
+      "slot": 51,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 52,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    },
+    {
+      "slot": 53,
+      "item": "black_stained_glass_pane",
+      "name": ""
+    }
+  ]
+}

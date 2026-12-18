@@ -52,6 +52,7 @@ import br.com.crowrvo.loki.discovery.ui.AreaCinematic;
 import br.com.crowrvo.loki.quests.ui.GoalQuests;
 import br.com.crowrvo.loki.sacks.ui.SackMenus;
 import br.com.crowrvo.loki.storage.ui.StorageMenus;
+import br.com.crowrvo.loki.travel.ui.TravelView;
 import br.com.crowrvo.loki.wardrobe.ui.Wardrobes;
 import br.com.crowrvo.loki.inventory.ui.RarityBackground;
 import br.com.crowrvo.loki.levelup.ui.LevelUpCinematic;
@@ -153,6 +154,7 @@ public class LokiClient implements ClientModInitializer {
 		HallScreen.register();
 		ProfilesScreen.register();
 		Wardrobes.register();
+		TravelView.register();
 		SackMenus.register();
 		StorageMenus.register();
 		Shops.register();

@@ -18,6 +18,9 @@ public class MenusConfig {
 	@Option(name = "Heart of the Mountain / Forest", desc = "Draw the whole perk tree at once (Nidavellir, the forge in the mountain; Yggdrasil, the world tree). Tiers you have scrolled past stay visible; only the open page can be clicked.")
 	public boolean heart = true;
 
+	@Option(name = "Fast Travel", desc = "The Fast Travel menu as a board of island cards: where you are, the spawn, main skill and tier, and what locks the rest. Click warps (or opens the spots, as in the Hypixel menu); right-click warps. Tab switches to the Hypixel menu.")
+	public boolean fastTravel = true;
+
 	@Option(name = "Wardrobe / Equipment Sets", desc = "The wardrobe and the equipment sets as a rack of outfits: each set in a column with its pieces, the worn one framed in gold; click a set to wear or take it off. Tab switches to the Hypixel menu to move pieces in or out.")
 	public boolean wardrobe = true;
 
