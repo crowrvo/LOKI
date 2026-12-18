@@ -110,6 +110,21 @@ public final class Chronicle {
 				widgets.put(s.title(), body);
 			}
 			if (s.is("Forges")) readForges(s.lines(), now);
+			if (s.is("Pests")) {
+				for (String line : s.lines()) {
+					String text = plain(line).strip();
+					if (text.startsWith("Spray:")) gardenTimer("garden:spray", text, now);
+					else if (text.startsWith("Repellent:")) gardenTimer("garden:repellent", text, now);
+					else if (text.startsWith("Cooldown:")) gardenTimer("garden:pests", text, now);
+				}
+			}
+			if (s.is("Visitors")) {
+				for (String line : s.lines()) {
+					String text = plain(line).strip();
+					if (text.startsWith("Next Visitor:")) gardenTimer("garden:visitor", text, now);
+				}
+			}
+			if (s.title().startsWith("Next Visitor")) gardenTimer("garden:visitor", plain(s.value()), now);
 			if (s.is("Event")) {
 				labels.put("event", s.value());
 				for (String line : s.lines()) {
@@ -167,6 +182,12 @@ public final class Chronicle {
 		if (m.find()) notes.put("pending:Bestiary milestones", new Note(m.group(1), now));
 	}
 
+	private void gardenTimer(String key, String text, long now) {
+		Duration d = Durations.parse(text.substring(text.indexOf(':') + 1));
+		if (d == null) ends.remove(key);
+		else setEnd(key, d, now);
+	}
+
 	private void setEnd(String key, Duration d, long now) {
 		if (d == null) return;
 		long end = now + d.seconds() * 1000;
@@ -187,11 +208,20 @@ public final class Chronicle {
 		return out;
 	}
 
+	private static final String[][] GARDEN_TIMERS = {
+			{"garden:spray", "§aGarden spray", "§8worn off"},
+			{"garden:repellent", "§aPest repellent", "§8worn off"},
+			{"garden:pests", "§aNext pest", "§eready"},
+			{"garden:visitor", "§aNext visitor", "§earrived"}};
+
 	private String alert(String key) {
 		if (key.equals("cookie")) return "§dBooster Cookie §7ran out";
 		if (key.equals("god")) return "§cGod Potion §7ran out";
 		if (key.startsWith("effect:")) return labels.getOrDefault(key, "§d" + key.substring(7)) + " §7ran out";
 		if (key.startsWith("forge:")) return "§7Forge " + key.substring(6) + ": §f" + labels.getOrDefault(key, "item") + " §ais ready";
+		if (key.equals("garden:spray")) return "§aGarden §7spray wore off";
+		if (key.equals("garden:repellent")) return "§aGarden §7pest repellent wore off";
+		if (key.equals("garden:visitor")) return "§aGarden §7a new visitor arrived";
 		return null;
 	}
 
@@ -236,6 +266,10 @@ public final class Chronicle {
 			if (lines == null || lines.isEmpty()) continue;
 			timers.add(new Line("§e" + title, ""));
 			for (String l : lines) timers.add(fieldLine(l));
+		}
+		for (String[] g : GARDEN_TIMERS) {
+			Long end = ends.get(g[0]);
+			if (end != null) timers.add(new Line(g[1], end <= now ? g[2] : left(end, now)));
 		}
 		if (!timers.isEmpty()) out.add(new Group("Dailies & timers", timers));
 

@@ -89,6 +89,21 @@ class ChronicleTest {
 	}
 
 	@Test
+	void gardenTimersKeepTheirEndAway() {
+		Chronicle c = new Chronicle();
+		c.readTab(TabWidgets.parse(List.of("§2§lPests:", " Alive: §r§a0", " Spray: §r§aFine Flour §r§7(30m)", " Repellent: §r§7None",
+				" Cooldown: §r§e2m 30s", "§b§lVisitors: §r§f(3)", " Next Visitor: §r§b5m")), NOW);
+		assertEquals(NOW + H / 2, c.ends.get("garden:spray"));
+		assertNull(c.ends.get("garden:repellent"));
+		assertEquals(NOW + 150_000, c.ends.get("garden:pests"));
+		assertEquals(NOW + 300_000, c.ends.get("garden:visitor"));
+		assertEquals(List.of("§aGarden §7a new visitor arrived"), c.due(NOW + 400_000, new java.util.HashSet<>()).stream().filter(s -> s.contains("visitor")).toList());
+		c.readTab(TabWidgets.parse(List.of("§b§lVisitors: §r§f(5)", " Next Visitor: §r§c§lQueue Full!")), NOW);
+		assertNull(c.ends.get("garden:visitor"));
+		assertEquals(NOW + H / 2, c.ends.get("garden:spray"), "away from the Garden the spray keeps counting");
+	}
+
+	@Test
 	void coarseTimersDoNotJump() {
 		Chronicle c = read();
 		c.readFooter(TabWidgets.parse(FOOTER), NOW + H / 3);
