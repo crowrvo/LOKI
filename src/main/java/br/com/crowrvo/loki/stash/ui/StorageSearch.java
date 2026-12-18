@@ -23,6 +23,15 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 
+import br.com.crowrvo.loki.LokiClient;
+import com.mojang.blaze3d.platform.InputConstants;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.screen.v1.ScreenKeyboardEvents;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -34,7 +43,20 @@ public final class StorageSearch {
 	private static Set<String> wanted = Set.of();
 	private static long wantedAt;
 
+	private static KeyMapping key;
+
 	public static void register() {
+		key = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.loki.find", InputConstants.Type.KEYBOARD, InputConstants.KEY_N, LokiClient.KEYS));
+		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+			while (key.consumeClick()) if (mc.gui.screen() == null && mc.player != null) mc.gui.setScreen(new FindScreen());
+		});
+		ScreenEvents.AFTER_INIT.register((mc, screen, w, h) -> {
+			if (screen instanceof InventoryScreen) ScreenKeyboardEvents.allowKeyPress(screen).register((s, e) -> {
+				if (!key.matches(e)) return true;
+				mc.gui.setScreen(new FindScreen());
+				return false;
+			});
+		});
 		ScreenEvents.AFTER_INIT.register((mc, screen, w, h) -> {
 			if (screen instanceof AbstractContainerScreen<?> container)
 				ScreenEvents.afterForeground(screen).register((s, g, mx, my, delta) -> glow(container, g));
@@ -42,6 +64,11 @@ public final class StorageSearch {
 	}
 
 	public static void attach(LiteralArgumentBuilder<FabricClientCommandSource> root) {
+		root.then(ClientCommands.literal("find").executes(ctx -> {
+			Minecraft mc = Minecraft.getInstance();
+			mc.execute(() -> mc.gui.setScreen(new FindScreen()));
+			return 1;
+		}));
 		root.then(ClientCommands.literal("find").then(ClientCommands.argument("item", StringArgumentType.greedyString()).suggests(HypixelCommands::names).executes(ctx -> {
 			find(ctx.getSource(), StringArgumentType.getString(ctx, "item"));
 			return 1;
@@ -77,6 +104,11 @@ public final class StorageSearch {
 			}
 			source.sendFeedback(line);
 		}
+	}
+
+	static void highlight(List<String> ids) {
+		wanted = new HashSet<>(ids);
+		wantedAt = System.currentTimeMillis();
 	}
 
 	private static void glow(AbstractContainerScreen<?> screen, GuiGraphicsExtractor g) {
