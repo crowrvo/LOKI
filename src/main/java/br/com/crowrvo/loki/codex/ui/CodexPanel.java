@@ -180,7 +180,7 @@ public final class CodexPanel {
 		}
 
 		private boolean workbench() {
-			return !chronicle && (Menus.title(screen).equals("Craft Item") || screen.getMenu().slots.stream().anyMatch(s -> !(s.container instanceof net.minecraft.world.entity.player.Inventory)
+			return !chronicle && (Menus.title(screen).equals("Craft Item") || Menus.title(screen).startsWith("Bazaar") || screen.getMenu().slots.stream().anyMatch(s -> !(s.container instanceof net.minecraft.world.entity.player.Inventory)
 					&& !s.getItem().isEmpty() && NeuData.strip(RawText.toLegacy(s.getItem().getHoverName())).contains("Supercraft")));
 		}
 
@@ -585,6 +585,7 @@ public final class CodexPanel {
 			for (String key : keys) {
 				Recipe r = codex.pinned(key);
 				List<String> lines = new ArrayList<>();
+				Map<Integer, Codex.Need> buys = new HashMap<>();
 				if (r != null) {
 					if (r.type() == Type.NPC_SHOP) lines.add("§7from " + codex.name(r.extra()));
 					List<String> unlocks = UnlockLines.of(r);
@@ -597,6 +598,7 @@ public final class CodexPanel {
 					else if (missing.isEmpty()) lines.add("§a✔ All materials owned");
 					for (int i = 0; i < Math.min(PIN_LINES, missing.size()); i++) {
 						Codex.Need n = missing.get(i);
+						buys.put(lines.size(), n);
 						lines.add((n.have() > 0 ? "§e" : "§c") + amount(n.have()) + "/" + amount(n.need()) + " §f" + codex.name(n.id()));
 					}
 					if (missing.size() > PIN_LINES) lines.add("§8+" + (missing.size() - PIN_LINES) + " more");
@@ -605,7 +607,7 @@ public final class CodexPanel {
 					subcrafts(codex, plan, lines);
 				} else lines.add("§8Recipe no longer in the repo");
 				int ch = 26 + lines.size() * 10;
-				pinCard(g, font, codex, key, r, lines, cx, cy, cw, ch, y, h, mx, my);
+				pinCard(g, font, codex, key, r, lines, buys, cx, cy, cw, ch, y, h, mx, my);
 				cy += ch + 4;
 				total += ch + 4;
 			}
@@ -651,7 +653,7 @@ public final class CodexPanel {
 			}
 		}
 
-		private void pinCard(GuiGraphicsExtractor g, Font font, Codex codex, String key, Recipe r, List<String> lines,
+		private void pinCard(GuiGraphicsExtractor g, Font font, Codex codex, String key, Recipe r, List<String> lines, Map<Integer, Codex.Need> buys,
 				int x, int y, int w, int h, int top, int view, int mx, int my) {
 			if (y + h < top || y > top + view) return;
 			boolean visible = my >= top && my < top + view;
@@ -680,11 +682,35 @@ public final class CodexPanel {
 			}
 			if (overPlus || overMinus) hover = false;
 			int ly = y + 24;
-			for (String line : lines) {
-				if (!line.isEmpty()) g.text(font, font.split(RawText.fromLegacy(line, '§'), w - 16).getFirst(), x + 10, ly, Theme.WHITE, true);
+			List<Hit> lineHits = new ArrayList<>();
+			for (int i = 0; i < lines.size(); i++) {
+				String line = lines.get(i);
+				Codex.Need need = buys.get(i);
+				int room = need == null ? 16 : 52;
+				if (!line.isEmpty()) g.text(font, font.split(RawText.fromLegacy(line, '§'), w - room).getFirst(), x + 10, ly, Theme.WHITE, true);
+				if (need != null) {
+					long left = need.need() - need.have();
+					String item = NeuData.strip(codex.name(need.id()));
+					boolean bazaar = PriceRepo.quote(need.id()) instanceof Prices.Quote q && q.source() == Prices.Source.BAZAAR;
+					int cpx = x + w - 22, bzx = x + w - 40;
+					boolean overCopy = visible && mx >= cpx && mx < cpx + 16 && my >= ly - 1 && my < ly + 9;
+					Theme.button(g, cpx, ly - 1, 16, 10, overCopy, false);
+					g.centeredText(font, "⧉", cpx + 8, ly, overCopy ? Theme.GOLD : Theme.GRAY);
+					lineHits.add(new Hit(cpx, ly - 1, 16, 10, () -> copy(left, item), null, null));
+					if (overCopy) g.setTooltipForNextFrame(font, Component.literal("Copy " + left + " (" + item + ")"), mx, my);
+					if (bazaar) {
+						boolean overBz = visible && mx >= bzx && mx < bzx + 16 && my >= ly - 1 && my < ly + 9;
+						Theme.button(g, bzx, ly - 1, 16, 10, overBz, false);
+						g.centeredText(font, "BZ", bzx + 8, ly, overBz ? Theme.GOLD : Theme.GRAY);
+						lineHits.add(new Hit(bzx, ly - 1, 16, 10, () -> HypixelCommands.sendToServer("bz " + item), null, null));
+						if (overBz) g.setTooltipForNextFrame(font, Component.literal("Open " + name + " on the Bazaar"), mx, my);
+					}
+					if (overCopy || mx >= bzx && mx < bzx + 16 && my >= ly - 1 && my < ly + 9) hover = false;
+				}
 				ly += 10;
 			}
 			if (!visible) return;
+			hits.addAll(lineHits);
 			hits.add(new Hit(bx, by, 14, 14, () -> StashTracker.togglePin(key), null, null));
 			if (r != null) {
 				hits.add(new Hit(bx - 16, by, 14, 14, () -> StashTracker.want(key, want + step), () -> StashTracker.want(key, want + 10 * step), null));
@@ -1313,6 +1339,11 @@ public final class CodexPanel {
 
 	private static float opacity() {
 		return LokiClient.CONFIG.inventory.codexOpacity / 100f;
+	}
+
+	private static void copy(long amount, String name) {
+		Minecraft.getInstance().keyboardHandler.setClipboard(Long.toString(amount));
+		Toasts.show("§7Copied §e" + amount + " §7for §f" + name, false);
 	}
 
 	private static List<String> favorites() {
