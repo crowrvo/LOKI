@@ -11,6 +11,9 @@ public class InventoryConfig {
 	@Option(name = "Trim inventory", desc = "The inventory (E) drops the off-hand slot, the recipe book and the potion effects, making room for the Chronicle and the Codex.")
 	public boolean redesign = true;
 
+	@Option(name = "Equipment", desc = "Your necklace, cloak, belt and gloves beside the player in the inventory (read from /equipment and loadouts). Click one to open /equipment.")
+	public boolean equipment = true;
+
 	@Option(name = "Chronicle", desc = "Left of the inventory: Booster Cookie, God Potion and effects with their time left, the Lottery buff, forges, bank interest, commissions, the current event, rewards waiting to be claimed and your account at a glance. Timers keep counting with the tab closed.")
 	public boolean chronicle = true;
 
