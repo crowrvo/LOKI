@@ -81,6 +81,8 @@ public final class QuickAccess {
 		ContainerScreenAccessor acc = (ContainerScreenAccessor) screen;
 		int l = acc.loki$left(), t = acc.loki$top(), w = acc.loki$width(), h = acc.loki$height();
 		List<Spot> out = new java.util.ArrayList<>();
+		var result = screen.getMenu().getSlot(0);
+		out.add(new Spot(Button.CRAFTING, l + result.x - 2, t + result.y + 20));
 		for (QuickButton.Side side : QuickButton.Side.values()) {
 			List<Button> buttons = LokiClient.CONFIG.inventory.quickButtons.stream()
 					.filter(q -> q.side == side && q.button != null).map(q -> q.button).toList();
