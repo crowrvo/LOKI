@@ -22,6 +22,7 @@ public final class ChronicleTracker {
 
 	private static long savedAt;
 	private static int tick;
+	private static Object readTab, readFooter, readInto;
 	private static final Set<String> TOLD = new HashSet<>();
 	private static boolean seeded;
 	private static Consumer<String> onDue = text -> {};
@@ -36,9 +37,16 @@ public final class ChronicleTracker {
 			List<String> due = chronicle.due(now, TOLD);
 			if (seeded && LokiClient.CONFIG.inventory.chronicleAlerts) due.forEach(onDue);
 			seeded = true;
-			chronicle.readTab(WorldInfo.tab(), now);
-			chronicle.readFooter(WorldInfo.footer(), now);
-			chronicle.readSidebar(WorldInfo.sidebar().currencies());
+			var tab = WorldInfo.tab();
+			var footer = WorldInfo.footer();
+			if (tab != readTab || footer != readFooter || chronicle != readInto) {
+				chronicle.readTab(tab, now);
+				chronicle.readFooter(footer, now);
+				chronicle.readSidebar(WorldInfo.sidebar().currencies());
+				readTab = tab;
+				readFooter = footer;
+				readInto = chronicle;
+			}
 			if (now - savedAt > SAVE_GAP_MS) save();
 		});
 		ClientReceiveMessageEvents.GAME.register((message, overlay) -> {

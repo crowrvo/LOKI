@@ -137,6 +137,12 @@ public class LokiConfig {
 		return cfg;
 	}
 
+	private static final com.google.gson.JsonElement OLD_QUICK_BUTTONS = com.google.gson.JsonParser.parseString("""
+			[{"button":"STORAGE","side":"BELOW"},{"button":"SACKS","side":"BELOW"},{"button":"FAST_TRAVEL","side":"BELOW"},
+			{"button":"AUCTION_HOUSE","side":"BELOW"},{"button":"BAZAAR","side":"BELOW"},{"button":"PETS","side":"BELOW"},
+			{"button":"LOADOUTS","side":"BELOW"},{"button":"ACCESSORY_BAG","side":"BELOW"},{"button":"TRADES","side":"ABOVE"},
+			{"button":"CRAFTING","side":"ABOVE"}]""");
+
 	static JsonObject migrate(JsonObject json) {
 		JsonObject chat = json.has("chat") ? json.getAsJsonObject("chat") : new JsonObject();
 		json.add("chat", chat);
@@ -153,6 +159,8 @@ public class LokiConfig {
 			menus.addProperty("skyblockMenu", !menus.get("skyblockMenu").getAsString().equals("OFF"));
 		JsonObject images = json.has("bridge") && json.getAsJsonObject("bridge").has("images") ? json.getAsJsonObject("bridge").getAsJsonObject("images") : null;
 		if (images != null && images.has("urlTemplate") && images.get("urlTemplate").getAsString().equals("https://{sub}.uguu.se/{file}.png")) images.remove("urlTemplate");
+		JsonObject inventory = json.has("inventory") ? json.getAsJsonObject("inventory") : null;
+		if (inventory != null && OLD_QUICK_BUTTONS.equals(inventory.get("quickButtons"))) inventory.remove("quickButtons");
 		return json;
 	}
 

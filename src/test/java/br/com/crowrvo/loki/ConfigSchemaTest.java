@@ -69,6 +69,21 @@ class ConfigSchemaTest {
 	}
 
 	@Test
+	void oldDefaultQuickButtonsMoveToTheNewDefault() {
+		var old = new Gson().toJsonTree(new LokiConfig()).getAsJsonObject();
+		old.getAsJsonObject("inventory").add("quickButtons", JsonParser.parseString("""
+				[{"button":"STORAGE","side":"BELOW"},{"button":"SACKS","side":"BELOW"},{"button":"FAST_TRAVEL","side":"BELOW"},
+				{"button":"AUCTION_HOUSE","side":"BELOW"},{"button":"BAZAAR","side":"BELOW"},{"button":"PETS","side":"BELOW"},
+				{"button":"LOADOUTS","side":"BELOW"},{"button":"ACCESSORY_BAG","side":"BELOW"},{"button":"TRADES","side":"ABOVE"},
+				{"side":"ABOVE","button":"CRAFTING"}]"""));
+		LokiConfig cfg = new Gson().fromJson(LokiConfig.migrate(old), LokiConfig.class);
+		assertEquals(10, cfg.inventory.quickButtons.size());
+		assertEquals(5, cfg.inventory.quickButtons.stream().filter(q -> q.side == br.com.crowrvo.loki.inventory.QuickButton.Side.ABOVE).count());
+		var custom = JsonParser.parseString("{\"inventory\":{\"quickButtons\":[{\"button\":\"TRADES\",\"side\":\"ABOVE\"}]}}").getAsJsonObject();
+		assertEquals(1, new Gson().fromJson(LokiConfig.migrate(custom), LokiConfig.class).inventory.quickButtons.size());
+	}
+
+	@Test
 	void oldImageHostMovesToTheWorker() {
 		JsonObject json = JsonParser.parseString("{\"bridge\":{\"images\":{\"urlTemplate\":\"https://{sub}.uguu.se/{file}.png\"}}}").getAsJsonObject();
 		LokiConfig cfg = new Gson().fromJson(LokiConfig.migrate(json), LokiConfig.class);

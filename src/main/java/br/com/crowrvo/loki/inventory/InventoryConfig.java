@@ -41,9 +41,10 @@ public class InventoryConfig {
 
 	@Option(name = "Quick Access", desc = "Buttons around the inventory that open SkyBlock menus in one click (storage, sacks, fast travel, auction house...). Each one picks its side. Empty to hide.")
 	public List<QuickButton> quickButtons = new ArrayList<>(List.of(
-			QuickButton.of(QuickAccess.Button.STORAGE, QuickButton.Side.BELOW), QuickButton.of(QuickAccess.Button.SACKS, QuickButton.Side.BELOW),
+			QuickButton.of(QuickAccess.Button.PETS, QuickButton.Side.ABOVE), QuickButton.of(QuickAccess.Button.STATS, QuickButton.Side.ABOVE),
+			QuickButton.of(QuickAccess.Button.LOADOUTS, QuickButton.Side.ABOVE), QuickButton.of(QuickAccess.Button.STORAGE, QuickButton.Side.ABOVE),
+			QuickButton.of(QuickAccess.Button.SACKS, QuickButton.Side.ABOVE),
 			QuickButton.of(QuickAccess.Button.FAST_TRAVEL, QuickButton.Side.BELOW), QuickButton.of(QuickAccess.Button.AUCTION_HOUSE, QuickButton.Side.BELOW),
-			QuickButton.of(QuickAccess.Button.BAZAAR, QuickButton.Side.BELOW), QuickButton.of(QuickAccess.Button.PETS, QuickButton.Side.BELOW),
-			QuickButton.of(QuickAccess.Button.LOADOUTS, QuickButton.Side.BELOW), QuickButton.of(QuickAccess.Button.ACCESSORY_BAG, QuickButton.Side.BELOW),
-			QuickButton.of(QuickAccess.Button.TRADES, QuickButton.Side.ABOVE), QuickButton.of(QuickAccess.Button.CRAFTING, QuickButton.Side.ABOVE)));
+			QuickButton.of(QuickAccess.Button.BAZAAR, QuickButton.Side.BELOW), QuickButton.of(QuickAccess.Button.ACCESSORY_BAG, QuickButton.Side.BELOW),
+			QuickButton.of(QuickAccess.Button.WARDROBE, QuickButton.Side.BELOW)));
 }

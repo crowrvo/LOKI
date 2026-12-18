@@ -35,6 +35,7 @@ public final class QuickAccess {
 		QUIVER("Quiver", "menu_quiver", null, "quiver"),
 		COLLECTIONS("Collections", "menu_collections", null, "collection"),
 		SKILLS("Skills", "menu_skills", null, "skills"),
+		STATS("Stats", null, "minecraft:player_head", "stats"),
 		CALENDAR("Calendar", "menu_calendar", null, "calendar"),
 		SETTINGS("Settings", "menu_settings", null, "settings");
 
