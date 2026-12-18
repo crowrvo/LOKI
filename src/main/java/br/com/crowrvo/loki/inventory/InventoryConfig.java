@@ -2,6 +2,7 @@ package br.com.crowrvo.loki.inventory;
 
 import br.com.crowrvo.loki.inventory.ui.QuickAccess;
 import br.com.crowrvo.loki.shared.config.Option;
+import br.com.crowrvo.loki.shared.config.Range;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -24,6 +25,10 @@ public class InventoryConfig {
 
 	@Option(name = "Codex", desc = "Recipe browser beside every container: search all SkyBlock items, R for the hovered item's recipe, U for its uses. Data from the NotEnoughUpdates repo, downloaded once a day (restart to apply).")
 	public boolean codex = true;
+
+	@Option(name = "Codex opacity", desc = "How opaque the Codex and Chronicle panel backgrounds are, in percent. Lower to see the world behind them.")
+	@Range(min = 0, max = 100, step = 5)
+	public int codexOpacity = 100;
 
 	@Option(name = "Rarity corners", desc = "Corner brackets on every slot, colored by the item's rarity (common white to mythic pink), read from the item lore.")
 	public boolean rarityBackground = true;

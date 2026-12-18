@@ -80,6 +80,15 @@ class ChronicleTest {
 	}
 
 	@Test
+	void readsTheCookieFromTheTabWithoutTheFooter() {
+		Chronicle c = new Chronicle();
+		c.readTab(TabWidgets.parse(List.of("               §r§3§lInfo", "§b§lArea: §r§7Private Island", " §r§dCookie Buff§r§f: §r§c§lINACTIVE")), NOW);
+		assertEquals(Chronicle.INACTIVE, c.ends.get("cookie"));
+		c.readTab(TabWidgets.parse(List.of("               §r§3§lInfo", "§b§lArea: §r§7Private Island", " §r§dCookie Buff§r§f: §r§e3d 4h")), NOW);
+		assertEquals(NOW + 3 * 24 * H + 4 * H, c.ends.get("cookie"));
+	}
+
+	@Test
 	void coarseTimersDoNotJump() {
 		Chronicle c = read();
 		c.readFooter(TabWidgets.parse(FOOTER), NOW + H / 3);

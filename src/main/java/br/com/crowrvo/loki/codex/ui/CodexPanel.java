@@ -290,7 +290,7 @@ public final class CodexPanel {
 				ids = favorites ? codex.search(query, Kind.ALL, Set.copyOf(favorites())) : codex.search(query, kind);
 			}
 			Box b = list;
-			Theme.panel(g, b.x, b.y, b.w, b.h);
+			Theme.panel(g, b.x, b.y, b.w, b.h, opacity());
 			int ix = b.x + PAD, iw = b.w - 2 * PAD;
 
 			Kind[] kinds = Kind.values();
@@ -381,7 +381,7 @@ public final class CodexPanel {
 
 		private void renderRecipe(GuiGraphicsExtractor g, Font font, int mx, int my) {
 			Box b = recipe;
-			Theme.panel(g, b.x, b.y, b.w, b.h);
+			Theme.panel(g, b.x, b.y, b.w, b.h, opacity());
 			int ix = b.x + PAD, iw = b.w - 2 * PAD;
 			Codex codex = NeuRepo.CODEX;
 			if (focus == null && chronicle) {
@@ -1309,6 +1309,10 @@ public final class CodexPanel {
 		private static boolean inside(Box b, double mx, double my) {
 			return b != null && mx >= b.x && mx < b.x + b.w && my >= b.y && my < b.y + b.h;
 		}
+	}
+
+	private static float opacity() {
+		return LokiClient.CONFIG.inventory.codexOpacity / 100f;
 	}
 
 	private static List<String> favorites() {

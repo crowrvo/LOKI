@@ -155,7 +155,12 @@ public final class HeartScreen {
 
 			int top = 28, bottom = sh - 12, sideX = sw - 14 - SIDEBAR_W;
 			int x0 = 14 + LABEL_W, x1 = sideX - 8;
-			HeartLayout fit = HeartLayout.fit(tree.height(), x1 - x0, bottom - top, backdrop(tree.kind()));
+			int liveTop = -1, liveBottom = Integer.MAX_VALUE;
+			for (Tier tier : page.tiers()) {
+				liveTop = Math.max(liveTop, tier.number());
+				liveBottom = Math.min(liveBottom, tier.number());
+			}
+			HeartLayout fit = HeartLayout.fit(Math.max(tree.height(), liveTop), x1 - x0, bottom - top, backdrop(tree.kind()));
 			if (!fit.equals(layout)) {
 				layout = fit;
 				dirty = true;
@@ -169,11 +174,6 @@ public final class HeartScreen {
 
 			double t = Theme.menuMotion() ? (System.currentTimeMillis() % 1_000_000) / 1000.0 : 0;
 			if (Theme.menuMotion()) ambient(g, t);
-			int liveTop = -1, liveBottom = Integer.MAX_VALUE;
-			for (Tier tier : page.tiers()) {
-				liveTop = Math.max(liveTop, tier.number());
-				liveBottom = Math.min(liveBottom, tier.number());
-			}
 			if (liveTop > 0) liveWindow(g, font, l, liveTop, liveBottom);
 
 			double k = HeartNodes.scale(l);

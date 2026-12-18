@@ -119,6 +119,12 @@ public final class Chronicle {
 			}
 		}
 		for (String key : ACCOUNT) if (fields.containsKey(key)) account.put(key, fields.get(key));
+		String cookie = fields.get("Cookie Buff");
+		if (cookie != null) {
+			String text = plain(cookie);
+			if (text.toUpperCase().contains("INACTIVE") || text.contains("Not active")) ends.put("cookie", INACTIVE);
+			else setEnd("cookie", Durations.parse(text), now);
+		}
 		String interest = fields.get("Interest");
 		if (interest != null) {
 			setEnd("interest", Durations.parse(plain(interest)), now);
@@ -194,7 +200,7 @@ public final class Chronicle {
 
 		List<Line> buffs = new ArrayList<>();
 		Long cookie = ends.get("cookie");
-		buffs.add(new Line("§dBooster Cookie", cookie == null ? "§8open the tab once" : cookie == INACTIVE || cookie <= now ? "§cNot active" : left(cookie, now)));
+		buffs.add(new Line("§dBooster Cookie", cookie == null ? "§8needs Cookie Buff in §e/widgets" : cookie == INACTIVE || cookie <= now ? "§cNot active" : left(cookie, now)));
 		Long god = ends.get("god");
 		if (god != null && god > now) buffs.add(new Line("§cGod Potion", left(god, now)));
 		for (var e : ends.entrySet()) {

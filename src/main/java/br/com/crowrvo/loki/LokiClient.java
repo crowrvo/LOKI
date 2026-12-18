@@ -18,6 +18,7 @@ import br.com.crowrvo.loki.dev.infra.DataLog;
 import br.com.crowrvo.loki.dev.infra.MenuRecorder;
 import br.com.crowrvo.loki.dungeon.ui.DungeonMap;
 import br.com.crowrvo.loki.hall.ui.HallScreen;
+import br.com.crowrvo.loki.shared.skyblock.infra.TabHints;
 import br.com.crowrvo.loki.shared.skyblock.infra.Menus;
 import br.com.crowrvo.loki.heart.ui.HeartScreen;
 import br.com.crowrvo.loki.profiles.ui.ProfilesScreen;
@@ -110,6 +111,7 @@ public class LokiClient implements ClientModInitializer {
 		PinHud.register();
 		CraftWatch.register();
 		ChronicleTracker.register();
+		TabHints.register(() -> CONFIG.hud.tabHints);
 		ChronicleTracker.onDue(text -> Toasts.show(text, true));
 		Nameplates.register();
 		Combat.register();

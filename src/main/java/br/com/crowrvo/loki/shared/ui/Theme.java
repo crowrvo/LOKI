@@ -61,6 +61,11 @@ public final class Theme {
 		blit(g, PANEL_CREST, x + (w - 32) / 2, y, 32, 22);
 	}
 
+	public static void panel(GuiGraphicsExtractor g, int x, int y, int w, int h, float alpha) {
+		blit(g, PANEL, x, y, w, h, alpha);
+		blit(g, PANEL_CREST, x + (w - 32) / 2, y, 32, 22, alpha);
+	}
+
 	public static int logo(GuiGraphicsExtractor g, int x, int y) {
 			Font font = font();
 			g.text(font, "LOKI", x, y + (FIELD_H - 8) / 2, GOLD, true);

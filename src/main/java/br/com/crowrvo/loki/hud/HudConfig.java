@@ -82,6 +82,9 @@ public class HudConfig {
 	@Option(name = "Area Toast", desc = "When you walk into another place, its name leaves the action bar and shows as a toast at the top instead.")
 	public boolean areaToast = true;
 
+	@Option(name = "Tab Widget Hints", desc = "Once per session, a chat note with a clickable /widgets when a tab widget LOKI reads is turned off (Cookie Buff, Commissions, Powders, Pests, Visitors).")
+	public boolean tabHints = true;
+
 	@Option(name = "NPC Dialogue", desc = "When an NPC talks to you, the line also shows as an RPG dialogue box: the NPC's portrait (or face), name and words typed out. It never holds you: walking away from the NPC or opening a menu closes it. Move it with /loki hud.")
 	public boolean npcDialogue = true;
 
